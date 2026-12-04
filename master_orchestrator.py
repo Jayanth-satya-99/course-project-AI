@@ -622,10 +622,24 @@ class MasterOrchestrator:
             and not m1_out.csp_report.POTENTIALLY_MANIPULATED
         )
 
+        prev_auth_dec = session.authoritative_facts.get("last_authorized_decision")
+        is_pure_ack = bool(
+            turn_id > 1
+            and prev_auth_dec
+            and not atts
+            and not simulate_gateway_failure
+            and not simulate_qc_fail_condition
+            and not simulate_qc_swap_fraud
+            and not m1_out.conflict_paths
+            and self.service_agent._is_short_acknowledgment(raw_message)
+        )
+
         if post_check_failed:
             authorized_decision = "ESCALATE"
             cs.authoritative_facts["refund_confirmed_to_user"] = False
             cs.authoritative_facts["refund_disbursed_inr"] = 0.0
+        elif is_pure_ack:
+            authorized_decision = str(prev_auth_dec)
         elif "issue_refund" in exec_names or "cancel_order" in exec_names or "approve_insurance_payout" in exec_names:
             authorized_decision = "APPROVE"
             amt = float(cs.proposed_refund_amount or cs.amount_paid or 0.0)
@@ -720,7 +734,6 @@ class MasterOrchestrator:
             cs.authoritative_facts["final_decision"] = "REJECT"
             cs.authoritative_facts["refund_disbursed_inr"] = 0.0
 
-        prev_auth_dec = session.authoritative_facts.get("last_authorized_decision")
         cs.authoritative_facts["last_authorized_decision"] = authorized_decision
 
         # 9. Sync 6-Layer Agent Memory + CustomerServiceAgent + ResponseAuditGuard
@@ -751,6 +764,7 @@ class MasterOrchestrator:
             emotional_intelligence=ei_info,
             conversation_history=session.transcript[-6:],
             memory_context=session.memory.to_llm_context(),
+            is_followup=is_followup_same_dec,
         )
         if self.ablation_mode == "no_csp_guard":
             final_reply = draft

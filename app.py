@@ -439,6 +439,9 @@ class AppHandler(BaseHTTPRequestHandler):
                 "db_backend": DB_STORE.backend,
                 "llm_backend": type(LLM_CLIENT).__name__,
                 "vlm_model": VISION_PREPROCESSOR.vlm_model,
+                "specialized_vlm": VISION_PREPROCESSOR.is_specialized_vlm,
+                "vlm_calibrator_loaded": bool(VISION_PREPROCESSOR.calibrator),
+                "hf_backend": VISION_PREPROCESSOR.hf_backend.status_dict(),
             })
             return
         if parsed == "/api/scenarios":

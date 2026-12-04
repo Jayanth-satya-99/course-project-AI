@@ -1,0 +1,2914 @@
+[
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 0.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 0.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 1.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.41
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.8,
+      "is_receipt": 1.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.93
+  },
+  {
+    "features": {
+      "matches_ordered_category": 0.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.1,
+      "is_receipt": 0.0
+    },
+    "expected_label": "contradictory",
+    "target_score": 0.24
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.45
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 1.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.41
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.45
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.45
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.45
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 1.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.45,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.36
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 1.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.45,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.36
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.48
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.8,
+      "is_receipt": 1.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.93
+  },
+  {
+    "features": {
+      "matches_ordered_category": 0.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.1,
+      "is_receipt": 0.0
+    },
+    "expected_label": "contradictory",
+    "target_score": 0.24
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 0.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 1.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.41
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 1.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.48
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 1.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.48
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 1.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.41
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.48
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.8,
+      "is_receipt": 1.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.93
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.45
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 0.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 1.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 0.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.1,
+      "is_receipt": 0.0
+    },
+    "expected_label": "contradictory",
+    "target_score": 0.24
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 0.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.48
+  },
+  {
+    "features": {
+      "matches_ordered_category": 0.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.1,
+      "is_receipt": 0.0
+    },
+    "expected_label": "contradictory",
+    "target_score": 0.24
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.8,
+      "is_receipt": 1.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.93
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 1.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.45,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.36
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 0.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.1,
+      "is_receipt": 0.0
+    },
+    "expected_label": "contradictory",
+    "target_score": 0.24
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 1.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.45,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.36
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 0.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.1,
+      "is_receipt": 0.0
+    },
+    "expected_label": "contradictory",
+    "target_score": 0.24
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 1.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.41
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.8,
+      "is_receipt": 1.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.93
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 0.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.45
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.45
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 1.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.45
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 1.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.41
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 1.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.41
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.45
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 1.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.45,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.36
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.45
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.45
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.48
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 1.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.45,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.36
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.48
+  },
+  {
+    "features": {
+      "matches_ordered_category": 0.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.1,
+      "is_receipt": 0.0
+    },
+    "expected_label": "contradictory",
+    "target_score": 0.24
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 1.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.45,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.36
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 0.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.1,
+      "is_receipt": 0.0
+    },
+    "expected_label": "contradictory",
+    "target_score": 0.24
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.48
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 1.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 0.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 1.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.45,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.36
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 1.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.45,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.36
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.8,
+      "is_receipt": 1.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.93
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 1.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 1.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.41
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 1.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.45,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.36
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 0.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.48
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 1.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.41
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.8,
+      "is_receipt": 1.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.93
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 1.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.45,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.36
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 1.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 0.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.1,
+      "is_receipt": 0.0
+    },
+    "expected_label": "contradictory",
+    "target_score": 0.24
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 0.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.8,
+      "is_receipt": 1.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.93
+  },
+  {
+    "features": {
+      "matches_ordered_category": 0.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.1,
+      "is_receipt": 0.0
+    },
+    "expected_label": "contradictory",
+    "target_score": 0.24
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 0.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 0.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 0.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 1.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.45,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.36
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.48
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.48
+  },
+  {
+    "features": {
+      "matches_ordered_category": 0.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.1,
+      "is_receipt": 0.0
+    },
+    "expected_label": "contradictory",
+    "target_score": 0.24
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.8,
+      "is_receipt": 1.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.93
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 1.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 0.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.1,
+      "is_receipt": 0.0
+    },
+    "expected_label": "contradictory",
+    "target_score": 0.24
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.8,
+      "is_receipt": 1.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.93
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.8,
+      "is_receipt": 1.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.93
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.8,
+      "is_receipt": 1.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.93
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 1.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.41
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 1.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 1.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.45,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.36
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 1.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.45
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.48
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 1.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.41
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 0.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.1,
+      "is_receipt": 0.0
+    },
+    "expected_label": "contradictory",
+    "target_score": 0.24
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.48
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.8,
+      "is_receipt": 1.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.93
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 0.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 1.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.75,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.92
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 1.0,
+      "tags_or_accessories_visible": 1.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.65,
+      "is_receipt": 0.0
+    },
+    "expected_label": "verified",
+    "target_score": 0.86
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 1.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.41
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 1.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.41
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 0.0,
+      "visual_quality_blurry": 1.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 0.0,
+      "token_overlap_ratio": 0.35,
+      "is_receipt": 0.0
+    },
+    "expected_label": "weak",
+    "target_score": 0.45
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 1.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  },
+  {
+    "features": {
+      "matches_ordered_category": 1.0,
+      "is_intact_valid_return": 0.0,
+      "tags_or_accessories_visible": 0.0,
+      "visual_quality_clear": 1.0,
+      "visual_quality_blurry": 0.0,
+      "visual_quality_unreadable": 0.0,
+      "tampering_suspect": 0.0,
+      "tampering_confirmed": 1.0,
+      "token_overlap_ratio": 0.3,
+      "is_receipt": 1.0
+    },
+    "expected_label": "fabricated",
+    "target_score": 0.05
+  }
+]

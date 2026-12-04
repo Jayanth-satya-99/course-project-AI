@@ -196,6 +196,7 @@ class ResponseAuditGuard:
             emotional_intelligence=emotional_intelligence,
             customer_message=customer_message,
             conversation_history=conversation_history,
+            is_followup=is_followup,
         )
         repaired_audit = self.audit(
             repaired_text,
