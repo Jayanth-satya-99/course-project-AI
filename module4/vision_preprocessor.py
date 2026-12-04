@@ -26,6 +26,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from module3.schemas import EvidenceObservation
 from module4.hf_vlm_backend import LocalHFVisionEngine
+from shared.env_loader import load_env
 
 
 SPECIALIZED_VLM_HINTS = ("claims-vlm", "claims_vlm", "ecommerce-vlm", "refund-vlm")
@@ -44,6 +45,7 @@ class VisionPreprocessor:
         calibration_path: Optional[str] = None,
         hf_backend: Optional[LocalHFVisionEngine] = None,
     ):
+        load_env()
         self.ollama_base = (ollama_base_url or os.environ.get("OLLAMA_HOST") or "http://127.0.0.1:11434").rstrip("/")
         if vlm_model == "":
             self.vlm_model = None

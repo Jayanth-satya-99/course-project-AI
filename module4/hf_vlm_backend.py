@@ -29,6 +29,8 @@ import re
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+from shared.env_loader import load_env
+
 
 DEFAULT_HF_INTEGRITY_MODEL = "obuladinnesai/claim-photo-integrity-detector-v1"
 DEFAULT_HF_VLM_MODEL = "Qwen/Qwen2.5-VL-3B-Instruct"
@@ -97,12 +99,20 @@ class LocalHFVisionEngine:
         integrity_model: Optional[str] = None,
         vlm_model: Optional[str] = None,
         receipt_model: Optional[str] = None,
+        hf_token: Optional[str] = None,
     ):
+        load_env()
         self.integrity_model_id = (
             os.environ.get("HF_INTEGRITY_MODEL", integrity_model if integrity_model is not None else DEFAULT_HF_INTEGRITY_MODEL)
         ).strip()
         self.vlm_model_id = (os.environ.get("HF_VLM_MODEL", vlm_model or "")).strip()
         self.receipt_model_id = (os.environ.get("HF_RECEIPT_MODEL", receipt_model or "")).strip()
+        self.hf_token = (
+            hf_token
+            or os.environ.get("HF_TOKEN")
+            or os.environ.get("HUGGINGFACE_HUB_TOKEN")
+            or None
+        )
         self.enabled = os.environ.get("USE_HF_VISION", "1") != "0"
 
         self._deps = check_hf_dependencies()
@@ -124,6 +134,7 @@ class LocalHFVisionEngine:
         return {
             "hf_deps_installed": self._deps["ready"],
             "hf_device": self.device,
+            "hf_token_configured": bool(self.hf_token),
             "hf_integrity_model": self.integrity_model_id or None,
             "hf_vlm_model": self.vlm_model_id or None,
             "hf_receipt_model": self.receipt_model_id or None,
@@ -141,6 +152,7 @@ class LocalHFVisionEngine:
             "image-classification",
             model=self.integrity_model_id,
             device=dev,
+            token=self.hf_token,
         )
         return self._integrity_pipe
 
@@ -202,14 +214,14 @@ class LocalHFVisionEngine:
 
         if is_lora_dir:
             from peft import PeftConfig, PeftModel  # type: ignore
-            peft_cfg = PeftConfig.from_pretrained(model_path_or_id)
+            peft_cfg = PeftConfig.from_pretrained(model_path_or_id, token=self.hf_token)
             base_id = peft_cfg.base_model_name_or_path
-            base_model = cls.from_pretrained(base_id, torch_dtype=dtype)
-            self._vlm_model = PeftModel.from_pretrained(base_model, model_path_or_id).to(self.device)
-            self._vlm_processor = AutoProcessor.from_pretrained(base_id)
+            base_model = cls.from_pretrained(base_id, torch_dtype=dtype, token=self.hf_token)
+            self._vlm_model = PeftModel.from_pretrained(base_model, model_path_or_id, token=self.hf_token).to(self.device)
+            self._vlm_processor = AutoProcessor.from_pretrained(base_id, token=self.hf_token)
         else:
-            self._vlm_model = cls.from_pretrained(model_path_or_id, torch_dtype=dtype).to(self.device)
-            self._vlm_processor = AutoProcessor.from_pretrained(model_path_or_id)
+            self._vlm_model = cls.from_pretrained(model_path_or_id, torch_dtype=dtype, token=self.hf_token).to(self.device)
+            self._vlm_processor = AutoProcessor.from_pretrained(model_path_or_id, token=self.hf_token)
         self._vlm_model.eval()
         return True
 
@@ -274,10 +286,10 @@ class LocalHFVisionEngine:
             if self._receipt_model is None:
                 dtype = torch.float16 if self.device in ("cuda", "mps") else torch.float32
                 self._receipt_processor = AutoProcessor.from_pretrained(
-                    self.receipt_model_id, trust_remote_code=True
+                    self.receipt_model_id, trust_remote_code=True, token=self.hf_token
                 )
                 self._receipt_model = AutoModelForCausalLM.from_pretrained(
-                    self.receipt_model_id, torch_dtype=dtype, trust_remote_code=True
+                    self.receipt_model_id, torch_dtype=dtype, trust_remote_code=True, token=self.hf_token
                 ).to(self.device)
                 self._receipt_model.eval()
 
