@@ -33,14 +33,23 @@
             <h2>Customer Support Session</h2>
             <div class="row-gap">
               <span id="db-badge" class="pill pill-neutral">DB: checking...</span>
-              <button id="reset-btn" class="btn-secondary">Reset</button>
+              <button id="reset-btn" class="btn-secondary" title="Start new conversation (keeps cross-session episodic DB)">Reset</button>
+              <button id="clear-memory-btn" class="btn-secondary" title="Clear persisted cross-session DB memory">Clear DB Memory</button>
             </div>
           </div>
 
-          <form id="start-form" class="meta-bar">
+          <form id="start-form" class="meta-bar" style="flex-wrap:wrap;gap:0.45rem;">
             <label>Customer ID: <input id="customer-id-input" type="text" placeholder="e.g. CUST_102" required /></label>
             <label>Order ID: <input id="order-id-input" type="text" placeholder="e.g. ORD_1002" required /></label>
             <button type="submit" class="btn-primary">Start</button>
+            <label>Courier / QC Update:
+              <select id="chat-qc-event">
+                <option value="">Auto</option>
+                <option value="pickup_completed_qc_passed">Complete Pickup &amp; Pass QC</option>
+                <option value="qc_failed_condition">Fail QC (Used / No Tags)</option>
+                <option value="qc_failed_swap_fraud">Fail QC (Swap Fraud)</option>
+              </select>
+            </label>
           </form>
 
           <div id="chat-messages" class="chat-messages">

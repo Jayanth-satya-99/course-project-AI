@@ -7,10 +7,11 @@ fallback to data/mock_db.json. Never hardcodes customer/order facts in code.
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 try:
     from pymongo import MongoClient  # type: ignore
@@ -27,6 +28,7 @@ class DBStore:
         mock_db_path: Optional[str] = None,
         mongo_uri: Optional[str] = None,
         db_name: Optional[str] = None,
+        runtime_memory_path: Optional[str] = None,
     ):
         self.mock_db_path = Path(mock_db_path) if mock_db_path else (
             Path(__file__).resolve().parent / "mock_db.json"
@@ -36,6 +38,18 @@ class DBStore:
             if self.mock_db_path.exists()
             else {}
         )
+        self.runtime_memory_path = Path(runtime_memory_path) if runtime_memory_path else None
+        self._runtime_order_updates: Dict[str, Dict[str, Any]] = {}
+        self._runtime_customer_updates: Dict[str, Dict[str, Any]] = {}
+        self._runtime_episodes: Dict[str, List[Dict[str, Any]]] = {}
+        if self.runtime_memory_path and self.runtime_memory_path.exists():
+            try:
+                saved = json.loads(self.runtime_memory_path.read_text(encoding="utf-8"))
+                self._runtime_order_updates = dict(saved.get("order_updates", {}))
+                self._runtime_customer_updates = dict(saved.get("customer_updates", {}))
+                self._runtime_episodes = dict(saved.get("episodes", {}))
+            except Exception:
+                pass
         self.mongo_client = None
         self.mongo_db = None
         self.backend = "mock_db_json"
@@ -69,18 +83,115 @@ class DBStore:
                 self.mongo_db["payments"].update_one({"order_id": oid}, {"$set": {"order_id": oid, **rec}}, upsert=True)
 
     def get_order(self, order_id: str) -> Optional[Dict[str, Any]]:
+        base: Optional[Dict[str, Any]] = None
         if self.mongo_db is not None:
             doc = self.mongo_db["orders"].find_one({"order_id": order_id}, {"_id": 0})
             if doc:
-                return doc
-        return self.fallback_data.get("orders", {}).get(order_id)
+                base = dict(doc)
+        if base is None:
+            raw = self.fallback_data.get("orders", {}).get(order_id)
+            base = dict(raw) if raw is not None else None
+        if base is not None and order_id in self._runtime_order_updates:
+            base.update(self._runtime_order_updates[order_id])
+        return base
 
     def get_customer(self, customer_id: str) -> Optional[Dict[str, Any]]:
+        base: Optional[Dict[str, Any]] = None
         if self.mongo_db is not None:
             doc = self.mongo_db["customers"].find_one({"customer_id": customer_id}, {"_id": 0})
             if doc:
-                return doc
-        return self.fallback_data.get("customers", {}).get(customer_id)
+                base = dict(doc)
+        if base is None:
+            raw = self.fallback_data.get("customers", {}).get(customer_id)
+            base = dict(raw) if raw is not None else None
+        if base is not None and customer_id in self._runtime_customer_updates:
+            base.update(self._runtime_customer_updates[customer_id])
+        return base
+
+    def _flush_runtime_memory(self) -> None:
+        if self.runtime_memory_path is None:
+            return
+        self.runtime_memory_path.parent.mkdir(parents=True, exist_ok=True)
+        self.runtime_memory_path.write_text(
+            json.dumps(
+                {
+                    "order_updates": self._runtime_order_updates,
+                    "customer_updates": self._runtime_customer_updates,
+                    "episodes": self._runtime_episodes,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
+    def record_session_outcome(
+        self,
+        customer_id: str,
+        order_id: str,
+        session_id: str,
+        decision: str,
+        policy_id: Optional[str] = None,
+        issue_type: Optional[str] = None,
+        return_pickup_status: Optional[str] = None,
+        return_qc_status: Optional[str] = None,
+        refund_stage: Optional[str] = None,
+        amount_inr: float = 0.0,
+    ) -> None:
+        """Persist cross-conversation order, customer frequency, and episodic outcomes."""
+        cid = (customer_id or "").strip().upper()
+        oid = (order_id or "").strip().upper()
+        if not cid or not oid:
+            return
+        if decision not in {"APPROVE", "AWAITING_RETURN_QC", "REJECT", "ESCALATE"}:
+            return
+
+        ep_list = self._runtime_episodes.setdefault(oid, [])
+        prior_same_session = any(e.get("session_id") == session_id for e in ep_list)
+        if not prior_same_session:
+            cust = self.get_customer(cid) or {}
+            prev_claims_cnt = int(cust.get("claims_last_30_days", 0) or 0)
+            self._runtime_customer_updates.setdefault(cid, {}).update({
+                "claims_last_30_days": prev_claims_cnt + 1,
+            })
+
+        ep_rec = {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "session_id": session_id,
+            "turn_id": 1,
+            "event_type": "prior_conversation",
+            "policy_id": policy_id,
+            "issue_type": issue_type,
+            "decision": decision,
+            "amount": amount_inr,
+            "summary": (
+                f"Prior session {session_id} ended with {decision} under {policy_id or 'support'} "
+                f"(issue: {issue_type or 'unspecified'}, pickup={return_pickup_status or 'n/a'}, qc={return_qc_status or 'n/a'})."
+            ),
+        }
+        ep_list[:] = [e for e in ep_list if e.get("session_id") != session_id] + [ep_rec]
+
+        ord_up = self._runtime_order_updates.setdefault(oid, {})
+        if return_pickup_status:
+            ord_up["return_pickup_status"] = return_pickup_status
+        if return_qc_status:
+            ord_up["return_qc_status"] = return_qc_status
+        if refund_stage:
+            ord_up["refund_stage"] = refund_stage
+
+        if self.mongo_db is not None:
+            if ord_up:
+                self.mongo_db["orders"].update_one({"order_id": oid}, {"$set": ord_up}, upsert=True)
+            if cid in self._runtime_customer_updates:
+                self.mongo_db["customers"].update_one({"customer_id": cid}, {"$set": self._runtime_customer_updates[cid]}, upsert=True)
+
+        self._flush_runtime_memory()
+
+    def clear_runtime_memory(self) -> None:
+        self._runtime_order_updates.clear()
+        self._runtime_customer_updates.clear()
+        self._runtime_episodes.clear()
+        if self.runtime_memory_path and self.runtime_memory_path.exists():
+            self.runtime_memory_path.unlink()
 
     def validate_customer_and_order(
         self,
@@ -108,14 +219,38 @@ class DBStore:
         if str(order.get("customer_id", "")).upper() != cid:
             return False, f"Order '{oid}' does not belong to Customer '{cid}'. Please verify your IDs.", {}
 
+        prev_claims = list(self.fallback_data.get("previous_claims", {}).get(oid, []))
+        cross_eps = list(self._runtime_episodes.get(oid, []))
+        for ep in cross_eps:
+            if ep.get("decision") in {"APPROVE", "AWAITING_RETURN_QC"}:
+                prev_claims.append({
+                    "claim_id": f"PREV_{ep.get('session_id', 'S')}",
+                    "order_id": oid,
+                    "status": f"prior_{ep.get('decision', '').lower()}",
+                    "policy_id": ep.get("policy_id"),
+                    "issue_type": ep.get("issue_type"),
+                    "amount": ep.get("amount", 0.0),
+                })
+
+        prior_decs = list(self.fallback_data.get("prior_decisions", {}).get(cid, []))
+        for ep in cross_eps:
+            prior_decs.append({
+                "decision_id": f"DEC_{ep.get('session_id', 'S')}",
+                "outcome": str(ep.get("decision", "")).lower(),
+                "policy_id": ep.get("policy_id"),
+                "issue_type": ep.get("issue_type"),
+                "amount": ep.get("amount", 0.0),
+            })
+
         bundle = {
             "customer_id": cid,
             "order_id": oid,
             "customer": cust,
             "order": order,
             "payment": self.fallback_data.get("payments", {}).get(oid),
-            "previous_claims": self.fallback_data.get("previous_claims", {}).get(oid, []),
-            "prior_decisions": self.fallback_data.get("prior_decisions", {}).get(cid, []),
+            "previous_claims": prev_claims,
+            "prior_decisions": prior_decs,
+            "cross_session_episodes": cross_eps,
             "fulfillment_log": self.fallback_data.get("fulfillment_logs", {}).get(oid),
             "external_verification": self.fallback_data.get("external_verifications", {}).get(oid),
         }

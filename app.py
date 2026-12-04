@@ -53,7 +53,7 @@ def _select_llm_client():
     return DeterministicMockLLMClient()
 
 
-DB_STORE = DBStore()
+DB_STORE = DBStore(runtime_memory_path=str(ROOT / "data" / "runtime_memory.json"))
 VISION_PREPROCESSOR = VisionPreprocessor()
 LLM_CLIENT = _select_llm_client()
 ORCHESTRATOR = MasterOrchestrator(llm_client=LLM_CLIENT)
@@ -97,8 +97,20 @@ def _build_session_from_db(session_id: str, bundle: Dict[str, Any]) -> SessionSt
             cs.proposed_refund_amount = float(cs.proposed_payout)
         elif cs.amount_paid is not None:
             cs.proposed_refund_amount = float(cs.amount_paid)
+    payment = bundle.get("payment") or {}
+    if cs.refund_method is None and payment.get("status") == "settled":
+        cs.refund_method = "original_source"
+        cs.authoritative_facts["refund_method"] = "original_source"
+        cs.field_sources["refund_method"] = "db"
 
     session = SessionState(case_state=cs)
+    session.memory.load_cross_session_episodes(bundle.get("cross_session_episodes", []))
+    session.memory.core.customer_verified = True
+    session.memory.core.claims_last_30_days = int(cs.claims_last_30_days or 0)
+    session.memory.core.refund_to_order_ratio = float(cs.refund_to_order_ratio or 0.0)
+    session.memory.vault.customer_id = cid
+    session.memory.vault.order_id = oid
+    session.memory.vault.payment_id = (bundle.get("payment") or {}).get("payment_id")
     SESSIONS[session_id] = session
     MEMORY_SAVER.put(
         {"configurable": {"thread_id": session_id}},
@@ -167,8 +179,11 @@ def _handle_start_session(payload: Dict[str, Any]) -> tuple[int, Dict[str, Any]]
 def _handle_chat(payload: Dict[str, Any]) -> tuple[int, Dict[str, Any]]:
     msg = str(payload.get("message", "")).strip()
     raw_atts = list(payload.get("attachments") or [])
-    if not msg and not raw_atts:
+    qc_ev_init = str(payload.get("simulate_pickup_qc_event") or "").strip()
+    if not msg and not raw_atts and not qc_ev_init:
         return 400, {"error": "Please enter a message or attach an image/file."}
+    if not msg and qc_ev_init:
+        msg = f"Courier/QC status update: {qc_ev_init.replace('_', ' ')}."
 
     session_id = str(payload.get("session_id", "default_web_session"))
     cid = str(payload.get("customer_id") or "").strip().upper()
@@ -207,14 +222,14 @@ def _handle_chat(payload: Dict[str, Any]) -> tuple[int, Dict[str, Any]]:
     # If the user just provided IDs or a greeting without describing an issue yet,
     # ask what the issue is first before running the claim/evidence pipeline.
     issue_keywords = (
-        "refund", "return", "cancel", "exchange", "replace", "missing", "damage",
-        "damaged", "broken", "crack", "cracked", "defect", "defective", "stolen",
-        "theft", "warranty", "insurance", "never delivered", "not received", "delay",
+        "refund", "refnd", "return", "retun", "cancel", "canc", "exchange", "replace", "missing", "damage",
+        "damaged", "damg", "broken", "crack", "cracked", "defect", "defective", "stolen",
+        "theft", "warranty", "warant", "insurance", "insyra", "insur", "claim", "never delivered", "not received", "delay",
         "issue", "problem", "wrong", "modify", "change", "dead",
-        "dislike", "don't like", "dont like", "didn't like", "not satisfied",
+        "dislike", "don't like", "dont like", "didn't like", "do not like", "not satisfied",
         "size", "fit", "quality", "reservation", "booking", "hotel", "flight",
     )
-    has_issue_signal = any(k in msg.lower() for k in issue_keywords) or bool(raw_atts)
+    has_issue_signal = any(k in msg.lower() for k in issue_keywords) or bool(raw_atts) or bool(payload.get("simulate_pickup_qc_event"))
     if (just_created or len(session.turn_traces) == 0) and not has_issue_signal:
         order = session.authoritative_facts
         return 200, {
@@ -317,6 +332,19 @@ def _handle_chat(payload: Dict[str, Any]) -> tuple[int, Dict[str, Any]]:
                     session.case_state.field_sources[k] = "user"
     combined_msg = f"{msg} {att_summary}".strip() if att_summary else msg
 
+    qc_event = str(payload.get("simulate_pickup_qc_event") or "").strip()
+    if qc_event == "pickup_completed_qc_passed":
+        session.case_state.return_pickup_status = "completed"
+        session.case_state.return_qc_status = "passed"
+        session.case_state.refund_trigger_status = "return_received_and_inspected"
+        session.case_state.authoritative_facts["return_pickup_status"] = "completed"
+        session.case_state.authoritative_facts["return_qc_status"] = "passed"
+        session.case_state.authoritative_facts["refund_trigger_status"] = "return_received_and_inspected"
+    elif qc_event == "qc_failed_condition":
+        simulate_qc_fail_condition = True
+    elif qc_event == "qc_failed_swap_fraud":
+        simulate_qc_swap_fraud = True
+
     session.case_state.turn_id = len(session.turn_traces) + 1
     tr = ORCHESTRATOR.run_turn(
         session,
@@ -328,6 +356,20 @@ def _handle_chat(payload: Dict[str, Any]) -> tuple[int, Dict[str, Any]]:
         simulate_qc_fail_condition=simulate_qc_fail_condition,
         simulate_qc_swap_fraud=simulate_qc_swap_fraud,
     )
+    last_dec = session.authoritative_facts.get("last_authorized_decision")
+    if last_dec in {"APPROVE", "AWAITING_RETURN_QC", "REJECT", "ESCALATE"}:
+        DB_STORE.record_session_outcome(
+            customer_id=session.case_state.customer_id,
+            order_id=session.case_state.order_id or "",
+            session_id=session_id,
+            decision=str(last_dec),
+            policy_id=tr.nlu_output.get("target_policy_id"),
+            issue_type=session.case_state.issue_type or session.case_state.incident_type,
+            return_pickup_status=getattr(session.case_state, "return_pickup_status", None),
+            return_qc_status=getattr(session.case_state, "return_qc_status", None),
+            refund_stage=getattr(session.case_state, "refund_stage", None),
+            amount_inr=float(session.authoritative_facts.get("refund_disbursed_inr", 0.0) or 0.0),
+        )
     MEMORY_SAVER.put(
         {"configurable": {"thread_id": session_id}},
         {"session": session, "turn_id": session.case_state.turn_id},
@@ -458,7 +500,9 @@ class AppHandler(BaseHTTPRequestHandler):
             sid = str(payload.get("session_id", "default_web_session"))
             SESSIONS.pop(sid, None)
             MEMORY_SAVER.delete_thread(sid)
-            self._send_json(200, {"status": "reset", "session_id": sid})
+            if bool(payload.get("clear_db_history", False)):
+                DB_STORE.clear_runtime_memory()
+            self._send_json(200, {"status": "reset", "session_id": sid, "cleared_db_history": bool(payload.get("clear_db_history", False))})
             return
         if parsed == "/api/simulate":
             code, obj = _handle_simulate(payload)

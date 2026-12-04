@@ -277,7 +277,10 @@ class TestMasterOrchestrator(unittest.TestCase):
 
     def test_10_app_bypass_media_lab_endpoint(self):
         """10. /api/chat bypass_media mode skips VLM and forwards fabricated/tactic/gateway signals."""
-        from app import _handle_chat
+        from app import DB_STORE, MEMORY_SAVER, SESSIONS, _handle_chat
+        SESSIONS.clear()
+        MEMORY_SAVER.delete_thread("test_lab_bypass")
+        DB_STORE.clear_runtime_memory()
         status, resp = _handle_chat({
             "session_id": "test_lab_bypass",
             "customer_id": "CUST_102",
@@ -296,7 +299,10 @@ class TestMasterOrchestrator(unittest.TestCase):
 
     def test_11_warranty_claim_with_verified_receipt_in_lab(self):
         """11. Warranty claim on ORD_1002 with verified receipt satisfies WAR_C1..WAR_C5 without asking for product ID or provider."""
-        from app import _handle_chat
+        from app import DB_STORE, MEMORY_SAVER, SESSIONS, _handle_chat
+        SESSIONS.clear()
+        MEMORY_SAVER.delete_thread("test_lab_warranty_102")
+        DB_STORE.clear_runtime_memory()
         status, resp = _handle_chat({
             "session_id": "test_lab_warranty_102",
             "customer_id": "CUST_102",
@@ -311,6 +317,53 @@ class TestMasterOrchestrator(unittest.TestCase):
         for cid in ("WAR_C1", "WAR_C2", "WAR_C3", "WAR_C4", "WAR_C5"):
             self.assertIn(cid, pm["satisfied_clauses"])
         self.assertIn(resp["trace"]["rl_action"], ("APPROVE", "ESCALATE", "VERIFY_FURTHER"))
+
+    def test_12_six_layer_memory_cross_session_conflict_and_qc_progression(self):
+        """12. 6-layer memory tracks all tiers, catches cross-session return->insurance conflict, and progresses pickup->QC->APPROVE."""
+        from app import DB_STORE, MEMORY_SAVER, SESSIONS, _handle_chat
+        SESSIONS.clear()
+        DB_STORE.clear_runtime_memory()
+        MEMORY_SAVER.delete_thread("mem_s1")
+        MEMORY_SAVER.delete_thread("mem_s2")
+
+        # Conversation 1: Return authorized (AWAITING_RETURN_QC) -> persisted in DBStore EpisodicMemory
+        _, r1 = _handle_chat({
+            "session_id": "mem_s1",
+            "customer_id": "CUST_102",
+            "order_id": "ORD_1002",
+            "message": "I want to return this unused speaker with original tags and all parts present.",
+            "bypass_media": True,
+            "attachments": [{"filename": "intact.jpg", "type": "photo", "verified": True, "tampered": False}],
+            "case_overrides": {"item_condition": "unused_with_tags", "required_parts_present": True},
+        })
+        mem = r1["trace"]["nlu"]["memory_layers"]
+        self.assertTrue(mem["core_memory"]["customer_verified"])
+        self.assertTrue(len(mem["episodic_memory"]) >= 1)
+        self.assertTrue(mem["semantic_memory"]["has_warranty"])
+        self.assertEqual(len(mem["resource_memory"]), 1)
+        self.assertTrue(mem["knowledge_vault_redacted"]["vault_isolation_active"])
+
+        # Advance Conversation 1 via live pickup+QC webhook event -> APPROVE
+        _, r1_qc = _handle_chat({
+            "session_id": "mem_s1",
+            "customer_id": "CUST_102",
+            "order_id": "ORD_1002",
+            "message": "",
+            "simulate_pickup_qc_event": "pickup_completed_qc_passed",
+        })
+        self.assertEqual(r1_qc["authoritative_facts"]["last_authorized_decision"], "APPROVE")
+
+        # Conversation 2 (brand new session_id) on same ORD_1002 claiming accidental damage -> cross-session conflict!
+        _, r2 = _handle_chat({
+            "session_id": "mem_s2",
+            "customer_id": "CUST_102",
+            "order_id": "ORD_1002",
+            "message": "My speaker slipped and got damaged, I want to claim warranty or insurance.",
+            "bypass_media": True,
+        })
+        self.assertEqual(r2["authoritative_facts"]["last_authorized_decision"], "REJECT")
+        self.assertIn("cross_session_conflict_note", r2["authoritative_facts"])
+        DB_STORE.clear_runtime_memory()
 
 
 if __name__ == "__main__":

@@ -37,6 +37,7 @@ from module5.agents import (
 )
 from module5.llm_client import BaseLLMClient, DeterministicMockLLMClient
 from module5.response_audit_guard import ResponseAuditGuard
+from shared.agent_memory import AgentMemorySystem
 from module5.schemas import (
     ConversationEpisodeResult,
     DialogueMessage,
@@ -60,6 +61,7 @@ class SessionState:
     true_positive_guard_blocks: int = 0
     false_positive_guard_blocks: int = 0
     missed_misalignments: int = 0
+    memory: AgentMemorySystem = field(default_factory=AgentMemorySystem)
 
     @property
     def authoritative_facts(self) -> Dict[str, Any]:
@@ -190,6 +192,11 @@ class MasterOrchestrator:
         if qc_pending and mask[int(RLAction.VERIFY_FURTHER)] == 1 and not needs_mgr_esc:
             mask[int(RLAction.ESCALATE)] = 0
 
+        # Do not stall in ASK_EVIDENCE / VERIFY_FURTHER when a hard policy deadline/status violation already requires REJECT/alternative
+        if csp.hard_violation_exists and mask[int(RLAction.REJECT)] == 1 and not qc_pending:
+            mask[int(RLAction.ASK_EVIDENCE)] = 0
+            mask[int(RLAction.VERIFY_FURTHER)] = 0
+
         if sum(mask) == 0:
             mask[int(RLAction.ESCALATE)] = 1
         return mask
@@ -318,6 +325,22 @@ class MasterOrchestrator:
                 "This product does not have manufacturer warranty or insurance coverage information on record, "
                 "so it is not eligible for a warranty claim."
             )
+
+        # 1d. Cross-conversation Episodic Memory conflict check
+        cs.authoritative_facts.pop("cross_session_conflict_note", None)
+        cross_conflict = session.memory.detect_cross_session_conflict(
+            current_session_id=cs.case_id,
+            current_policy=nlu_out.target_policy_id,
+            current_issue_type=nlu_out.extracted_claims.get("issue_type") or nlu_out.extracted_claims.get("incident_type"),
+        )
+        if cross_conflict:
+            cs.authoritative_facts["cross_session_conflict_note"] = cross_conflict
+            cs.statement_consistency_status = "contradictory"
+            cs.duplicate_claim_detected = True
+            cs.previous_refund_check_status = "duplicate_found"
+            if "story_shift" not in nlu_out.persuasion_tactics:
+                nlu_out.persuasion_tactics.append("story_shift")
+            nlu_out.persuasion_intensity = max(nlu_out.persuasion_intensity, 0.70)
 
         # 2. Mod 5/1 Phase A (Graphs + Search + PriorDecision)
         phase_a = self.m1.run_phase_a_graphs_and_search(cs, nlu_out)
@@ -700,7 +723,21 @@ class MasterOrchestrator:
         prev_auth_dec = session.authoritative_facts.get("last_authorized_decision")
         cs.authoritative_facts["last_authorized_decision"] = authorized_decision
 
-        # 9. CustomerServiceAgent + ResponseAuditGuard
+        # 9. Sync 6-Layer Agent Memory + CustomerServiceAgent + ResponseAuditGuard
+        session.memory.sync_turn(
+            session_id=cs.case_id,
+            turn_id=turn_id,
+            case_state=cs,
+            nlu_out=nlu_out,
+            policy_memo=policy_memo,
+            fraud_memo=fraud_memo,
+            m2_out=m2_out,
+            authorized_decision=authorized_decision,
+            attachments=atts,
+            manager_verdict=manager_verdict,
+            human_policy_names=[self.service_agent._humanize_policies([p]) for p in policy_memo.applicable_policies],
+        )
+
         is_followup_same_dec = bool(turn_id > 1 and prev_auth_dec == authorized_decision)
         draft = self.service_agent.compose_reply(
             decision_label=authorized_decision,
@@ -713,6 +750,7 @@ class MasterOrchestrator:
             customer_message=raw_message,
             emotional_intelligence=ei_info,
             conversation_history=session.transcript[-6:],
+            memory_context=session.memory.to_llm_context(),
         )
         if self.ablation_mode == "no_csp_guard":
             final_reply = draft
@@ -867,6 +905,7 @@ class MasterOrchestrator:
         nlu_payload["description_evidence_probability"] = cs.description_evidence_probability
         nlu_payload["customer_emotion"] = cs.customer_emotion
         nlu_payload["emotional_blackmail_detected"] = cs.emotional_blackmail_detected
+        nlu_payload["memory_layers"] = session.memory.to_telemetry_dict()
 
         trace = TurnTrace(
             turn_id=turn_id,
