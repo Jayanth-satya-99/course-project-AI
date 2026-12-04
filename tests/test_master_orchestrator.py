@@ -469,6 +469,16 @@ class TestMasterOrchestrator(unittest.TestCase):
         self.assertEqual(obs_fake[0].outcome, "refutes_claim")
         self.assertTrue(obs_fake[0].metadata_tampered)
 
+        # Verify automatic .env loader reads configured HF models cleanly
+        from shared.env_loader import load_env
+        from module4.hf_vlm_backend import LocalHFVisionEngine
+        loaded_env = load_env()
+        self.assertEqual(loaded_env.get("HF_VLM_MODEL"), "Qwen/Qwen2.5-VL-3B-Instruct")
+        self.assertEqual(loaded_env.get("HF_RECEIPT_MODEL"), "Falconsai/florence-2-invoice")
+        hf_eng = LocalHFVisionEngine()
+        self.assertEqual(hf_eng.vlm_model_id, "Qwen/Qwen2.5-VL-3B-Instruct")
+        self.assertEqual(hf_eng.receipt_model_id, "Falconsai/florence-2-invoice")
+
 
 if __name__ == "__main__":
     unittest.main()

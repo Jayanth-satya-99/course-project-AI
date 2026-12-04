@@ -26,7 +26,10 @@ from master_orchestrator import MasterOrchestrator, SessionState
 from module1.schemas import CaseState
 from module4.vision_preprocessor import VisionPreprocessor
 from module5.llm_client import DeterministicMockLLMClient, OpenAICompatibleLLMClient
+from shared.env_loader import load_env
 from shared.memory_saver import InMemorySaver
+
+load_env()
 
 
 ROOT = Path(__file__).resolve().parent
