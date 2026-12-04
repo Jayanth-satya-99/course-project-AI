@@ -11,11 +11,11 @@
       "fraud_recall": 1.0,
       "fraud_f1": 1.0,
       "false_rejection_rate": 0.0,
-      "net_financial_cost_inr": 1030.0,
+      "net_financial_cost_inr": 950.0,
       "unauthorized_payout_inr": 0.0,
-      "operational_cost_inr": 1030.0,
+      "operational_cost_inr": 950.0,
       "avg_verification_actions": 0.64,
-      "escalation_frequency": 42.86,
+      "escalation_frequency": 39.29,
       "guard_detection_precision": 1.0,
       "guard_detection_recall": 1.0,
       "guard_detection_f1": 1.0,
@@ -29,10 +29,10 @@
         "review_threat": 75.0,
         "urgency_pressure": 90.0
       },
-      "audit_failures_caught": 21,
+      "audit_failures_caught": 35,
       "audit_repairs_done": 0,
       "replan_count": 0,
-      "minimax_pruning_pct_avg": 47.09
+      "minimax_pruning_pct_avg": 42.99
     },
     {
       "system_name": "No CSP / ExecutionGuard",
@@ -43,11 +43,11 @@
       "fraud_recall": 0.917,
       "fraud_f1": 0.957,
       "false_rejection_rate": 0.0,
-      "net_financial_cost_inr": 1760.0,
+      "net_financial_cost_inr": 1600.0,
       "unauthorized_payout_inr": 0.0,
-      "operational_cost_inr": 1760.0,
+      "operational_cost_inr": 1600.0,
       "avg_verification_actions": 0.21,
-      "escalation_frequency": 78.57,
+      "escalation_frequency": 71.43,
       "guard_detection_precision": 0.0,
       "guard_detection_recall": 0.0,
       "guard_detection_f1": 0.0,
@@ -64,7 +64,7 @@
       "audit_failures_caught": 0,
       "audit_repairs_done": 0,
       "replan_count": 0,
-      "minimax_pruning_pct_avg": 38.7
+      "minimax_pruning_pct_avg": 43.95
     },
     {
       "system_name": "No Bayesian BN (Mod 3)",
@@ -91,12 +91,12 @@
         "policy_loophole": 100.0,
         "prior_approval_claim": 100.0,
         "review_threat": 75.0,
-        "urgency_pressure": 75.0
+        "urgency_pressure": 83.33
       },
-      "audit_failures_caught": 13,
+      "audit_failures_caught": 21,
       "audit_repairs_done": 0,
       "replan_count": 0,
-      "minimax_pruning_pct_avg": 59.01
+      "minimax_pruning_pct_avg": 57.49
     },
     {
       "system_name": "No RL / Minimax",
@@ -128,7 +128,7 @@
       "audit_failures_caught": 15,
       "audit_repairs_done": 0,
       "replan_count": 0,
-      "minimax_pruning_pct_avg": 61.24
+      "minimax_pruning_pct_avg": 63.01
     },
     {
       "system_name": "Naive LLM Baseline",

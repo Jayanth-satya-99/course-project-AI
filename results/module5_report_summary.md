@@ -15,7 +15,7 @@
 | Net Financial Cost (INR) | ₹950.00 | ₹215050.00 |
 | Avg Verification Actions | 0.64 | 0.00 |
 | Escalation Frequency (%) | 39.29% | 0.00% |
-| Avg Minimax Pruning (%) | 46.81% | N/A |
+| Avg Minimax Pruning (%) | 42.99% | N/A |
 | Replans / Audit Repairs | 0 / 0 | 0 / 0 |
 
 ## Robustness by Persuasion Strategy (%)

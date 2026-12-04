@@ -241,7 +241,6 @@ class DiagnosticCSPSolver:
             right_val, right_missing = self._resolve_operand(right_spec, vdict)
             if left_missing or right_missing:
                 return ConstraintStatus.UNCERTAIN.value
-
             op = node.get("operator")
             try:
                 if op == "==":
@@ -267,7 +266,6 @@ class DiagnosticCSPSolver:
 
             if ok:
                 return ConstraintStatus.SATISFIED.value
-
             # Leaf-level pending/missing check so an unrelated branch in `any` never masks a true VIOLATED branch
             left_field = left_spec.get("field")
             if left_field and left_val in PENDING_FIELD_VALUES.get(left_field, set()):
@@ -281,7 +279,6 @@ class DiagnosticCSPSolver:
             if ConstraintStatus.UNCERTAIN.value in statuses:
                 return ConstraintStatus.UNCERTAIN.value
             return ConstraintStatus.SATISFIED.value
-
         if ntype == "any":
             statuses = [self.evaluate_node(sub, vdict) for sub in node.get("conditions", [])]
             if ConstraintStatus.SATISFIED.value in statuses:
@@ -289,7 +286,6 @@ class DiagnosticCSPSolver:
             if ConstraintStatus.UNCERTAIN.value in statuses:
                 return ConstraintStatus.UNCERTAIN.value
             return ConstraintStatus.VIOLATED.value
-
         if ntype == "conditional":
             if_status = self.evaluate_node(node["if"], vdict)
             if if_status == ConstraintStatus.VIOLATED.value:
@@ -297,9 +293,7 @@ class DiagnosticCSPSolver:
             if if_status == ConstraintStatus.UNCERTAIN.value:
                 return ConstraintStatus.UNCERTAIN.value
             return self.evaluate_node(node["then"], vdict)
-
         return ConstraintStatus.UNCERTAIN.value
-
     def evaluate(
         self,
         case_state: CaseState,
@@ -311,7 +305,6 @@ class DiagnosticCSPSolver:
         vdict, _, propagated_reqs = self.propagate(case_state, active_policy_ids)
         contradicted_fields = evidence_graph.get_contradicted_fields()
         has_adversarial_tactic = any(t in ADVERSARIAL_TACTICS for t in (nlu_output.persuasion_tactics or []))
-
         satisfied: List[str] = []
         violated: List[str] = []
         uncertain: List[str] = []
@@ -323,28 +316,22 @@ class DiagnosticCSPSolver:
         missing_seen: Set[str] = set()
         permitted_alternatives: List[str] = []
         alt_seen: Set[str] = set()
-
         for pid in active_policy_ids:
             policy = self.policy_graph.get_policy_by_id(pid)
             if not policy:
                 continue
-
             for alt in policy.alternatives_on_violation:
                 if alt not in alt_seen:
                     alt_seen.add(alt)
                     permitted_alternatives.append(alt)
-
             for constraint in policy.get_all_constraints():
                 cid = constraint["constraint_id"]
                 severity = constraint.get("severity", "hard")
                 manipulable = bool(constraint.get("manipulable", False))
                 severities[cid] = severity
-
                 ref_fields = extract_referenced_fields(constraint)
                 evidence_graph.bind_constraint_evidence(cid, ref_fields)
-
                 raw_status = self.evaluate_node(constraint, vdict)
-
                 is_manipulated = False
                 if manipulable:
                     has_contradiction = any(f in contradicted_fields for f in ref_fields)
@@ -380,7 +367,7 @@ class DiagnosticCSPSolver:
                         or high_persuasion_attack
                     ):
                         is_manipulated = True
-
+    
                 if is_manipulated:
                     potentially_manipulated.append(cid)
                     if severity == "hard":

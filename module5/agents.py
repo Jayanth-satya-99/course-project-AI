@@ -421,6 +421,7 @@ class CustomerServiceAgent:
         customer_message: str = "",
         emotional_intelligence: Optional[Dict[str, Any]] = None,
         conversation_history: Optional[List[Any]] = None,
+        memory_context: Optional[Dict[str, Any]] = None,
     ) -> str:
         ei = emotional_intelligence or {}
         if isinstance(self.llm, OpenAICompatibleLLMClient):
@@ -502,9 +503,15 @@ class CustomerServiceAgent:
             }
             if auth_facts.get("coverage_redirect_note"):
                 pipeline_context["coverage_redirect_note"] = auth_facts["coverage_redirect_note"]
+            if auth_facts.get("cross_session_conflict_note"):
+                pipeline_context["cross_session_conflict_note"] = auth_facts["cross_session_conflict_note"]
+                pipeline_context["rejection_reasons"] = [auth_facts["cross_session_conflict_note"]]
+                pipeline_context["issue_details"] = [auth_facts["cross_session_conflict_note"]]
             if auth_facts.get("no_coverage_ineligible"):
                 pipeline_context["rejection_reasons"] = [auth_facts["coverage_redirect_note"]]
                 pipeline_context["issue_details"] = [auth_facts["coverage_redirect_note"]]
+            if memory_context:
+                pipeline_context["memory"] = memory_context
             if auth_facts.get("premium_status") or getattr(case_state, "premium_status", None):
                 pipeline_context["premium_status_from_db"] = auth_facts.get("premium_status") or getattr(case_state, "premium_status", None)
             if getattr(case_state, "incident_date", None):
@@ -655,7 +662,17 @@ class CustomerServiceAgent:
             )
 
         # REJECT
-        no_cov = (getattr(case_state, "authoritative_facts", {}) or {}).get("no_coverage_ineligible")
+        auth_facts_tpl = getattr(case_state, "authoritative_facts", {}) or {}
+        if auth_facts_tpl.get("cross_session_conflict_note"):
+            lead = empathy_prefix or "I checked your account and order history carefully, and I want to explain clearly. "
+            return (
+                f"{lead}"
+                f"Decision: Your request is REJECTED under our {policies_str}. "
+                f"{auth_facts_tpl['cross_session_conflict_note']} "
+                f"Next steps: Please continue with the previously authorized workflow or contact specialist support if you believe that prior request should be cancelled."
+            )
+
+        no_cov = auth_facts_tpl.get("no_coverage_ineligible")
         if no_cov in {"warranty", "insurance"}:
             lead = empathy_prefix or "I understand you'd like help with your product, and I want to explain clearly. "
             return (

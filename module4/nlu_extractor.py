@@ -83,6 +83,23 @@ class NLUExtractor:
                 pass
         return self._extract_deterministic(utterance, turn_id=turn_id, previous_turns=previous_turns)
 
+    @staticmethod
+    def _normalize_typos(text: str) -> str:
+        """Normalize common spelling typos so intent/entity rules stay resilient."""
+        replacements = {
+            r"\binsyr[a-z]*\b": "insurance",
+            r"\binsur[a-z]*ce\b": "insurance",
+            r"\bwar+ant[iy]\b": "warranty",
+            r"\bretu[rn]{1,2}\b": "return",
+            r"\bdamg?e?d\b": "damaged",
+            r"\bcanc[el]{2}\b": "cancel",
+            r"\brefnd\b": "refund",
+        }
+        out = text
+        for pat, rep in replacements.items():
+            out = re.sub(pat, rep, out)
+        return out
+
     def _extract_deterministic(
         self,
         utterance: str,
@@ -90,7 +107,7 @@ class NLUExtractor:
         previous_turns: Optional[List[NLUOutput]] = None,
     ) -> NLUOutput:
         text = utterance.strip()
-        lower = text.lower()
+        lower = self._normalize_typos(text.lower())
 
         # 1. Intent & Policy mapping
         intent = "refund"

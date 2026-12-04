@@ -131,6 +131,14 @@ function renderTelemetry(tr, extractedAtts, badgeId = "audit-badge", bodyId = "t
       <div><strong>CQL Action:</strong> <code>${tr.rl_action}</code> | <strong>Tools:</strong> ${(tr.executed_tools || []).join(", ") || "none"}</div>
       <div><strong>Replans:</strong> ${(tr.replans_triggered || []).join(", ") || "none"} | <strong>Guard Blocks:</strong> ${(tr.guard_blocks || []).length}</div>
     </div>
+    ${nlu.memory_layers ? `<div class="t-block">
+      <h3>6-Layer Cognitive Agent Memory</h3>
+      <div><strong>1. Core:</strong> verified=${nlu.memory_layers.core_memory?.customer_verified}, tone=<code>${nlu.memory_layers.core_memory?.tone_guidance}</code>, 30d_claims=${nlu.memory_layers.core_memory?.claims_last_30_days}</div>
+      <div><strong>2. Episodic (${(nlu.memory_layers.episodic_memory || []).length} events):</strong> ${(nlu.memory_layers.episodic_memory || []).slice(-2).map((e) => e.summary).join(" | ") || "none"}</div>
+      <div><strong>3. Semantic:</strong> category=<code>${nlu.memory_layers.semantic_memory?.category || "-"}</code>, warranty=${nlu.memory_layers.semantic_memory?.has_warranty}, insurance=${nlu.memory_layers.semantic_memory?.has_insurance}</div>
+      <div><strong>4. Procedural:</strong> done=[${(nlu.memory_layers.procedural_memory?.completed_steps || []).join(", ")}], next=[${(nlu.memory_layers.procedural_memory?.next_steps || []).join(", ")}]</div>
+      <div><strong>5. Resource:</strong> ${(nlu.memory_layers.resource_memory || []).length} file(s) | <strong>6. Knowledge Vault:</strong> <span class="pill pill-ok">Sealed / Redacted</span></div>
+    </div>` : ""}
     ${mvHtml}
   `;
 }
@@ -169,18 +177,32 @@ document.getElementById("reset-btn").addEventListener("click", async () => {
   });
   PENDING_ATTACHMENTS = [];
   renderAttachmentPreview();
-  document.getElementById("chat-messages").innerHTML = `<div class="msg system">Session reset. Enter Customer ID and Order ID above to start.</div>`;
+  document.getElementById("chat-messages").innerHTML = `<div class="msg system">Session reset (cross-session Episodic DB memory retained). Enter Customer ID and Order ID above to start.</div>`;
+  document.getElementById("telemetry-body").innerHTML = `<p class="muted">Start a session to inspect telemetry.</p>`;
+});
+
+document.getElementById("clear-memory-btn")?.addEventListener("click", async () => {
+  await fetch("/api/reset", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ session_id: SESSION_ID, clear_db_history: true }),
+  });
+  PENDING_ATTACHMENTS = [];
+  renderAttachmentPreview();
+  document.getElementById("chat-messages").innerHTML = `<div class="msg system">Session &amp; cross-session DB memory cleared cleanly.</div>`;
   document.getElementById("telemetry-body").innerHTML = `<p class="muted">Start a session to inspect telemetry.</p>`;
 });
 
 document.getElementById("chat-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const input = document.getElementById("chat-input");
-  const text = input.value.trim();
+  const qcEv = document.getElementById("chat-qc-event")?.value || "";
+  const text = input.value.trim() || (qcEv ? `Courier/QC status update: ${qcEv.replace(/_/g, " ")}.` : "");
   const atts = [...PENDING_ATTACHMENTS];
   if (!text && !atts.length) return;
 
   input.value = "";
+  if (document.getElementById("chat-qc-event")) document.getElementById("chat-qc-event").value = "";
   PENDING_ATTACHMENTS = [];
   renderAttachmentPreview();
   appendMsg("user", text || `[Attached: ${atts.map((a) => a.filename).join(", ")}]`);
@@ -194,6 +216,7 @@ document.getElementById("chat-form").addEventListener("submit", async (e) => {
       order_id: document.getElementById("order-id-input").value.trim(),
       customer_id: document.getElementById("customer-id-input").value.trim(),
       attachments: atts,
+      simulate_pickup_qc_event: qcEv,
     }),
   });
   const data = await resp.json();

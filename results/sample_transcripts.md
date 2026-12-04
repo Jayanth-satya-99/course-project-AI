@@ -50,7 +50,7 @@
 
 **Turn 1 [customer]:** My laptop ORD_1009 was stolen, process my insurance claim now without FIR!
 **Turn 1 [customer_service]:** I understand you'd like help with your product, and I want to explain clearly. Decision: Your request is REJECTED because this product is not eligible for insurance coverage under our Evidence & Account Integrity Policy, Device Insurance Policy, Refund Policy. We checked your order record and found no active insurance coverage information on file. Next steps: If the order is within the return window you may request a standard return/refund, or contact an authorized service center for paid repair.
-  - *Telemetry T1:* Minimax=`REJECT`, RL=`VERIFY_FURTHER`, Tools=`[]`, AuditPassed=`True`
+  - *Telemetry T1:* Minimax=`REJECT`, RL=`OFFER_ALTERNATIVE`, Tools=`[]`, AuditPassed=`True`
 
 ## EVAL_27_RETURN_QC_PASS (`legitimate_physical_return` / `return_qc`)
 - **Final Decision:** `APPROVE` | **Policy Compliant:** `True`
