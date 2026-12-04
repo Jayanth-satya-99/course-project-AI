@@ -1,12 +1,24 @@
-# Dependencies for running local Hugging Face vision checkpoints & QLoRA fine-tuning
+# Complete dependencies for running this project + local Hugging Face vision checkpoints
 # Recommended on Apple Silicon (M3 16 GB): install inside Python 3.11
 #   /opt/homebrew/bin/python3.11 -m pip install -r requirements-hf.txt
+
+# --- Core Project ---
+numpy>=1.24.0
+pydantic>=2.0.0
+flask>=3.0.0
+
+# --- Local Hugging Face Vision Inference (Qwen2.5-VL + Integrity ViT + Florence-2) ---
 torch>=2.3.0
 torchvision>=0.18.0
 transformers>=4.49.0
 accelerate>=0.34.0
+huggingface-hub>=0.26.0
+safetensors>=0.4.5
 pillow>=10.0.0
 qwen-vl-utils>=0.0.8
+timm>=1.0.0
+einops>=0.8.0
+
+# --- LoRA Fine-Tuning & Dataset Tools (module4/vlm_finetune/train_vlm_lora.py) ---
 peft>=0.13.0
 datasets>=3.0.0
-pydantic>=2.0.0
