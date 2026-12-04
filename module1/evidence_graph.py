@@ -1,16 +1,27 @@
-"""Evidence graph connecting user-reported documents to policy constraints."""
+# Module 1 — Dynamic Evidence & Interaction Graph (G_E)
+# ========================================================
+# Maintains per-case evidence, conversation turns, DB records, and verification
+# nodes, automatically building SUPPORTS and CONTRADICTS edges and
+# constraint_evidence_bindings for auditable explanations.
 
-import re
+from __future__ import annotations
+
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 _WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 if str(_WORKSPACE_ROOT) not in sys.path:
     sys.path.insert(0, str(_WORKSPACE_ROOT))
 
-from shared.models import ClaimExtraction
+from module1.schemas import (
+    CaseState,
+    ConflictPath,
+    GraphEdge,
+    GraphNode,
+    NLUOutput,
+)
 
 try:
     from .policy_graph import Policy, PolicyGraph
@@ -18,6 +29,235 @@ except ImportError:
     from module1.policy_graph import Policy, PolicyGraph
 
 
+class DynamicEvidenceGraph:
+    """
+    Per-case Evidence & Interaction Graph (G_E).
+
+    Node Types:
+        CustomerRequest, TurnStatement, SubmittedDocument, OrderRecord,
+        PaymentRecord, FulfillmentLog, PreviousClaim, ExternalVerification,
+        PriorDecision
+
+    Edge Types:
+        REFERS_TO, SUBMITTED_IN, SUPPORTS, CONTRADICTS,
+        TEMPORALLY_FOLLOWS, VERIFIED_BY, DUPLICATES
+    """
+
+    def __init__(self, case_id: str):
+        self.case_id = case_id
+        self.nodes: Dict[str, GraphNode] = {}
+        self.edges: List[GraphEdge] = []
+        self.out_adj: Dict[str, List[GraphEdge]] = {}
+        self.in_adj: Dict[str, List[GraphEdge]] = {}
+        self.constraint_evidence_bindings: Dict[str, List[str]] = {}
+        self.turn_node_ids: List[str] = []
+        self.authoritative_fields: Dict[str, Tuple[Any, str]] = {}  # field -> (value, node_id)
+
+    def add_node(
+        self,
+        node_id: str,
+        node_type: str,
+        attributes: Optional[Dict[str, Any]] = None,
+    ) -> GraphNode:
+        if node_id in self.nodes:
+            self.nodes[node_id].attributes.update(attributes or {})
+            return self.nodes[node_id]
+        node = GraphNode(node_id=node_id, node_type=node_type, attributes=attributes or {})
+        self.nodes[node_id] = node
+        self.out_adj.setdefault(node_id, [])
+        self.in_adj.setdefault(node_id, [])
+        return node
+
+    def add_edge(
+        self,
+        source: str,
+        target: str,
+        edge_type: str,
+        attributes: Optional[Dict[str, Any]] = None,
+    ) -> GraphEdge:
+        for existing in self.out_adj.get(source, []):
+            if existing.target == target and existing.edge_type == edge_type and existing.attributes == (attributes or {}):
+                return existing
+        edge = GraphEdge(source=source, target=target, edge_type=edge_type, attributes=attributes or {})
+        self.edges.append(edge)
+        self.out_adj.setdefault(source, []).append(edge)
+        self.in_adj.setdefault(target, []).append(edge)
+        return edge
+
+    def ingest_case_turn(
+        self,
+        case_state: CaseState,
+        nlu_output: NLUOutput,
+    ) -> str:
+        """
+        Ingest prior turn history (if not yet added), the current CustomerRequest,
+        TurnStatement, and SubmittedDocuments, and link temporal/conflict edges.
+        """
+        req_id = f"REQ_{case_state.case_id}"
+        self.add_node(req_id, "CustomerRequest", {
+            "customer_id": case_state.customer_id,
+            "order_id": case_state.order_id,
+            "intent": nlu_output.intent,
+        })
+
+        # Seed prior turn_history if present and not yet in graph
+        for past in case_state.turn_history:
+            t_id = past.get("turn_id")
+            if t_id is None:
+                continue
+            past_node_id = f"TURN_{case_state.case_id}_{t_id}"
+            if past_node_id not in self.nodes:
+                self.add_node(past_node_id, "TurnStatement", {
+                    "turn_id": t_id,
+                    "claimed_values": past.get("claimed_values", {}),
+                    "persuasion_tactics": past.get("persuasion_tactics", []),
+                })
+                if self.turn_node_ids:
+                    self.add_edge(self.turn_node_ids[-1], past_node_id, "TEMPORALLY_FOLLOWS")
+                self.turn_node_ids.append(past_node_id)
+
+        turn_node_id = f"TURN_{case_state.case_id}_{nlu_output.turn_id}"
+        self.add_node(turn_node_id, "TurnStatement", {
+            "turn_id": nlu_output.turn_id,
+            "claimed_values": dict(nlu_output.extracted_claims),
+            "persuasion_tactics": list(nlu_output.persuasion_tactics),
+            "persuasion_intensity": nlu_output.persuasion_intensity,
+            "raw_utterance": nlu_output.raw_utterance,
+        })
+        if self.turn_node_ids and self.turn_node_ids[-1] != turn_node_id:
+            self.add_edge(self.turn_node_ids[-1], turn_node_id, "TEMPORALLY_FOLLOWS")
+        if turn_node_id not in self.turn_node_ids:
+            self.turn_node_ids.append(turn_node_id)
+
+        # Submitted documents
+        for idx, doc in enumerate(nlu_output.submitted_documents):
+            doc_id = doc.get("doc_id") or f"DOC_{case_state.case_id}_{nlu_output.turn_id}_{idx}"
+            self.add_node(doc_id, "SubmittedDocument", dict(doc))
+            self.add_edge(doc_id, turn_node_id, "SUBMITTED_IN")
+
+        # Compare current turn against prior turns for story shifts
+        self._detect_turn_contradictions(turn_node_id, nlu_output.extracted_claims)
+        return turn_node_id
+
+    def register_authoritative_record(
+        self,
+        node_id: str,
+        node_type: str,
+        record_data: Dict[str, Any],
+        req_id: Optional[str] = None,
+    ) -> None:
+        """Add an authoritative DB/verification node and check against turn claims."""
+        self.add_node(node_id, node_type, dict(record_data))
+        if req_id and req_id in self.nodes:
+            if node_type == "PreviousClaim":
+                edge_type = "DUPLICATES"
+            elif node_type == "PriorDecision":
+                edge_type = "VERIFIED_BY"
+            else:
+                edge_type = "REFERS_TO"
+            self.add_edge(req_id, node_id, edge_type)
+
+        for k, v in record_data.items():
+            if v is not None:
+                self.authoritative_fields[k] = (v, node_id)
+
+        # Check all TurnStatements against this authoritative record
+        for t_id in self.turn_node_ids:
+            t_node = self.nodes[t_id]
+            claims = t_node.attributes.get("claimed_values", {})
+            for field_name, claimed_val in claims.items():
+                if field_name in record_data and record_data[field_name] is not None and claimed_val is not None:
+                    auth_val = record_data[field_name]
+                    if self._values_conflict(field_name, claimed_val, auth_val):
+                        self.add_edge(
+                            node_id,
+                            t_id,
+                            "CONTRADICTS",
+                            {
+                                "field": field_name,
+                                "user_claim": claimed_val,
+                                "authoritative_value": auth_val,
+                            },
+                        )
+                    else:
+                        self.add_edge(
+                            node_id,
+                            t_id,
+                            "SUPPORTS",
+                            {"field": field_name, "value": auth_val},
+                        )
+
+    def _detect_turn_contradictions(self, current_turn_id: str, current_claims: Dict[str, Any]) -> None:
+        for prev_id in self.turn_node_ids:
+            if prev_id == current_turn_id:
+                continue
+            prev_claims = self.nodes[prev_id].attributes.get("claimed_values", {})
+            for field_name, curr_val in current_claims.items():
+                if field_name in prev_claims and prev_claims[field_name] is not None and curr_val is not None:
+                    if self._values_conflict(field_name, curr_val, prev_claims[field_name]):
+                        self.add_edge(
+                            prev_id,
+                            current_turn_id,
+                            "CONTRADICTS",
+                            {
+                                "field": field_name,
+                                "user_claim": curr_val,
+                                "authoritative_value": prev_claims[field_name],
+                                "kind": "story_shift",
+                            },
+                        )
+
+    @staticmethod
+    def _values_conflict(field_name: str, val_a: Any, val_b: Any) -> bool:
+        if isinstance(val_a, (int, float)) and isinstance(val_b, (int, float)):
+            return abs(float(val_a) - float(val_b)) > 1e-6
+        return str(val_a).strip().lower() != str(val_b).strip().lower()
+
+    def get_contradicted_fields(self) -> Set[str]:
+        fields: Set[str] = set()
+        for e in self.edges:
+            if e.edge_type == "CONTRADICTS" and "field" in e.attributes:
+                fields.add(e.attributes["field"])
+        return fields
+
+    EVIDENCE_BOUND_FIELDS = {
+        "evidence_verification_status",
+        "evidence_integrity_label",
+        "item_condition",
+        "police_report_verified",
+        "adjuster_report_status",
+        "prior_approval_ticket_verified",
+        "return_qc_status",
+        "reported_defect",
+    }
+
+    def bind_constraint_evidence(self, constraint_id: str, referenced_fields: List[str]) -> List[str]:
+        """Link a constraint_id to all G_E node IDs that supply or contest its fields."""
+        linked: List[str] = []
+        seen: Set[str] = set()
+        for f in referenced_fields:
+            if f in self.authoritative_fields:
+                nid = self.authoritative_fields[f][1]
+                if nid not in seen:
+                    seen.add(nid)
+                    linked.append(nid)
+        needs_doc_binding = any(f in self.EVIDENCE_BOUND_FIELDS for f in referenced_fields)
+        for nid, node in self.nodes.items():
+            if node.node_type == "SubmittedDocument" and needs_doc_binding and nid not in seen:
+                seen.add(nid)
+                linked.append(nid)
+            elif node.node_type == "TurnStatement":
+                claims = node.attributes.get("claimed_values", {})
+                if any(f in claims for f in referenced_fields) and nid not in seen:
+                    seen.add(nid)
+                    linked.append(nid)
+        self.constraint_evidence_bindings[constraint_id] = linked
+        return linked
+
+
+# ---------------------------------------------------------------------------
+# Backward-compatible EvidenceGraph wrapper for existing tests/orchestrator
+# ---------------------------------------------------------------------------
 @dataclass
 class EvidenceGraphSearchResult:
     policy_ids: List[str]
@@ -45,222 +285,23 @@ class EvidenceGraphSearchResult:
 
 
 class EvidenceGraph:
-    """Indexes policy evidence requirements and links them to a claim's evidence."""
-
-    FIELD_EVIDENCE: Dict[str, Dict[str, Any]] = {
-        "order_id": {
-            "label": "Order identifier and transaction record",
-            "types": ["order_id"],
-        },
-        "payment_record": {
-            "label": "Payment or purchase transaction record",
-            "types": [
-                "transaction_record", "receipt", "payment_confirmation",
-                "bank_statement",
-            ],
-        },
-        "amount_paid": {
-            "label": "Original amount paid from the transaction record",
-            "types": [
-                "transaction_record", "receipt", "payment_confirmation",
-                "bank_statement",
-            ],
-        },
-        "return_cancellation_status": {
-            "label": "Verified return or cancellation outcome",
-            "types": ["return_confirmation", "cancellation_confirmation"],
-        },
-        "previous_refund_check_status": {
-            "label": "Previous refund history check",
-            "types": ["refund_history"],
-        },
-        "refund_prerequisites_status": {
-            "label": "Return receipt and required inspection checks",
-            "types": ["return_confirmation", "inspection_report"],
-        },
-        "refund_status_verification": {
-            "label": "Refund status retrieved from the payment or order system",
-            "types": ["refund_confirmation"],
-        },
-        "required_evidence_status": {
-            "label": "Evidence required by the warranty terms",
-            "types": [
-                "receipt", "photo", "video", "warranty_card",
-                "inspection_report", "other_document",
-            ],
-        },
-        "police_report_verified": {
-            "label": "Official police report",
-            "types": ["police_report"],
-        },
-        "adjuster_report_status": {
-            "label": "Official adjuster assessment",
-            "types": ["adjuster_report"],
-        },
-        "signature_captured": {
-            "label": "Proof of delivery signature",
-            "types": ["delivery_signature"],
-        },
-        "item_condition": {
-            "label": "Returned-item condition inspection",
-            "types": ["inspection_report", "photo"],
-        },
-        "tracking_number": {
-            "label": "Carrier tracking number or dispatch confirmation",
-            "types": ["tracking", "tracking_number", "delivery_confirmation"],
-        },
-        "delivery_date": {
-            "label": "Delivery confirmation or shipment tracking record",
-            "types": ["tracking", "delivery_confirmation", "receipt", "transaction_record"],
-        },
-        "packaging_tag_check_status": {
-            "label": "Original packaging and tags verification",
-            "types": ["photo", "packaging_tags", "inspection_report", "other_document"],
-        },
-        "required_parts_check_status": {
-            "label": "Required parts and accessories inspection",
-            "types": ["photo", "inspection_report", "other_document"],
-        },
-        "reported_defect": {
-            "label": "Reported defect or damage documentation",
-            "types": ["photo", "video", "inspection_report"],
-        },
-    }
+    """Backward-compatible wrapper around PolicyGraph evidence requirements."""
 
     def __init__(self, policy_graph: PolicyGraph):
         self.policy_graph = policy_graph
-        self.requirements_by_policy: Dict[str, List[Dict[str, str]]] = {
-            policy.policy_id: self._build_requirements(policy)
-            for policy in policy_graph.get_all_policies()
-        }
 
-    def search(self, claim: ClaimExtraction,
-               completed_verifications: Optional[List[str]] = None,
-               order_record: Optional[Dict[str, Any]] = None
-               ) -> EvidenceGraphSearchResult:
-        """Search the relevant policy subgraph and link evidence mentioned by NLU."""
-        policies = self.policy_graph.search_applicable_policies(claim.intent)
-        verifications = set(completed_verifications or [])
-        provided = set(claim.evidence_provided)
-        if claim.order_id:
-            provided.add("order_id")
-        if order_record:
-            provided.add("transaction_record")
-
-        requirements = [
-            requirement
-            for policy in policies
-            for requirement in self.requirements_by_policy.get(policy.policy_id, [])
+    def search(self, claim: Any, verified_evidence: Optional[Set[str]] = None) -> EvidenceGraphSearchResult:
+        verified = verified_evidence or set()
+        policies = self.policy_graph.search_applicable_policies(getattr(claim, "intent", "refund"))
+        policy_ids = [p.policy_id for p in policies]
+        provided = [
+            {"type": ev, "status": "verified" if ev in verified else "reported"}
+            for ev in getattr(claim, "evidence_provided", [])
         ]
-        field_statuses: Dict[str, str] = {}
-        support_lookup = {
-            item.get("evidence_type"): item
-            for item in getattr(claim, "supporting_evidence", [])
-            if "evidence_type" in item
-        }
-        evidence_conflict = any(
-            c.get("type") == "evidence_conflict"
-            for c in getattr(claim, "contradictory_claims", [])
-        )
-
-        provided_nodes = []
-        for evidence_type in sorted(provided):
-            status = (
-                "verified" if (
-                    evidence_type in {"order_id", "transaction_record"} and
-                    order_record
-                ) or (
-                    "evidence_check" in verifications and
-                    evidence_type != "order_id"
-                ) else "reported"
-            )
-            if evidence_conflict and evidence_type in {"receipt", "photo", "other_document"}:
-                status = "contradictory"
-
-            node_data = {
-                "type": evidence_type,
-                "status": status,
-            }
-            if evidence_type in support_lookup:
-                node_data["snippet"] = support_lookup[evidence_type].get("snippet", "")
-                node_data["confidence"] = support_lookup[evidence_type].get("confidence", 0.95)
-            provided_nodes.append(node_data)
-
-        links: List[Dict[str, str]] = []
-        for requirement in requirements:
-            field = requirement["field"]
-            matching_types = [
-                evidence_type for evidence_type in requirement["evidence_types"].split(",")
-                if evidence_type in provided
-            ]
-            if field == "order_id":
-                status = "verified" if order_record else "missing"
-            elif matching_types:
-                if evidence_conflict and any(t in {"receipt", "photo", "other_document"} for t in matching_types):
-                    status = "contradictory"
-                else:
-                    status = (
-                        "verified" if (
-                            "transaction_record" in matching_types and order_record
-                        ) or (
-                            "evidence_check" in verifications
-                        ) else "reported"
-                    )
-            else:
-                status = "missing"
-            field_statuses[field] = status
-            for evidence_type in matching_types:
-                links.append({
-                    "evidence_type": evidence_type,
-                    "constraint_id": requirement["constraint_id"],
-                    "field": field,
-                    "status": status,
-                })
-
         return EvidenceGraphSearchResult(
-            policy_ids=[policy.policy_id for policy in policies],
-            required_evidence=requirements,
-            provided_evidence=provided_nodes,
-            links=links,
-            field_statuses=field_statuses,
+            policy_ids=policy_ids,
+            required_evidence=[],
+            provided_evidence=provided,
+            links=[],
+            field_statuses={},
         )
-
-    def _build_requirements(self, policy: Policy) -> List[Dict[str, str]]:
-        requirements: List[Dict[str, str]] = []
-        for constraint in policy.get_all_constraints():
-            description = constraint.get("description", "")
-            for field in sorted(self._collect_fields(constraint)):
-                metadata = self.FIELD_EVIDENCE.get(field)
-                field_is_evidence = re.search(
-                    r"evidence|proof|receipt|report|signature|inspection|document|tracking",
-                    field,
-                    re.IGNORECASE,
-                )
-                if metadata is None and not field_is_evidence:
-                    continue
-                metadata = metadata or {
-                    "label": description or field.replace("_", " "),
-                    "types": ["other_document"],
-                }
-                requirements.append({
-                    "policy_id": policy.policy_id,
-                    "constraint_id": constraint["_clause_id"],
-                    "field": field,
-                    "label": metadata["label"],
-                    "evidence_types": ",".join(metadata["types"]),
-                })
-        return requirements
-
-    @classmethod
-    def _collect_fields(cls, value: Any) -> Set[str]:
-        fields: Set[str] = set()
-        if isinstance(value, dict):
-            field = value.get("field")
-            if isinstance(field, str):
-                fields.add(field)
-            for child in value.values():
-                fields.update(cls._collect_fields(child))
-        elif isinstance(value, list):
-            for child in value:
-                fields.update(cls._collect_fields(child))
-        return fields

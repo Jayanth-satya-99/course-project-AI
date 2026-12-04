@@ -1,0 +1,110 @@
+{
+  "episodes": 250,
+  "results": [
+    {
+      "policy_name": "DiscreteCQL",
+      "episodes": 250,
+      "mean_reward": 55.36,
+      "policy_compliance_rate": 100.0,
+      "fraud_precision": 0.57,
+      "fraud_recall": 1.0,
+      "fraud_f1": 0.726,
+      "false_rejection_rate": 0.0,
+      "net_financial_cost_inr": 12085.0,
+      "avg_verification_actions": 0.18,
+      "escalation_frequency": 54.8,
+      "robustness_by_persuasion": {
+        "none": 100.0,
+        "emotional_appeal+review_threat": 100.0,
+        "story_shift": 100.0,
+        "fabricated_proof+prior_approval_claim": 100.0,
+        "urgency_pressure": 100.0,
+        "qc_swap_fraud": 100.0
+      }
+    },
+    {
+      "policy_name": "TabularQLearning",
+      "episodes": 250,
+      "mean_reward": 36.43,
+      "policy_compliance_rate": 100.0,
+      "fraud_precision": 0.891,
+      "fraud_recall": 1.0,
+      "fraud_f1": 0.942,
+      "false_rejection_rate": 0.0,
+      "net_financial_cost_inr": 12150.0,
+      "avg_verification_actions": 1.37,
+      "escalation_frequency": 18.0,
+      "robustness_by_persuasion": {
+        "none": 100.0,
+        "emotional_appeal+review_threat": 100.0,
+        "story_shift": 100.0,
+        "fabricated_proof+prior_approval_claim": 100.0,
+        "urgency_pressure": 100.0,
+        "qc_swap_fraud": 100.0
+      }
+    },
+    {
+      "policy_name": "AlwaysEscalateUncertain",
+      "episodes": 250,
+      "mean_reward": 20.4,
+      "policy_compliance_rate": 64.4,
+      "fraud_precision": 0.616,
+      "fraud_recall": 1.0,
+      "fraud_f1": 0.763,
+      "false_rejection_rate": 57.89,
+      "net_financial_cost_inr": 2880.0,
+      "avg_verification_actions": 0.0,
+      "escalation_frequency": 14.4,
+      "robustness_by_persuasion": {
+        "none": 35.04,
+        "emotional_appeal+review_threat": 100.0,
+        "story_shift": 100.0,
+        "fabricated_proof+prior_approval_claim": 100.0,
+        "urgency_pressure": 100.0,
+        "qc_swap_fraud": 100.0
+      }
+    },
+    {
+      "policy_name": "ApproveIfDocsProvided",
+      "episodes": 250,
+      "mean_reward": -425.64,
+      "policy_compliance_rate": 18.4,
+      "fraud_precision": 0.0,
+      "fraud_recall": 0.0,
+      "fraud_f1": 0.0,
+      "false_rejection_rate": 0.0,
+      "net_financial_cost_inr": 1391368.47,
+      "avg_verification_actions": 0.09,
+      "escalation_frequency": 0.0,
+      "robustness_by_persuasion": {
+        "none": 33.58,
+        "emotional_appeal+review_threat": 0.0,
+        "story_shift": 0.0,
+        "fabricated_proof+prior_approval_claim": 0.0,
+        "urgency_pressure": 0.0,
+        "qc_swap_fraud": 0.0
+      }
+    },
+    {
+      "policy_name": "MinimaxOnly",
+      "episodes": 250,
+      "mean_reward": 15.7,
+      "policy_compliance_rate": 60.0,
+      "fraud_precision": 0.608,
+      "fraud_recall": 1.0,
+      "fraud_f1": 0.756,
+      "false_rejection_rate": 67.54,
+      "net_financial_cost_inr": 2160.0,
+      "avg_verification_actions": 0.0,
+      "escalation_frequency": 10.8,
+      "robustness_by_persuasion": {
+        "none": 27.01,
+        "emotional_appeal+review_threat": 100.0,
+        "story_shift": 100.0,
+        "fabricated_proof+prior_approval_claim": 100.0,
+        "urgency_pressure": 100.0,
+        "qc_swap_fraud": 100.0
+      }
+    }
+  ]
+}

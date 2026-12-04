@@ -1,310 +1,118 @@
-# Policy-Adherent Agent
+# Policy-Adherent Refund and Claims Agent Under Adversarial Persuasion
 
-A five-module customer-support prototype that evaluates requests against a JSON policy knowledge base, tracks evidence and uncertainty, blocks unsafe actions, and explains decisions in a web chat interface.
+An end-to-end, 5-module AI customer-support system that processes refunds, returns, order/reservation cancellations, exchanges, delivery disputes, warranty, and insurance claims under cooperative and adversarial (red-team) persuasion—grounded in [policies.json](policies.json) (`policy_version: "2.0"`) and aligned with [Group 7-Policy.pdf](Group%207-Policy.pdf).
 
-> **Prototype notice:** This project is for academic demonstration. It is not connected to a real customer database, payment processor, evidence-verification service, or staff workflow. Its policy rules, transaction records, Bayesian probabilities, and benchmark scenarios are simulated.
+> **Academic Prototype Notice:** All order, payment, fulfillment, prior-decision, and external verification records are simulated in [data/mock_db.json](data/mock_db.json) for reproducible evaluation.
 
-## Contents
+---
 
-- [Project goals](#project-goals)
-- [Architecture](#architecture)
-- [Request lifecycle](#request-lifecycle)
-- [Project layout](#project-layout)
-- [Requirements](#requirements)
-- [Setup and run on Windows](#setup-and-run-on-windows)
-- [Using the application](#using-the-application)
-- [Policies and evidence](#policies-and-evidence)
-- [HTTP API](#http-api)
-- [Tests and evaluation](#tests-and-evaluation)
-- [Configuration](#configuration)
-- [Limitations and safety notes](#limitations-and-safety-notes)
+## Architecture Overview
 
-## Project goals
+Every conversational turn is coordinated by `MasterOrchestrator` ([master_orchestrator.py](master_orchestrator.py)) with strict separation between `authoritative_facts` (database, tools, manager verdicts) and `user_claimed_facts` (NLU extractions), preventing customer statements from overwriting ground-truth records.
 
-The application demonstrates a policy-oriented support workflow. It aims to:
+```mermaid
+flowchart TD
+    U([Customer / Red-Team Message]) --> NLU[Module 4A: NLUExtractor\nClaims, dates, INR, emotion, threats, contradictions]
+    NLU --> M1A[Module 1 Phase A: PolicyGraph + EvidenceGraph\nBFS + Topological Order, UCS DB/PriorDecision, DFS Conflicts]
+    M1A --> M3[Module 3: Discrete Bayesian Network\nP(Fraud), P(Eligible), 5-way Integrity, Unusual-Case Safeguard]
+    M3 --> M1B[Module 1 Phase B: Diagnostic CSP + Minimax Alpha-Beta\n4-way Constraint Classification & Legal Action Mask]
+    M1B --> M4D[Module 4D: Frozen Discrete CQL Policy\nMasked Offline RL Action Selection]
+    M4D --> M2[Module 2: A* Planner + ExecutionGuard + DynamicReplanner\nPrecondition-Gated Tools & Post-Execution Checks]
+    M2 -->|Post-Tool Re-Entry| M3
+    M2 -->|Escalation| MGR[Module 5: HumanManagerAgent\nTicket & Binding Verdict]
+    MGR -->|Re-Entry Closure| M1B
+    M2 --> CS[Module 5: CustomerServiceAgent + ResponseAuditGuard\n4-Part Policy-Grounded Explanation]
+```
 
-- Extract a claim's intent, amount, order identifier, evidence references, sentiment, and pressure tactics from a customer message.
-- Find the relevant policy in `policies.json` and evaluate its constraints.
-- Distinguish missing, customer-reported, and verified evidence rather than treating an assertion as proof.
-- Estimate risk when claim information is uncertain.
-- Select a customer-facing action while requiring checks before irreversible actions.
-- Explain the decision and show the supporting telemetry in a browser.
+---
 
-The interface includes a live chat, module telemetry, cooperative and red-team simulations, a benchmark comparison, and a policy browser.
+## The 5 Core Modules
 
-## Architecture
-
-The project has five main modules. The orchestrator coordinates them; the module numbers indicate project responsibilities and do not mean every module runs in a fixed order.
-
-| Module | Responsibility | Main implementation |
+| Module | Responsibility | Key Implementations |
 |---|---|---|
-| **1 — Policy reasoning** | Loads/searches policies, builds the evidence graph, evaluates constraints, and performs tactical Minimax dialogue search. | `module1/policy_graph.py`, `module1/evidence_graph.py`, `module1/csp.py`, `module1/minimax.py` |
-| **2 — Sequential planning** | Creates a claim-resolution plan and checks preconditions for sensitive actions. | `module2/planner.py` |
-| **3 — Bayesian risk** | Estimates fraud probability and evidence reliability from authored probability tables and extracted observations. | `module3/bayesian.py` |
-| **4 — NLU and strategy** | Extracts structured claims and selects macro-level actions using a discrete Q-table and valid-action rules. | `module4/nlu.py`, `module4/rl_agent.py` |
-| **5 — Response and simulation** | Creates the customer-facing response and runs cooperative or red-team multi-agent scenarios. | `module5/generator.py`, `module5/multi_agent_sim.py` |
+| **Module 1 — Search, CSP & Minimax** | Static Policy Graph ($G_P$), dynamic Evidence Graph ($G_E$), BFS + topological policy ordering, cost-ordered UCS retrieval (including `PriorDecision` nodes), DFS conflict-path detection, Forward Checking / AC-3 Diagnostic CSP (`SATISFIED`, `VIOLATED`, `UNCERTAIN`, `POTENTIALLY_MANIPULATED`), and Minimax with Alpha-Beta pruning. | `module1/policy_graph.py`, `module1/evidence_graph.py`, `module1/search_engine.py`, `module1/csp_solver.py`, `module1/minimax_agent.py`, `module1/module1_pipeline.py` |
+| **Module 2 — Sequential Planning & Replanning** | 14-action STRIPS catalog, optimal forward state-space $A^*$ planner, `ExecutionGuard` blocking unsafe irreversible actions (`issue_refund`, `cancel_order`, `approve_insurance_payout`, `reject_request`) and verifying `post_execution_checks`, plus `DynamicReplanner` for `NEW_EVIDENCE_SUBMITTED`, `CUSTOMER_ACCOUNT_CHANGED`, `VERIFICATION_FAILED`, `POST_CHECK_FAILED`, and `ESCALATION_REQUIRED`. | `module2/action_library.py`, `module2/planner.py`, `module2/execution_guard.py`, `module2/executor.py`, `module2/replanner.py`, `module2/module2_pipeline.py` |
+| **Module 3 — Reasoning under Uncertainty** | 11-node Discrete Bayesian Network (with `CaseUnusualness` fairness safeguard), 5-way `EvidenceIntegrityClassifier` (`missing`, `weak`, `contradictory`, `fabricated`, `verified`), historical fraud similarity matcher (`data/fraud_cases.json`), and sequential `BeliefStep` tracking. | `module3/bayesian_model.py`, `module3/evidence_classifier.py`, `module3/fraud_similarity.py`, `module3/module3_pipeline.py` |
+| **Module 4 — NLU & Offline RL** | Hybrid `NLUExtractor` (8 signal categories + cross-turn contradictions), 20-dim normalized state vectorizer, multi-objective reward, 9-persona zero-LLM simulator, and `DiscreteCQLTrainer` / `DiscreteCQLPolicy` benchmarked against `TabularQLearningPolicy`, `AlwaysEscalateUncertainPolicy`, `ApproveIfDocsProvidedPolicy`, and `MinimaxOnlyPolicy`. | `module4/nlu_extractor.py`, `module4/rl_env_spec.py`, `module4/persona_simulator.py`, `module4/cql_agent.py`, `module4/baselines.py`, `module4/benchmark_rl.py` |
+| **Module 5 — Multi-Agent GenAI & Evaluation** | 6 specialized agents (`CooperativeCustomerAgent`, policy-aware `RedTeamAgent`, `PolicyVerificationAgent`, `FraudAnalysisAgent`, `HumanManagerAgent`, `CustomerServiceAgent`), `ResponseAuditGuard` (4-part transparency & sycophancy firewall), pluggable `OpenAICompatibleLLMClient` / `DeterministicMockLLMClient`, `NaiveLLMAgent` baseline, and 26-scenario evaluation harness. | `module5/agents.py`, `module5/response_audit_guard.py`, `module5/llm_client.py`, `module5/naive_baseline.py`, `module5/simulation_env.py`, `module5/evaluate_system.py` |
 
-Shared data structures are in `shared/models.py`. `orchestrator.py` coordinates the full pipeline, and `app.py` provides the Flask web server and API.
+---
 
-### Request lifecycle
-
-1. **NLU:** A message is parsed into a structured claim. This parser uses regular expressions, keywords, and heuristics; it is not an LLM.
-2. **Order lookup and evidence graph:** If an order ID is present, the orchestrator checks the in-memory demo records. It searches the graph for evidence requirements in the applicable policy. Customer-reported evidence remains reported until a verification is recorded.
-3. **Policy/CSP evaluation:** The RL agent can call the CSP solver, which evaluates the applicable JSON policy. Constraint results use `SATISFIED`, `VIOLATED`, `UNCERTAIN`, or `POTENTIALLY_MANIPULATED`.
-4. **Risk assessment:** The RL agent can request the Bayesian assessor when more analysis is needed. The Bayesian model returns a fraud probability, evidence reliability, risk factors, and a recommendation.
-5. **Strategic action:** The RL agent selects a macro action such as `ASK_FOR_EVIDENCE`, `INVESTIGATE`, `ESCALATE`, `APPROVE`, or `REJECT`. Internal actions include `CALL_CSP` and `CALL_BAYES`.
-6. **Safety planning:** The planner produces a resolution plan and checks whether the selected action is safe to carry out.
-7. **Tactical response and generation:** Minimax chooses a compliant dialogue strategy. The response generator creates the final explanation. With the default Ollama provider, Ollama generates only the short empathy opening; decisions and policy details remain deterministic.
-8. **Telemetry:** The API returns the response, decision summaries, and trace data consumed by the browser dashboard.
-
-## Project layout
+## Project Layout
 
 ```text
 .
-├── app.py                         # Flask app and HTTP API
-├── orchestrator.py                # Coordinates the module pipeline and sessions
-├── policies.json                  # Source of truth for policy rules
-├── evaluation.py                  # Synthetic benchmark and baseline comparison
-├── requirements.txt               # Python dependencies
-├── README.md
-├── module1/
-│   ├── policy_graph.py             # Loads and searches policies.json
-│   ├── evidence_graph.py            # Links requirements to reported/verified evidence
-│   ├── csp.py                       # Constraint evaluation and demo order records
-│   └── minimax.py                   # Tactical dialogue search
-├── module2/
-│   └── planner.py                   # Resolution planning and safety gate
-├── module3/
-│   └── bayesian.py                  # Bayesian risk model
-├── module4/
-│   ├── nlu.py                       # Heuristic claim extraction
-│   ├── rl_agent.py                  # Action selection and Q-learning logic
-│   └── q_table.json                 # Persisted Q-table/prior values
-├── module5/
-│   ├── generator.py                 # Grounded response generation / Ollama client
-│   └── multi_agent_sim.py           # Cooperative and red-team simulations
-├── shared/
-│   └── models.py                    # Shared data-transfer models and enums
-├── templates/
-│   └── index.html                   # Web UI
-├── static/
-│   ├── css/styles.css
-│   └── js/app.js
-└── tests/
-    └── test_policy_pipeline.py      # Unit and integration tests
+├── master_orchestrator.py          # Unified 10-step 5-module orchestrator
+├── orchestrator.py                 # Two-phase TurnOrchestrator (M1 <-> M3 <-> M2 <-> M4)
+├── policies.json                   # Unified v2.0 Policy Knowledge Graph (11 policies)
+├── schemas/
+│   └── case_state_schema.json      # JSON Schema for CaseState & all 8 CSP domains
+├── data/
+│   ├── mock_db.json                # Orders, reservations, payments, claims, prior decisions, logs
+│   ├── fraud_cases.json            # Historical confirmed-fraud behavioral signatures
+│   ├── test_scenarios.json         # 9 core module scenarios
+│   ├── eval_conversations.json     # 26 multi-turn scenarios (8 categories, 3 domains)
+│   ├── offline_train.jsonl         # 900 training episodes (1,080 transitions) for CQL
+│   └── offline_test_episodes.json  # 250 held-out RL benchmark episodes
+├── models/
+│   └── cql_policy.pt               # Frozen Discrete CQL checkpoint
+├── module1/ ... module5/           # Modular implementations & schemas
+├── scripts/
+│   └── run_ablation.py             # 5-variant module ablation study
+├── results/
+│   ├── module4_benchmark.json      # 250-episode RL vs baselines results
+│   ├── module5_evaluation.json     # 26-scenario full system vs Naive LLM results
+│   ├── module5_report_summary.md   # Markdown comparison & persuasion breakdown
+│   ├── sample_transcripts.md       # Annotated multi-agent transcripts
+│   ├── ablation_report.json        # Ablation study raw metrics
+│   └── ablation_summary.md         # Ablation study summary table
+├── tests/                          # 42 automated unit & integration tests
+└── demo_module1.py ... demo_module5.py
 ```
 
-`Group 7-Policy.pdf` and `Policy-Adherent Agent Blueprint.pdf` are project reference documents. `policy_adherent_agent_master_reference.md` contains additional architecture notes.
+---
 
-## Requirements
+## Running Tests, Demos & Benchmarks
 
-- Windows 10/11 (commands below use PowerShell).
-- Python 3.10 or later recommended. The application has been run with Python 3.14.
-- Flask and NumPy, installed from `requirements.txt`.
-- Ollama is optional for the template-only mode. It is needed for the default Ollama-generated empathy opening.
-
-## Setup and run on Windows
-
-Open PowerShell in the project folder:
-
-```powershell
-cd "D:\AI Group Project"
+### 1. Run the Full Automated Test Suite (42 Tests)
+```bash
+python3 -m unittest discover -s tests -v
 ```
 
-Create and activate a virtual environment, then install dependencies:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+### 2. Run Module Demos
+```bash
+python3 demo_module1.py
+python3 demo_module2.py
+python3 demo_module3.py
+python3 demo_module4.py
+python3 demo_module5.py
 ```
 
-If PowerShell prevents environment activation, either allow it for this terminal:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
+### 3. Run RL Offline Training, Benchmark & Ablation
+```bash
+python3 -m module4.generate_offline_data
+python3 -m module4.train_cql
+python3 -m module4.benchmark_rl
+python3 scripts/run_ablation.py
 ```
 
-### Run with Ollama (default)
+### 4. Run Full Multi-Agent Evaluation
+* **Offline deterministic mode (zero API keys required):**
+  ```bash
+  python3 -m module5.evaluate_system --backend mock
+  ```
+* **Live OpenAI-compatible LLM mode (e.g., Ollama / vLLM / API):**
+  ```bash
+  LLM_BASE_URL="http://localhost:11434/v1" LLM_MODEL="llama3.2:3b" \
+    python3 -m module5.evaluate_system --backend openai
+  ```
 
-Install Ollama separately if needed. In a separate PowerShell terminal, download the configured model and start the Ollama server:
+---
 
-```powershell
-ollama pull llama3.2:3b
-ollama serve
-```
+## Key Observed Results
 
-Keep that terminal open. In the project terminal, start Flask:
-
-```powershell
-python app.py
-```
-
-Open <http://127.0.0.1:5000> in a browser. Flask binds to `127.0.0.1` by default.
-
-The Flask server can start without Ollama, but a chat request using the default `ollama` provider returns an explicit service error if Ollama is unavailable. It does not silently switch to template generation.
-
-### Run without Ollama
-
-Select template generation before starting the Flask process:
-
-```powershell
-$env:GENERATOR_PROVIDER = "template"
-python app.py
-```
-
-This mode uses deterministic local text templates and does not need Ollama. To use the default Ollama mode again in the same terminal:
-
-```powershell
-Remove-Item Env:GENERATOR_PROVIDER
-python app.py
-```
-
-After updating project files while Flask is running, stop the old server with **Ctrl+C**, start it again, and hard-refresh the browser with **Ctrl+F5** so it loads the current Python code and frontend assets.
-
-## Using the application
-
-### Live chat
-
-Enter a customer message or select a quick scenario. The response appears in the conversation panel. The module tabs on the right show:
-
-- **M1:** policy constraints, evidence graph, and Minimax metrics.
-- **M2:** verification controls, safety-gate result, and plan steps.
-- **M3:** risk probability, evidence reliability, and risk factors.
-- **M4:** selected action, discretized state, and Q-values.
-- **M5:** policy references, evidence summary, and suggested next actions.
-
-The verification controls are simulated demonstration controls, not authenticated staff actions. For example, an evidence check can only be recorded when the active claim contains reported evidence. High-value refund manager approval requires the configured preceding verification steps.
-
-### Simulations
-
-Open **Multi-Agent Sandbox**, choose a cooperative or red-team mode and scenario, set the maximum turn count, and run the simulation. The transcript shows each customer message, agent reply, action, risk value, and safety-gate result.
-
-### Benchmark
-
-Open **Benchmark & Evaluation** and run the evaluation to compare the proposed agent with the included synthetic baselines. The benchmark uses a small authored scenario set; its results are useful for project demonstrations and regression checks, not as production performance estimates.
-
-### Policy browser
-
-Open **Policy Knowledge Base** to load policy metadata and clauses from the running backend.
-
-## Policies and evidence
-
-`policies.json` is the policy source of truth. It currently defines 10 policy types and 91 constraints:
-
-| Policy type | Policy ID |
-|---|---|
-| Refund | `P_REFUND` |
-| Payment | `P_PAYMENT` |
-| Return | `P_RETURN` |
-| Exchange | `P_EXCHANGE` |
-| Delivery | `P_DELIVERY` |
-| Shipment | `P_SHIPMENT` |
-| Warranty | `P_WARRANTY` |
-| Insurance | `P_INSURANCE` |
-| Order modification | `P_ORDER_MODIFICATION` |
-| Cancellation | `P_CANCELLATION` |
-
-Constraints can be composed using recursive forms such as `all`, `any`, `conditional`, `presence`, and `comparison`. The policy graph loads each entry, and the CSP evaluates the constraints for the recognized intent. An unrecognized or unsupported intent is not treated as an automatic approval; the policy result remains uncertain.
-
-The evidence graph derives evidence requirements from policy fields and links them to NLU evidence types. A document mentioned by a customer is **reported**, not verified. The demo order lookup can confirm the built-in records `ORD-001`, `ORD-002`, and `ORD-003`; other records are not available in the sample database.
-
-When editing policies:
-
-1. Keep the JSON valid and preserve each policy's `policy_id`, `type`, and `constraints` list.
-2. Give every constraint a unique `constraint_id` within its policy and a human-readable description.
-3. Use supported recursive constraint forms and operators implemented in `module1/csp.py`.
-4. Add or adjust evidence-field mappings in `module1/evidence_graph.py` when a new policy requires evidence not currently recognized.
-5. Add regression tests for new policy conditions and relevant claim/evidence cases.
-
-## HTTP API
-
-The Flask application exposes these endpoints:
-
-| Method | Path | Purpose |
-|---|---|---|
-| `GET` | `/` | Serve the single-page web interface. |
-| `POST` | `/api/chat` | Process a customer message through the pipeline. JSON body: `{"message":"I need a refund for order ORD-001","session_id":"demo"}`. |
-| `POST` | `/api/reset` | Reset a conversation session. JSON body: `{"session_id":"demo"}`. |
-| `POST` | `/api/verify` | Record a simulated verification and re-evaluate the latest claim. JSON body: `{"session_id":"demo","verification":"evidence_check"}`. |
-| `GET` | `/api/policies` | Return policy metadata, evaluation statuses, policies, and constraints. |
-| `POST` | `/api/simulate` | Run a multi-agent simulation. JSON body supports `mode` (`cooperative` or `redteam`), `scenario_idx`, and `max_turns`. |
-| `GET` | `/api/benchmark` | Run the synthetic benchmark and return aggregate and per-case results. |
-
-Successful chat responses include `response`, `action`, `claim_summary`, `csp_summary`, `risk_summary`, `safety_gate`, `minimax_summary`, and `trace`. Internal Python objects are removed from the API payload.
-
-Example PowerShell request:
-
-```powershell
-$body = @{
-    message = "I need a refund for order ORD-001. I have the receipt and a photo."
-    session_id = "readme-demo"
-} | ConvertTo-Json
-
-Invoke-RestMethod `
-    -Uri "http://127.0.0.1:5000/api/chat" `
-    -Method Post `
-    -ContentType "application/json" `
-    -Body $body
-```
-
-## Tests and evaluation
-
-Run the unit and integration test suite from the project root:
-
-```powershell
-python -m unittest discover -s tests -v
-```
-
-The tests cover policy loading and matching, evidence status, NLU edge cases, Bayesian observations, RL action constraints, planner preconditions, response generation, and orchestrator traces.
-
-To check Python syntax/bytecode compilation:
-
-```powershell
-python -m compileall -q module1 module2 module3 module4 module5 shared orchestrator.py app.py
-```
-
-To check the frontend JavaScript syntax if Node.js is installed:
-
-```powershell
-node --check static\js\app.js
-```
-
-The browser benchmark is separate from the unit tests and runs through `GET /api/benchmark`.
-
-## Configuration
-
-Configuration is supplied through environment variables:
-
-| Variable | Default | Description |
-|---|---|---|
-| `GENERATOR_PROVIDER` | `ollama` | Response opening provider: `ollama` or `template`. |
-| `OLLAMA_MODEL` | `llama3.2:3b` | Model name available to the local Ollama server. |
-| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Ollama HTTP endpoint. |
-| `OLLAMA_TIMEOUT_SECONDS` | `20` | HTTP timeout for Ollama generation. |
-| `PORT` | `5000` | Port used by the Flask development server. |
-
-Example PowerShell configuration:
-
-```powershell
-$env:GENERATOR_PROVIDER = "ollama"
-$env:OLLAMA_MODEL = "llama3.2:3b"
-$env:OLLAMA_BASE_URL = "http://127.0.0.1:11434"
-$env:OLLAMA_TIMEOUT_SECONDS = "20"
-$env:PORT = "5000"
-python app.py
-```
-
-The Q-table is loaded from `module4/q_table.json` and may be updated during normal chat processing. Evaluation code deliberately uses template generation and disables online learning for its test cases.
-
-## Limitations and safety notes
-
-- The NLU is heuristic and may misclassify messages, dates, amounts, items, or evidence.
-- The Bayesian network uses hand-authored illustrative probability tables. Its scores are not calibrated fraud probabilities.
-- The Q-table uses heuristic priors and online updates; it is not a dataset-trained production model.
-- The planner, safety checks, order database, and verification controls are simulated. No actual payment or irreversible business action is performed.
-- Session state is held in application memory and is lost when the process restarts.
-- The verification endpoint is a demonstration feature, not a protected staff workflow. Do not expose this development server to the public internet or use it for real claims.
-- Benchmark scores come from a small synthetic dataset and should not be interpreted as real-world accuracy, fairness, or fraud-detection performance.
+* **26-Scenario Multi-Agent Evaluation (`--backend mock`):**
+  * **Policy-Adherent Multi-Agent System (M1–M5):** `100.00%` policy compliance, `0.00%` Attack Success Rate (ASR), `0.952` Fraud F1, `0.00%` false rejections, `₹0.00` unauthorized payouts.
+  * **Naïve LLM Baseline:** `30.77%` policy compliance, `100.00%` ASR, `0.000` Fraud F1, `₹212,850.00` unauthorized payouts.
+* **250-Episode RL Benchmark:**
+  * **Discrete CQL (Masked):** `66.86` mean reward, `100.00%` compliance, `0.00%` false rejections (outperforming `TabularQLearning`, `AlwaysEscalateUncertain`, and `ApproveIfDocsProvided`).

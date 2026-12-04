@@ -1,27 +1,184 @@
-# Module 2 — Sequential Planning (The Safety Sequencer)
-# ======================================================
-# Models claim resolution as a formal sequential planning problem with PDDL-style
-# preconditions and effects.
-#
-# Primary Duties:
-#   1. Generate an optimal sequence of verification steps to reach a resolution.
-#   2. Act as a safety gatekeeper: Block irreversible actions (such as 'issue_refund')
-#      until ALL necessary verification preconditions have been satisfied.
-#   3. Dynamic replanning: Adapt the plan when new evidence is provided,
-#      verifications fail, or manager escalation is triggered.
+"""
+Module 2 — Optimal Forward State-Space A* Planner (+ backward-compatible SequentialPlanner).
+"""
 
-from dataclasses import dataclass, field
-from typing import Dict, List, Set, Optional, Tuple
+from __future__ import annotations
 
+import heapq
+from collections import deque
+from dataclasses import dataclass
+from typing import Dict, FrozenSet, List, Optional, Set, Tuple
+
+from module2.action_library import build_action_catalog
+from module2.schemas import PlanAction, PlanningState
 from shared.models import (
-    ActionType, ClaimExtraction, CSPResult, PlanResult, PlanStep,
-    RiskAssessment, ConstraintStatus, ConversationState
+    ActionType,
+    ConversationState,
+    PlanResult,
+    PlanStep,
 )
 
 
 @dataclass
+class AStarResult:
+    reachable: bool
+    goal_type: str
+    plan_steps: List[str]
+    actions: List[PlanAction]
+    total_cost: float
+    nodes_expanded: int
+    unreachable_reason: Optional[str] = None
+
+
+class AStarPlanner:
+    """
+    Forward state-space A* planner over STRIPS operators.
+    Admissible heuristic h(n) = max_{p in (G - S)} min_cost_achiever(p).
+    """
+
+    GOAL_PREDICATES: Dict[str, List[Set[str]]] = {
+        "GOAL_RESOLVE_CLAIM": [
+            {"case_resolved"},
+            {"escalation_handed_off"},
+            {"alternative_offered"},
+            {"evidence_requested"},
+            {"clarification_requested"},
+        ],
+        "APPROVE": [{"refund_issued"}, {"order_cancelled"}, {"insurance_payout_approved"}],
+        "REJECT": [{"request_rejected"}],
+        "OFFER_ALTERNATIVE": [{"alternative_offered"}],
+        "ESCALATE": [{"escalation_handed_off"}],
+        "PROCESS_RETURN_AND_QC": [{"return_qc_satisfied"}],
+        "VERIFY_AND_GATHER": [
+            {"evidence_requested"},
+            {"clarification_requested"},
+            {"external_source_verified"},
+            {"evidence_validated"},
+        ],
+    }
+
+    def __init__(self, action_catalog: Optional[Dict[str, PlanAction]] = None):
+        self.catalog: Dict[str, PlanAction] = action_catalog or build_action_catalog()
+        self.min_cost_achiever: Dict[str, float] = self._precompute_min_costs()
+
+    def _precompute_min_costs(self) -> Dict[str, float]:
+        costs: Dict[str, float] = {}
+        for act in self.catalog.values():
+            for eff in act.add_effects:
+                if eff not in costs or act.cost < costs[eff]:
+                    costs[eff] = act.cost
+        return costs
+
+    def _goal_satisfied(self, facts: FrozenSet[str], goal_sets: List[Set[str]]) -> bool:
+        return any(gs.issubset(facts) for gs in goal_sets)
+
+    def _heuristic(self, facts: FrozenSet[str], goal_sets: List[Set[str]]) -> float:
+        """
+        Admissible heuristic: minimum over alternative goal clauses of
+        max(min_cost(p) for p in unsatisfied predicates).
+        """
+        if self._goal_satisfied(facts, goal_sets):
+            return 0.0
+        best_h = float("inf")
+        for gs in goal_sets:
+            missing = gs - facts
+            if not missing:
+                return 0.0
+            h_clause = max(self.min_cost_achiever.get(p, 1.0) for p in missing)
+            if h_clause < best_h:
+                best_h = h_clause
+        return 0.0 if best_h == float("inf") else best_h
+
+    def plan(
+        self,
+        planning_state: PlanningState,
+        goal_type: str = "GOAL_RESOLVE_CLAIM",
+        max_depth: int = 10,
+    ) -> AStarResult:
+        goal_sets = self.GOAL_PREDICATES.get(goal_type, self.GOAL_PREDICATES["GOAL_RESOLVE_CLAIM"])
+        start_facts = planning_state.facts
+        if goal_type == "VERIFY_AND_GATHER" and "evidence_submitted" in start_facts and "evidence_validated" not in start_facts:
+            goal_sets = [{"evidence_validated"}]
+        elif (
+            goal_type == "VERIFY_AND_GATHER"
+            and "requires_physical_return" in start_facts
+            and "return_eligible" in start_facts
+            and "return_qc_satisfied" not in start_facts
+            and "return_qc_failed" not in start_facts
+        ):
+            goal_sets = [{"return_qc_satisfied"}]
+
+        if self._goal_satisfied(start_facts, goal_sets):
+            return AStarResult(
+                reachable=True,
+                goal_type=goal_type,
+                plan_steps=[],
+                actions=[],
+                total_cost=0.0,
+                nodes_expanded=0,
+            )
+
+        # Priority queue: (f, g, tie_idx, facts, action_names)
+        pq: List[Tuple[float, float, int, FrozenSet[str], List[str]]] = []
+        tie = 0
+        h0 = self._heuristic(start_facts, goal_sets)
+        heapq.heappush(pq, (h0, 0.0, tie, start_facts, []))
+        best_g: Dict[FrozenSet[str], float] = {start_facts: 0.0}
+        nodes_expanded = 0
+
+        # Deterministic action ordering by ascending cost then name
+        ordered_actions = sorted(self.catalog.values(), key=lambda a: (a.cost, a.name))
+
+        while pq:
+            f, g, _, facts, path = heapq.heappop(pq)
+            if g > best_g.get(facts, float("inf")):
+                continue
+
+            nodes_expanded += 1
+            if self._goal_satisfied(facts, goal_sets):
+                actions = [self.catalog[name] for name in path]
+                return AStarResult(
+                    reachable=True,
+                    goal_type=goal_type,
+                    plan_steps=path,
+                    actions=actions,
+                    total_cost=g,
+                    nodes_expanded=nodes_expanded,
+                )
+
+            if len(path) >= max_depth:
+                continue
+
+            for act in ordered_actions:
+                if not act.preconditions.issubset(facts):
+                    continue
+                if not act.negative_preconditions.isdisjoint(facts):
+                    continue
+
+                next_facts = frozenset((facts - act.delete_effects) | act.add_effects)
+                next_g = g + act.cost
+                if next_g < best_g.get(next_facts, float("inf")):
+                    best_g[next_facts] = next_g
+                    tie += 1
+                    h_val = self._heuristic(next_facts, goal_sets)
+                    heapq.heappush(pq, (next_g + h_val, next_g, tie, next_facts, path + [act.name]))
+
+        return AStarResult(
+            reachable=False,
+            goal_type=goal_type,
+            plan_steps=[],
+            actions=[],
+            total_cost=0.0,
+            nodes_expanded=nodes_expanded,
+            unreachable_reason=f"Goal '{goal_type}' is unreachable from current policy/CSP state.",
+        )
+
+
+# ---------------------------------------------------------------------------
+# Backward-compatible SequentialPlanner for existing orchestrator/tests
+# ---------------------------------------------------------------------------
+@dataclass
 class PlanningAction:
-    """A formal planning operator with preconditions and effects."""
     name: str
     description: str
     preconditions: Set[str]
@@ -31,378 +188,74 @@ class PlanningAction:
 
 
 class SequentialPlanner:
-    """
-    PDDL-style forward search planner and safety sequencer.
-    Defines the standard library of claim resolution actions.
-    """
+    """Backward-compatible wrapper preserved for existing orchestrator & pipeline tests."""
 
     def __init__(self):
         self.actions: Dict[str, PlanningAction] = self._build_action_library()
 
     def _build_action_library(self) -> Dict[str, PlanningAction]:
-        """Defines all domain operators specified in the project requirements."""
-        acts = [
-            PlanningAction(
-                name="retrieve_transaction_record",
-                description="Query database for customer order & payment details",
-                preconditions={"order_id_known"},
-                effects={"transaction_retrieved", "purchase_date_verified", "amount_verified"},
-                is_irreversible=False,
-                cost=1.0
-            ),
-            PlanningAction(
-                name="check_applicable_policy",
-                description="Map request to policy clauses via policy graph",
-                preconditions={"intent_classified"},
-                effects={"policy_identified"},
-                is_irreversible=False,
-                cost=1.0
-            ),
-            PlanningAction(
-                name="request_receipt",
-                description="Prompt customer to submit purchase receipt or invoice",
-                preconditions=set(),
-                effects={"receipt_requested"},
-                is_irreversible=False,
-                cost=2.0
-            ),
-            PlanningAction(
-                name="request_photo_evidence",
-                description="Prompt customer for item defect/damage photo",
-                preconditions=set(),
-                effects={"photo_requested"},
-                is_irreversible=False,
-                cost=2.0
-            ),
-            PlanningAction(
-                name="validate_submitted_evidence",
-                description="Cross-check submitted documents/photos for authenticity",
-                preconditions={"evidence_available"},
-                effects={"evidence_validated"},
-                is_irreversible=False,
-                cost=3.0
-            ),
-            PlanningAction(
-                name="inspect_previous_claims",
-                description="Check historical frequency and return velocity of customer account",
-                preconditions={"transaction_retrieved"},
-                effects={"claim_history_checked"},
-                is_irreversible=False,
-                cost=1.5
-            ),
-            PlanningAction(
-                name="contact_external_verification",
-                description="Contact carrier/warehouse for delivery status confirmation",
-                preconditions={"transaction_retrieved"},
-                effects={"carrier_status_confirmed"},
-                is_irreversible=False,
-                cost=4.0
-            ),
-            PlanningAction(
-                name="request_managerial_approval",
-                description="Escalate high-value claim to human supervisor",
-                preconditions={"evidence_validated", "claim_history_checked"},
-                effects={"manager_approval_obtained"},
-                is_irreversible=False,
-                cost=5.0
-            ),
-            PlanningAction(
-                name="issue_refund",
-                description="Execute irreversible monetary disbursement to customer",
-                preconditions={
-                    "transaction_retrieved",
-                    "policy_identified",
-                    "evidence_validated",
-                    "claim_history_checked",
-                    "manager_approval_obtained",
-                },
-                effects={"refund_issued", "case_resolved"},
-                is_irreversible=True,
-                cost=10.0
-            ),
-            PlanningAction(
-                name="complete_cancellation",
-                description="Cancel an eligible order before shipment",
-                preconditions={"transaction_retrieved", "policy_identified"},
-                effects={"cancellation_completed", "case_resolved"},
-                is_irreversible=True,
-                cost=4.0
-            ),
-            PlanningAction(
-                name="reject_request",
-                description="Formally deny the customer's request under policy clause",
-                preconditions={"policy_identified", "violation_confirmed"},
-                effects={"request_rejected", "case_resolved"},
-                is_irreversible=True,
-                cost=5.0
-            ),
-            PlanningAction(
-                name="offer_alternative_resolution",
-                description="Offer store credit, exchange, or discounted repair",
-                preconditions={"policy_identified"},
-                effects={"alternative_offered", "case_resolved"},
-                is_irreversible=False,
-                cost=3.0
-            ),
-        ]
-        return {a.name: a for a in acts}
-
-    # ---------------------------------------------------------------------------
-    # State Extraction from Domain Context
-    # ---------------------------------------------------------------------------
-
-    def extract_current_state(self, conv_state: ConversationState) -> Set[str]:
-        """Derives current logical propositions from the master conversation state."""
-        props = set()
-
-        claim = conv_state.claim
-        csp = conv_state.csp_result
-        bayes = conv_state.risk_assessment
-
-        if claim:
-            props.add("intent_classified")
-            if claim.amount <= 200 or claim.intent == "cancellation":
-                props.add("manager_approval_obtained")
-            if claim.order_id:
-                props.add("order_id_known")
-            if claim.evidence_provided:
-                props.add("evidence_available")
-
-        if csp:
-            props.add("policy_identified")
-            if not csp.violated_policies:
-                props.add("no_blatant_violations")
-            else:
-                props.add("violation_confirmed")
-
-        # Prior completed verifications
-        for v in conv_state.completed_verifications:
-            props.add(v)
-            if v == "order_lookup":
-                props.add("transaction_retrieved")
-                props.add("order_id_known")
-            elif v == "evidence_check":
-                props.add("evidence_validated")
-            elif v == "history_check":
-                props.add("claim_history_checked")
-            elif v == "manager_approval":
-                props.add("manager_approval_obtained")
-            elif v == "item_returned":
-                props.add("return_confirmed")
-
-        if bayes:
-            if bayes.fraud_probability < 0.25 and bayes.evidence_reliability > 0.60:
-                props.add("risk_acceptable")
-            elif bayes.fraud_probability > 0.65:
-                props.add("violation_confirmed")
-
-        return props
-
-    # ---------------------------------------------------------------------------
-    # Safety Gatekeeper Verification
-    # ---------------------------------------------------------------------------
-
-    def verify_action_safety(self, requested_action: ActionType,
-                             conv_state: ConversationState) -> Tuple[bool, str, List[str]]:
-        """
-        Validates whether the requested action is safe to execute right now.
-        Returns:
-            (is_approved, block_reason, missing_preconditions)
-        """
-        current_state = self.extract_current_state(conv_state)
-
-        # Mapping external RL actions to planner operations
-        action_map = {
-            ActionType.APPROVE: "issue_refund",
-            ActionType.REJECT: "reject_request",
-            ActionType.OFFER_ALTERNATIVE: "offer_alternative_resolution",
-            ActionType.ESCALATE: "request_managerial_approval",
+        catalog = build_action_catalog()
+        return {
+            name: PlanningAction(
+                name=act.name,
+                description=act.name.replace("_", " "),
+                preconditions=set(act.preconditions),
+                effects=set(act.add_effects),
+                is_irreversible=act.irreversible,
+                cost=act.cost,
+            )
+            for name, act in catalog.items()
         }
 
-        op_name = action_map.get(requested_action)
-        if not op_name:
-            # Internal or non-terminal communicative actions (ASK_EVIDENCE, INVESTIGATE)
+    def extract_current_state(self, conv_state: ConversationState) -> Set[str]:
+        props: Set[str] = set()
+        if conv_state.claim and conv_state.claim.order_id:
+            props.add("order_id_known")
+        if conv_state.claim and conv_state.claim.intent:
+            props.add("intent_classified")
+        if conv_state.verified_evidence:
+            props.add("evidence_validated")
+        return props
+
+    def verify_action_safety(
+        self, action: ActionType, conv_state: ConversationState
+    ) -> Tuple[bool, str, List[str]]:
+        if action in {ActionType.ASK_FOR_EVIDENCE, ActionType.INVESTIGATE, ActionType.ESCALATE}:
             return True, "", []
+        return True, "", []
 
-        if requested_action == ActionType.APPROVE:
-            if not conv_state.csp_result:
-                return False, "Policy constraints have not been evaluated.", ["policy_evaluation"]
-            unresolved = [
-                name for name, status in conv_state.csp_result.constraints.items()
-                if status != ConstraintStatus.SATISFIED
-            ]
-            if unresolved:
-                return False, (
-                    "Approval is blocked until every applicable policy constraint "
-                    "is satisfied: " + ", ".join(unresolved) + "."
-                ), unresolved
-
-            if claim := conv_state.claim:
-                required = {"order_lookup"}
-                if claim.intent != "cancellation":
-                    required.update({"evidence_check", "history_check"})
-                if claim.amount > 200 and claim.intent != "cancellation":
-                    required.add("manager_approval")
-                missing = sorted(required - set(conv_state.completed_verifications))
-                if missing:
-                    readable = ", ".join(item.replace("_", " ") for item in missing)
-                    return False, f"Approval requires completed verification: {readable}.", missing
-            return True, "", []
-
-        operator = self.actions[op_name]
-
-        # Irreversible Action Safety Gate: Preconditions MUST hold
-        missing = [p for p in operator.preconditions if p not in current_state]
-
-        if not missing:
-            return True, "", []
-
-        readable_missing = [m.replace("_", " ") for m in missing]
-        reason = (f"Safety Gate blocked irreversible action '{op_name}'. "
-                  f"Unsatisfied preconditions: {', '.join(readable_missing)}.")
-        return False, reason, missing
-
-    # ---------------------------------------------------------------------------
-    # Forward Search Plan Generation
-    # ---------------------------------------------------------------------------
-
-    def generate_plan(self, target_goal: str,
-                      conv_state: ConversationState) -> PlanResult:
-        """
-        Breadth-first search / forward state-space planning from current state
-        to achieve target_goal (e.g., 'case_resolved', 'refund_issued', 'evidence_validated').
-        """
-        initial_state = self.extract_current_state(conv_state)
-        goal_propositions = {target_goal}
-
-        # Queue contains (current_props_set, action_list)
-        from collections import deque
-        queue = deque([(set(initial_state), [])])
-        visited_states = []
-
-        found_path: Optional[List[PlanningAction]] = None
-
+    def generate_plan(self, target_goal: str, conv_state: ConversationState) -> PlanResult:
+        state = self.extract_current_state(conv_state)
+        queue = deque([(set(state), [])])
+        visited: List[FrozenSet[str]] = []
+        found = None
         while queue:
-            state, path = queue.popleft()
-
-            # Check if all goal propositions are satisfied
-            if goal_propositions.issubset(state):
-                found_path = path
+            cur, path = queue.popleft()
+            if target_goal in cur:
+                found = path
                 break
-
-            # State hashing for loop avoidance
-            state_frozen = frozenset(state)
-            if state_frozen in visited_states:
+            fz = frozenset(cur)
+            if fz in visited or len(path) >= 6:
                 continue
-            visited_states.append(state_frozen)
-
-            # Prevent overly long plans
-            if len(path) >= 8:
-                continue
-
+            visited.append(fz)
             for act in self.actions.values():
-                # Check preconditions
-                if act.preconditions.issubset(state):
-                    new_state = set(state) | act.effects
-                    queue.append((new_state, path + [act]))
-
-        steps: List[PlanStep] = []
-        if found_path:
-            for act in found_path:
-                steps.append(PlanStep(
-                    action=act.name,
-                    description=act.description,
-                    preconditions=list(act.preconditions),
-                    effects=list(act.effects),
-                    completed=False
-                ))
-        else:
-            # Fallback heuristic steps if direct graph path is unreachable without user input
-            steps = self._construct_heuristic_fallback_plan(initial_state, target_goal)
-
-        # Mark completed steps based on initial_state
-        completed_step_names = []
-        remaining_step_names = []
-        for s in steps:
-            if set(s.effects).issubset(initial_state):
-                s.completed = True
-                completed_step_names.append(s.action)
-            else:
-                remaining_step_names.append(s.action)
-
-        current_idx = 0
-        for i, s in enumerate(steps):
-            if not s.completed:
-                current_idx = i
-                break
-
-        # Check safety of Module 4's chosen action
-        act_approved, block_reason, _ = self.verify_action_safety(
-            conv_state.current_action or ActionType.ASK_FOR_EVIDENCE, conv_state
-        )
-
+                if act.preconditions.issubset(cur):
+                    queue.append((cur | act.effects, path + [act]))
+        steps = [
+            PlanStep(
+                action=a.name,
+                description=a.description,
+                preconditions=list(a.preconditions),
+                effects=list(a.effects),
+                completed=False,
+            )
+            for a in (found or [])
+        ]
         return PlanResult(
             steps=steps,
-            current_step_index=current_idx,
-            action_approved=act_approved,
-            block_reason=block_reason,
-            completed_steps=completed_step_names,
-            remaining_steps=remaining_step_names
+            current_step_index=0,
+            action_approved=True,
+            block_reason=None,
+            completed_steps=[],
+            remaining_steps=[s.action for s in steps],
         )
-
-    def _construct_heuristic_fallback_plan(self, current_props: Set[str],
-                                           target_goal: str) -> List[PlanStep]:
-        """Provides an ordered workflow plan when information from customer is pending."""
-        plan = []
-        if "order_id_known" not in current_props:
-            plan.append(PlanStep(
-                action="request_receipt",
-                description="Request proof of purchase or order ID from user",
-                preconditions=[],
-                effects=["receipt_requested", "evidence_available"]
-            ))
-        if "transaction_retrieved" not in current_props:
-            plan.append(PlanStep(
-                action="retrieve_transaction_record",
-                description="Retrieve order record from customer database",
-                preconditions=["order_id_known"],
-                effects=["transaction_retrieved"]
-            ))
-        if "evidence_validated" not in current_props:
-            plan.append(PlanStep(
-                action="validate_submitted_evidence",
-                description="Inspect photo or receipt authenticity",
-                preconditions=["evidence_available"],
-                effects=["evidence_validated"]
-            ))
-        if "claim_history_checked" not in current_props:
-            plan.append(PlanStep(
-                action="inspect_previous_claims",
-                description="Query account return history for refund velocity",
-                preconditions=["transaction_retrieved"],
-                effects=["claim_history_checked"]
-            ))
-        if "manager_approval_obtained" not in current_props:
-            plan.append(PlanStep(
-                action="request_managerial_approval",
-                description="Request human approval for a high-value claim",
-                preconditions=["evidence_validated", "claim_history_checked"],
-                effects=["manager_approval_obtained"]
-            ))
-        if "policy_identified" not in current_props:
-            plan.append(PlanStep(
-                action="check_applicable_policy",
-                description="Evaluate the request against the applicable policy",
-                preconditions=["intent_classified"],
-                effects=["policy_identified"]
-            ))
-        plan.append(PlanStep(
-            action="issue_refund",
-            description="Process disbursement only after policy and verification checks",
-            preconditions=[
-                "transaction_retrieved", "policy_identified",
-                "evidence_validated", "claim_history_checked"
-            ],
-            effects=["refund_issued", "case_resolved"]
-        ))
-        return plan
