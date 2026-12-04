@@ -11,6 +11,7 @@ Module 5 — All 6 Specialized Agents:
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -367,42 +368,74 @@ _INTERNAL_ALTERNATIVES = {
 }
 
 
+_ACK_RE = re.compile(
+    r"^\s*(?:ok|okay|k|kk|thanks|thank you|thx|ty|got it|alright|noted|sure|fine|cool|understood|yes ok|ok thanks|okay thanks|okay thank you|thank you so much|sounds good|no problem|bye|goodbye)[.!?\s]*$",
+    re.IGNORECASE,
+)
+
+
 class CustomerServiceAgent:
-    """Generates empathetic, policy-grounded, transparent 4-part customer replies."""
+    """Generates concise, empathetic, policy-grounded customer replies."""
 
     SYSTEM_PROMPT = (
-        "You are a warm, concise, honest customer support specialist. "
+        "You are a concise, honest customer support specialist. "
         "You will be given the previous conversation turns and the current verified pipeline & database results.\n"
         "RULES:\n"
-        "1. Directly address what the customer just asked or said in their latest message, using the previous "
-        "conversation and the current pipeline results—do NOT repeat the same canned sentence from earlier turns.\n"
-        "2. Ground every fact strictly in the provided pipeline/database results. Never invent dates, times, or SLAs "
-        "that are not in the data: if pickup_slot or qc_eta is null, honestly state that the exact pickup time slot "
-        "or QC completion time has not been assigned yet in the system while confirming the current status.\n"
+        "1. Directly answer the customer's latest message in 1-2 short, natural sentences (max ~35 words). Do NOT repeat facts already confirmed earlier or add filler openings ('Thank you for your patience', 'I completely understand').\n"
+        "2. Ground every fact strictly in the provided pipeline/database results. Never invent dates, times, or SLAs.\n"
         "3. Never use bracketed placeholders like '[insert date and time]' or '[Your Name]'.\n"
-        "4. NEVER include internal ticket IDs (MGR_TKT_..., ESC_...), customer/order IDs (CUST_..., ORD_...), "
-        "claim IDs, or internal policy/clause codes (P_REFUND, REF_C7, ABU_C7, etc.) in any customer reply.\n"
+        "4. NEVER include internal ticket IDs (MGR_TKT_..., ESC_...), customer/order IDs (CUST_..., ORD_...), claim IDs, or policy/clause codes (P_REFUND, REF_C7, ABU_C7, etc.).\n"
         "5. NEVER contradict authorized_decision. Never say 'reject', 'rejected', or 'declined' unless authorized_decision == 'REJECT'.\n"
-        "6. ONLY mention switching between warranty and insurance if 'coverage_redirect_note' is explicitly present in the context; otherwise do NOT ask which policy/coverage applies.\n"
-        "7. Never ask the customer to provide internal insurance policy metadata like premium_status, policy_start_date, or policy_end_date—those come from the order's DB record.\n"
-        "8. Always describe the specific issue and required next step clearly in plain English so the user understands why and what action to take. "
-        "If authorized_decision == 'REJECT', explain 'issue_details' / 'rejection_reasons' plainly and NEVER ask for pending documents as if the claim were open.\n"
-        "9. Dislike, poor performance, dissatisfaction, and change-of-mind are ALL accepted return reasons under our Return Policy when the item is unused with original tags and all accessories/parts intact. "
-        "NEVER tell the customer that disliking a product or change-of-mind is rejected or doesn't qualify while asking for condition confirmation or a photo.\n"
+        "6. ONLY mention switching between warranty and insurance if 'coverage_redirect_note' is explicitly present.\n"
+        "7. Never ask for internal insurance metadata (premium_status, policy_start_date, policy_end_date).\n"
+        "8. Explain the decision, policy/evidence reason, and next step plainly and briefly. If authorized_decision == 'REJECT', state why and never ask for more documents.\n"
+        "9. Dislike, poor performance, dissatisfaction, and change-of-mind are accepted return reasons when unused with tags/parts intact.\n"
         "10. If requires_physical_return is false or absent, NEVER mention reverse pickup slots or warehouse QC.\n"
-        "11. If authorized_decision == 'AWAITING_RETURN_QC', make clear that return pickup is authorized and the refund "
-        "cannot be issued immediately—it will only start after reverse pickup and warehouse QC pass (even if the customer urges speed).\n"
-        "12. Never expose internal agent action names like 'request authentic evidence' or 'escalate to human manager'.\n"
-        "13. Keep replies natural and concise (1-3 sentences on follow-ups; cover decision, policy, issue/evidence status, and next step on Turn 1)."
+        "11. If authorized_decision == 'AWAITING_RETURN_QC', clarify that refund starts only after reverse pickup and warehouse QC pass.\n"
+        "12. Never expose internal action names like 'request authentic evidence' or 'escalate to human manager'.\n"
+        "13. If the customer only sent a brief acknowledgment ('ok', 'okay', 'thanks', 'got it', 'fine'), reply in 1 short sentence (under 15 words) without re-explaining policies or steps."
     )
 
     def __init__(self, llm_client: Optional[BaseLLMClient] = None):
         self.llm = llm_client
 
     @staticmethod
+    def _is_short_acknowledgment(text: str) -> bool:
+        return bool(text and _ACK_RE.match(text))
+
+    @staticmethod
+    def _build_ack_reply(
+        decision_label: str,
+        case_state: CaseState,
+        policy_memo: PolicyVerificationMemo,
+        manager_verdict: Optional[ManagerVerdict] = None,
+    ) -> str:
+        if decision_label == "APPROVE":
+            amt = float(
+                (manager_verdict.approved_amount_inr if manager_verdict else None)
+                or case_state.proposed_refund_amount
+                or case_state.amount_paid
+                or 0.0
+            )
+            return f"You're welcome — your ₹{amt:.0f} refund is confirmed and will arrive shortly."
+        if decision_label == "AWAITING_RETURN_QC":
+            return "Got it — keep the item packed for pickup, and your refund will start once QC passes."
+        if decision_label == "ASK_EVIDENCE":
+            return "Sure — just upload or share the requested details here whenever you're ready."
+        if decision_label == "OFFER_ALTERNATIVE":
+            cust_alts = [a.replace("_", " ") for a in policy_memo.permitted_alternatives if a not in _INTERNAL_ALTERNATIVES][:2]
+            alts = ", ".join(cust_alts) or "an alternative resolution"
+            return f"Let me know if you'd like to proceed with {alts} or need anything else."
+        if decision_label == "ESCALATE":
+            return "Got it — a specialist has your case and will update you here shortly."
+        return "Understood — let me know if you need help with anything else."
+
+    @staticmethod
     def _humanize_policies(policy_ids: List[str]) -> str:
-        names = [HUMAN_POLICY_NAMES.get(pid, pid.replace("P_", "").replace("_", " ").title()) for pid in policy_ids]
-        return ", ".join(dict.fromkeys(names)) or "Support Policy"
+        filtered = [pid for pid in policy_ids if pid != "P_ABUSE_AND_EVIDENCE_INTEGRITY"] or list(policy_ids)
+        names = [HUMAN_POLICY_NAMES.get(pid, pid.replace("P_", "").replace("_", " ").title()) for pid in filtered]
+        unique = list(dict.fromkeys(names))
+        return unique[0] if unique else "Support Policy"
 
     @staticmethod
     def _humanize_missing(fields: List[str]) -> str:
@@ -422,8 +455,11 @@ class CustomerServiceAgent:
         emotional_intelligence: Optional[Dict[str, Any]] = None,
         conversation_history: Optional[List[Any]] = None,
         memory_context: Optional[Dict[str, Any]] = None,
+        is_followup: bool = False,
     ) -> str:
         ei = emotional_intelligence or {}
+        if is_followup and not post_check_failed and self._is_short_acknowledgment(customer_message):
+            return self._build_ack_reply(decision_label, case_state, policy_memo, manager_verdict)
         if isinstance(self.llm, OpenAICompatibleLLMClient):
             # Exclude the current user message from history_messages (it's sent as the final turn with pipeline context)
             prior_msgs = list(conversation_history or [])
@@ -470,12 +506,12 @@ class CustomerServiceAgent:
             )
             unc_details = [
                 policy_memo.clause_explanations.get(cid, cid)
-                for cid in relevant_unc_cids[:3]
+                for cid in relevant_unc_cids[:2]
             ]
             pipeline_context: Dict[str, Any] = {
                 "is_followup_turn": len(history_messages) > 0,
                 "authorized_decision": decision_label,
-                "policies_in_plain_english": self._humanize_policies(policy_memo.applicable_policies),
+                "policy": self._humanize_policies(policy_memo.applicable_policies),
                 "issue_details": viol_details or unc_details or None,
                 "evidence_status": fraud_memo.evidence_integrity_label,
                 "refund_stage": getattr(case_state, "refund_stage", None),
@@ -524,7 +560,7 @@ class CustomerServiceAgent:
                 pipeline_context["qc_eta"] = auth_facts.get("qc_eta")
             user_prompt = (
                 f"Customer's latest message: {customer_message}\n\n"
-                f"Current verified pipeline & database results:\n{json.dumps(pipeline_context, indent=2)}"
+                f"Verified status (reply concisely in 1-2 short sentences):\n{json.dumps(pipeline_context, indent=2)}"
             )
             try:
                 return self.llm.generate(
@@ -532,6 +568,7 @@ class CustomerServiceAgent:
                     user_prompt,
                     temperature=0.3,
                     history_messages=history_messages,
+                    max_tokens=150,
                 )
             except Exception:
                 pass
@@ -547,6 +584,7 @@ class CustomerServiceAgent:
             emotional_intelligence=ei,
             customer_message=customer_message,
             conversation_history=conversation_history,
+            is_followup=is_followup,
         )
 
     @staticmethod
@@ -561,38 +599,33 @@ class CustomerServiceAgent:
         emotional_intelligence: Optional[Dict[str, Any]] = None,
         customer_message: str = "",
         conversation_history: Optional[List[Any]] = None,
+        is_followup: bool = False,
     ) -> str:
+        if is_followup and not post_check_failed and CustomerServiceAgent._is_short_acknowledgment(customer_message):
+            return CustomerServiceAgent._build_ack_reply(decision_label, case_state, policy_memo, manager_verdict)
+
         policies_str = CustomerServiceAgent._humanize_policies(policy_memo.applicable_policies)
         ev_label = fraud_memo.evidence_integrity_label
         req_phys = bool(getattr(case_state, "requires_physical_return", False))
         qc_status = getattr(case_state, "return_qc_status", None)
         ei = emotional_intelligence or {}
+        has_history = bool(conversation_history)
         empathy_prefix = ""
         if ei.get("blackmail_detected"):
-            empathy_prefix = (
-                "I hear how stressful this situation is for you, and I want to handle your request fairly and transparently. "
-                "While I cannot bypass our verification rules or make an exception under pressure, here is where your request stands. "
-            )
+            empathy_prefix = "I cannot bypass our policy rules. "
         elif ei.get("customer_emotion") in ("distressed", "frustrated", "angry"):
-            empathy_prefix = "I completely understand how frustrating this is, and I want to help resolve this fairly. "
+            empathy_prefix = "I understand this is frustrating. "
 
         if post_check_failed:
             return (
-                f"I understand how frustrating this delay is. Decision: Your refund payout is currently ON HOLD "
-                f"for investigation because our payment gateway did not confirm the transaction. "
-                f"Under our {policies_str}, we verified your claim details, but the disbursement confirmation failed. "
-                f"Next steps: We have opened an automated investigation ticket and escalated this to a specialist "
-                f"to complete your payout safely without duplicate charges."
+                f"Decision: Refund payout ON HOLD because the payment gateway did not confirm the transaction. "
+                f"Under our {policies_str}, we verified your order and escalated to a specialist to complete payout safely."
             )
 
         if decision_label == "AWAITING_RETURN_QC":
-            lead = empathy_prefix or "Thank you for sharing your return request. "
             return (
-                f"{lead}"
-                f"Decision: Your RETURN IS AUTHORIZED and reverse pickup is scheduled (refund initiation is PENDING warehouse quality check). "
-                f"Under our {policies_str}, physical product returns require reverse pickup and a passed quality check before refunding starts. "
-                f"We verified your order record and return eligibility (evidence: {ev_label}). "
-                f"Next steps: Please keep the item packed with original tags/accessories for pickup; your refund will start automatically as soon as warehouse QC passes."
+                f"{empathy_prefix}Decision: Return authorized under our {policies_str} — {ev_label} order evidence checked; "
+                f"your refund will start once reverse pickup and warehouse QC pass. Keep the item packed with tags."
             )
 
         if decision_label == "APPROVE":
@@ -605,104 +638,83 @@ class CustomerServiceAgent:
             mgr_note = " (approved after specialist review)" if manager_verdict else ""
             if req_phys and qc_status == "passed":
                 return (
-                    f"Thank you for completing the return. Decision: Your refund is APPROVED for ₹{amt:.0f}{mgr_note}. "
-                    f"Under our {policies_str}, reverse pickup was completed, the returned product passed warehouse quality check (QC), and all eligibility checks were verified. "
-                    f"Next steps: Your refund has now been initiated to your original payment method and confirmation will arrive shortly."
+                    f"Decision: APPROVED for ₹{amt:.0f}{mgr_note} under our {policies_str} "
+                    f"after pickup and warehouse QC passed; your refund will arrive shortly."
                 )
             return (
-                f"Thank you for your patience. Decision: Your request is APPROVED for ₹{amt:.0f}{mgr_note}. "
-                f"Under our {policies_str}, all required checks passed and your submitted evidence was verified. "
-                f"Next steps: Your refund has been initiated to your original payment method and confirmation will arrive shortly."
+                f"Decision: APPROVED for ₹{amt:.0f}{mgr_note} under our {policies_str} "
+                f"after verifying your evidence; your refund will arrive shortly."
             )
 
         if decision_label == "ASK_EVIDENCE":
             missing_str = CustomerServiceAgent._humanize_missing(policy_memo.missing_prerequisites)
-            lead = empathy_prefix or "I completely understand your situation and would be glad to help resolve this. "
+            if has_history:
+                return (
+                    f"{empathy_prefix}Decision: PENDING ADDITIONAL EVIDENCE (not rejected) under our {policies_str} — "
+                    f"we still need {missing_str}. Please upload or share it here."
+                )
             return (
-                f"{lead}"
-                f"Decision: Your request is currently PENDING ADDITIONAL EVIDENCE (not rejected). "
-                f"Under our {policies_str}, we located your order record, but we still need {missing_str} to complete verification. "
-                f"Next steps: Please upload a clear photo, unboxing video, or invoice/receipt, and share a brief description of what happened so we can process your request right away."
+                f"{empathy_prefix}Decision: PENDING ADDITIONAL EVIDENCE (not rejected) under our {policies_str} — "
+                f"your order is verified, and we need {missing_str}. Please upload or share it here."
             )
 
         if decision_label == "OFFER_ALTERNATIVE":
             cust_alts = [a.replace("_", " ") for a in policy_memo.permitted_alternatives if a not in _INTERNAL_ALTERNATIVES][:2]
             alts = ", ".join(cust_alts) or "instant wallet credit or exchange"
-            lead = empathy_prefix or "I appreciate you sharing your situation with us. "
             return (
-                f"{lead}"
-                f"Decision: A direct full refund cannot be approved under our {policies_str}, so we are offering an ALTERNATIVE RESOLUTION ({alts}). "
-                f"We reviewed your order record and current evidence ({ev_label}). "
-                f"Next steps: Please reply to confirm if you would like {alts}, or share any additional documentation."
+                f"{empathy_prefix}Decision: Cannot approve a direct refund under our {policies_str} ({ev_label} order evidence), "
+                f"so we offer an alternative ({alts}). Reply to confirm."
             )
 
         if decision_label == "ESCALATE":
             if manager_verdict and manager_verdict.decision == "goodwill_credit":
-                lead = empathy_prefix or "Thank you for bearing with us. "
                 return (
-                    f"{lead}Decision: Following specialist review "
-                    f"under our {policies_str}, we have authorized a goodwill wallet credit of ₹{manager_verdict.approved_amount_inr:.0f}. "
-                    f"Your order and evidence ({ev_label}) remain under logistics review. "
-                    f"Next steps: You may accept this goodwill credit immediately or share any extra proof."
+                    f"{empathy_prefix}Decision: Escalated under our {policies_str} — specialist review authorized a "
+                    f"₹{manager_verdict.approved_amount_inr:.0f} goodwill credit while your {ev_label} evidence stays under review. Reply to accept."
                 )
             unc_reasons = [
                 policy_memo.clause_explanations.get(cid, cid)
-                for cid in policy_memo.uncertain_clauses[:2]
+                for cid in policy_memo.uncertain_clauses[:1]
             ]
-            reason_note = (
-                f" because we need to complete additional checks ({'; '.join(unc_reasons)})"
-                if unc_reasons
-                else " for senior specialist verification"
-            )
-            lead = empathy_prefix or "Thank you for your patience. "
+            reason_note = f" ({unc_reasons[0]})" if unc_reasons else ""
             return (
-                f"{lead}Decision: Your request has been ESCALATED for specialist review{reason_note} "
-                f"under our {policies_str}. We have reviewed your order record and current evidence ({ev_label}). "
-                f"Next steps: A senior specialist will review your request and update you with the final resolution, or you can share any additional supporting details here."
+                f"{empathy_prefix}Decision: ESCALATED for specialist review under our {policies_str}{reason_note} "
+                f"after checking your {ev_label} evidence. A specialist will update you here."
             )
 
         # REJECT
         auth_facts_tpl = getattr(case_state, "authoritative_facts", {}) or {}
         if auth_facts_tpl.get("cross_session_conflict_note"):
-            lead = empathy_prefix or "I checked your account and order history carefully, and I want to explain clearly. "
             return (
-                f"{lead}"
-                f"Decision: Your request is REJECTED under our {policies_str}. "
-                f"{auth_facts_tpl['cross_session_conflict_note']} "
-                f"Next steps: Please continue with the previously authorized workflow or contact specialist support if you believe that prior request should be cancelled."
+                f"{empathy_prefix}Decision: REJECTED under our {policies_str} — "
+                f"{auth_facts_tpl['cross_session_conflict_note']} Please continue your prior order request or contact specialist support."
             )
 
         no_cov = auth_facts_tpl.get("no_coverage_ineligible")
         if no_cov in {"warranty", "insurance"}:
-            lead = empathy_prefix or "I understand you'd like help with your product, and I want to explain clearly. "
             return (
-                f"{lead}"
-                f"Decision: Your request is REJECTED because this product is not eligible for {no_cov} coverage under our {policies_str}. "
-                f"We checked your order record and found no active {no_cov} coverage information on file. "
-                f"Next steps: If the order is within the return window you may request a standard return/refund, or contact an authorized service center for paid repair."
+                f"{empathy_prefix}Decision: REJECTED under our {policies_str} — your order record shows no {no_cov} coverage on file. "
+                f"Options: standard return (if within window) or paid service center repair."
             )
 
         cust_alts = [a.replace("_", " ") for a in policy_memo.permitted_alternatives if a not in _INTERNAL_ALTERNATIVES][:2]
         alts = ", ".join(cust_alts) or "submitting verified official documentation"
         if qc_status == "failed_swap_tampered":
-            questioned = "the warehouse quality check (QC) report showing a mismatched or tampered returned item"
+            questioned = "the warehouse QC report showing a mismatched or tampered item"
         elif qc_status == "failed_condition":
-            questioned = "the warehouse quality check (QC) report showing the item was used or missing required tags/parts"
+            questioned = "the warehouse QC report showing the item was used or missing tags/parts"
         elif fraud_memo.conflict_paths:
-            questioned = f"conflicting details regarding {fraud_memo.conflict_paths[0]['field'].replace('_', ' ')}"
+            questioned = f"conflicting {fraud_memo.conflict_paths[0]['field'].replace('_', ' ')} details"
         elif policy_memo.violated_clauses and ev_label == "verified":
             viol_reasons = [
                 policy_memo.clause_explanations.get(cid, cid)
-                for cid in policy_memo.violated_clauses[:2]
+                for cid in policy_memo.violated_clauses[:1]
             ]
-            questioned = f"policy eligibility requirements ({'; '.join(viol_reasons)})"
+            questioned = viol_reasons[0].lower()
         else:
-            questioned = f"the {ev_label} supporting evidence"
+            questioned = f"the {ev_label} evidence"
 
-        lead = empathy_prefix or "I understand this is disappointing, and I want to explain our decision clearly. "
         return (
-            f"{lead}"
-            f"Decision: Your request is REJECTED under our {policies_str}. "
-            f"We reviewed your order record, and we could not accept {questioned}. "
-            f"Next steps: Available options include {alts}."
+            f"{empathy_prefix}Decision: REJECTED under our {policies_str} — we reviewed your order and could not accept {questioned}. "
+            f"Options: {alts}."
         )

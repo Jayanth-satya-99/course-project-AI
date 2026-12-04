@@ -1,0 +1,47 @@
+{
+  "model_type": "calibrated_sigmoid_vlm_attribute_scorer",
+  "feature_names": [
+    "matches_ordered_category",
+    "is_intact_valid_return",
+    "tags_or_accessories_visible",
+    "visual_quality_clear",
+    "visual_quality_blurry",
+    "visual_quality_unreadable",
+    "tampering_suspect",
+    "tampering_confirmed",
+    "token_overlap_ratio",
+    "is_receipt"
+  ],
+  "weights": {
+    "matches_ordered_category": 0.275665,
+    "is_intact_valid_return": 0.221217,
+    "tags_or_accessories_visible": 1.176123,
+    "visual_quality_clear": 0.020564,
+    "visual_quality_blurry": -0.250908,
+    "visual_quality_unreadable": -0.208932,
+    "tampering_suspect": -0.255252,
+    "tampering_confirmed": -1.338902,
+    "token_overlap_ratio": 0.918964,
+    "is_receipt": 0.313349
+  },
+  "bias": -0.547059,
+  "thresholds": {
+    "verified_min": 0.65,
+    "weak_min": 0.35,
+    "contradictory_min": 0.15
+  },
+  "train_metrics": {
+    "count": 145,
+    "mae": 0.0905,
+    "band_accuracy": 0.9172,
+    "too_strict_false_reject_rate": 0.0,
+    "too_easy_false_accept_rate": 0.0
+  },
+  "val_metrics": {
+    "count": 37,
+    "mae": 0.09,
+    "band_accuracy": 0.973,
+    "too_strict_false_reject_rate": 0.0,
+    "too_easy_false_accept_rate": 0.0
+  }
+}

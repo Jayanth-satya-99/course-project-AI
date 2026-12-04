@@ -1,0 +1,12 @@
+# Dependencies for running local Hugging Face vision checkpoints & QLoRA fine-tuning
+# Recommended on Apple Silicon (M3 16 GB): install inside Python 3.11
+#   /opt/homebrew/bin/python3.11 -m pip install -r requirements-hf.txt
+torch>=2.3.0
+torchvision>=0.18.0
+transformers>=4.49.0
+accelerate>=0.34.0
+pillow>=10.0.0
+qwen-vl-utils>=0.0.8
+peft>=0.13.0
+datasets>=3.0.0
+pydantic>=2.0.0

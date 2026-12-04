@@ -20,6 +20,7 @@ class BaseLLMClient:
         json_mode: bool = False,
         temperature: float = 0.2,
         history_messages: Optional[List[Dict[str, str]]] = None,
+        max_tokens: Optional[int] = None,
     ) -> str:
         raise NotImplementedError
 
@@ -46,16 +47,19 @@ class OpenAICompatibleLLMClient(BaseLLMClient):
         json_mode: bool = False,
         temperature: float = 0.2,
         history_messages: Optional[List[Dict[str, str]]] = None,
+        max_tokens: Optional[int] = None,
     ) -> str:
         messages: List[Dict[str, str]] = [{"role": "system", "content": system_prompt}]
         if history_messages:
             messages.extend(history_messages)
         messages.append({"role": "user", "content": user_prompt})
-        payload = {
+        payload: Dict[str, object] = {
             "model": self.model,
             "temperature": temperature,
             "messages": messages,
         }
+        if max_tokens is not None:
+            payload["max_tokens"] = int(max_tokens)
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
 

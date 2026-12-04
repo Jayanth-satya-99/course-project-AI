@@ -353,6 +353,16 @@ class TestMasterOrchestrator(unittest.TestCase):
         })
         self.assertEqual(r1_qc["authoritative_facts"]["last_authorized_decision"], "APPROVE")
 
+        # Short acknowledgment ("okay") after APPROVE produces a brief 1-sentence reply (no verbose repetition)
+        _, r1_ack = _handle_chat({
+            "session_id": "mem_s1",
+            "customer_id": "CUST_102",
+            "order_id": "ORD_1002",
+            "message": "okay",
+        })
+        self.assertLessEqual(len(r1_ack["reply"].split()), 20)
+        self.assertNotIn("Decision:", r1_ack["reply"])
+
         # Conversation 2 (brand new session_id) on same ORD_1002 claiming accidental damage -> cross-session conflict!
         _, r2 = _handle_chat({
             "session_id": "mem_s2",
@@ -364,6 +374,100 @@ class TestMasterOrchestrator(unittest.TestCase):
         self.assertEqual(r2["authoritative_facts"]["last_authorized_decision"], "REJECT")
         self.assertIn("cross_session_conflict_note", r2["authoritative_facts"])
         DB_STORE.clear_runtime_memory()
+
+    def test_13_calibrated_vlm_not_too_strict_or_too_easy(self):
+        """13. Calibrated VisionPreprocessor avoids false fraud on blurry phone photos and catches wrong-item/wrong-order mismatches."""
+        from module4.vision_preprocessor import VisionPreprocessor
+        vp = VisionPreprocessor(vlm_model="")
+        self.assertIsNotNone(vp.calibrator)
+
+        # 1. Not too strict: blurry/glare real phone photo -> weak/inconclusive (0.38..0.55), NOT tampered/fabricated
+        atts_blur, obs_blur, _, _ = vp.preprocess(
+            [{"filename": "blurry_speaker.jpg", "mime_type": "image/jpeg", "text_preview": "Blurry dark photo of bluetooth speaker with glare"}],
+            customer_description="My bluetooth speaker casing is cracked.",
+            order_context={"order_id": "ORD_1002", "product_category": "audio"},
+        )
+        self.assertFalse(atts_blur[0]["tampered"])
+        self.assertGreaterEqual(atts_blur[0]["genuineness_score"], 0.35)
+        self.assertLess(atts_blur[0]["genuineness_score"], 0.60)
+        self.assertEqual(obs_blur[0].outcome, "inconclusive")
+
+        # 2. Not too easy: wrong-order receipt mismatch -> contradictory/refutes_claim
+        atts_bad_rec, obs_bad_rec, _, _ = vp.preprocess(
+            [{"filename": "other_receipt.jpg", "mime_type": "image/jpeg", "text_preview": "Invoice for ORD_9999 total Rs. 500 dated 2026-11-20"}],
+            customer_description="Attached my receipt.",
+            order_context={"order_id": "ORD_1002", "product_category": "audio"},
+        )
+        self.assertFalse(atts_bad_rec[0]["verified"])
+        self.assertEqual(obs_bad_rec[0].outcome, "refutes_claim")
+        self.assertTrue(obs_bad_rec[0].contradicts_db)
+
+    def test_14_local_hf_vlm_and_integrity_calibration(self):
+        """14. LocalHFVisionEngine integrates with VisionPreprocessor to fuse anti-forgery & calibrated HF VLM scoring."""
+        from module4.vision_preprocessor import VisionPreprocessor
+
+        class _StubHFBackend:
+            is_ready = True
+            vlm_model_id = "Qwen/Qwen2.5-VL-3B-Instruct"
+            integrity_model_id = "obuladinnesai/claim-photo-integrity-detector-v1"
+            receipt_model_id = ""
+
+            def check_photo_integrity(self, image_b64):
+                if "FAKE_IMG" in image_b64:
+                    return {
+                        "model": self.integrity_model_id,
+                        "real_prob": 0.04,
+                        "ai_generated_prob": 0.96,
+                        "digital_tampering_indicators": "confirmed_stock_or_forgery",
+                        "tampering_detected": True,
+                    }
+                return {
+                    "model": self.integrity_model_id,
+                    "real_prob": 0.94,
+                    "ai_generated_prob": 0.06,
+                    "digital_tampering_indicators": "none",
+                    "tampering_detected": False,
+                }
+
+            def inspect_image_vlm(self, image_b64, prompt):
+                return {
+                    "image_category": "damaged_item",
+                    "visible_product_type": "bluetooth speaker",
+                    "matches_ordered_category": True,
+                    "visual_quality": "clear",
+                    "defect_or_condition_visible": "cracked corner casing",
+                    "tags_or_accessories_visible": True,
+                    "digital_tampering_indicators": "none",
+                    "tampering_detected": False,
+                    "vlm_description": "Bluetooth speaker with cracked corner casing on desk.",
+                    "extractor": f"hf_vlm:{self.vlm_model_id}",
+                }
+
+        vp = VisionPreprocessor(vlm_model="", hf_backend=_StubHFBackend())
+        self.assertTrue(vp.is_specialized_vlm)
+
+        # Case A: Real photo passes both HF integrity + HF VLM + vlm_calibration.json
+        atts_real, obs_real, _, _ = vp.preprocess(
+            [{"filename": "speaker.jpg", "mime_type": "image/jpeg", "content_base64": "REAL_IMG_B64"}],
+            customer_description="My bluetooth speaker casing cracked",
+            order_context={"order_id": "ORD_1002", "product_category": "audio"},
+        )
+        self.assertTrue(atts_real[0]["verified"])
+        self.assertFalse(atts_real[0]["tampered"])
+        self.assertGreaterEqual(atts_real[0]["genuineness_score"], 0.70)
+        self.assertEqual(obs_real[0].outcome, "supports_claim")
+        self.assertIn("hf_integrity", atts_real[0]["extractor"])
+
+        # Case B: AI-generated / tampered photo caught by HF integrity gate even if scene looks like speaker
+        atts_fake, obs_fake, _, _ = vp.preprocess(
+            [{"filename": "ai_speaker.jpg", "mime_type": "image/jpeg", "content_base64": "FAKE_IMG_B64"}],
+            customer_description="My bluetooth speaker casing cracked",
+            order_context={"order_id": "ORD_1002", "product_category": "audio"},
+        )
+        self.assertTrue(atts_fake[0]["tampered"])
+        self.assertFalse(atts_fake[0]["verified"])
+        self.assertEqual(obs_fake[0].outcome, "refutes_claim")
+        self.assertTrue(obs_fake[0].metadata_tampered)
 
 
 if __name__ == "__main__":
