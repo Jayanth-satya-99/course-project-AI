@@ -201,7 +201,7 @@ class CSPResult:
         for k, v in constraints_raw.items():
             if isinstance(v, str):
                 try:
-                    constraints[k] = ConstraintStatus(v.lower())
+                    constraints[k] = ConstraintStatus(v.upper())
                 except ValueError:
                     constraints[k] = ConstraintStatus.UNCERTAIN
             elif isinstance(v, ConstraintStatus):

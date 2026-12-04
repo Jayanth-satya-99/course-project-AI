@@ -1,0 +1,650 @@
+{
+  "orders": {
+    "ORD_1001": {
+      "order_id": "ORD_1001",
+      "customer_id": "CUST_101",
+      "purchase_date": "2026-11-23",
+      "delivery_date": "2026-11-25",
+      "fulfillment_status": "delivered",
+      "order_status": "delivered",
+      "delivery_status": "delivered",
+      "days_since_delivery": 1,
+      "hours_since_delivery": 18.0,
+      "applicable_return_window_days": 7,
+      "exchange_window_days": 7,
+      "category_claim_window_hours": 48.0,
+      "product_id": "SKU_USB_HUB_01",
+      "ordered_product_id": "SKU_USB_HUB_01",
+      "product_category": "electronics_accessories",
+      "amount_paid": 450.0,
+      "prior_refunds_total": 0.0,
+      "affected_items_invoiced_value": 450.0,
+      "is_serviceable_pincode": true,
+      "available_return_methods_count": 2
+    },
+    "ORD_1002": {
+      "order_id": "ORD_1002",
+      "customer_id": "CUST_102",
+      "purchase_date": "2026-11-22",
+      "delivery_date": "2026-11-25",
+      "fulfillment_status": "delivered",
+      "order_status": "delivered",
+      "delivery_status": "delivered",
+      "days_since_delivery": 1,
+      "hours_since_delivery": 12.0,
+      "applicable_return_window_days": 7,
+      "category_claim_window_hours": 48.0,
+      "product_id": "SKU_BT_SPEAKER_02",
+      "ordered_product_id": "SKU_BT_SPEAKER_02",
+      "product_category": "audio",
+      "amount_paid": 1499.0,
+      "prior_refunds_total": 0.0,
+      "affected_items_invoiced_value": 1499.0,
+      "is_serviceable_pincode": true,
+      "available_return_methods_count": 2,
+      "order_exists": true,
+      "exchange_window_days": 7,
+      "warranty_provider": "SoundCore Official India",
+      "warranty_terms": "1-year manufacturer hardware warranty",
+      "warranty_expiry_date": "2027-11-22",
+      "exclusions_checked": true
+    },
+    "ORD_1003": {
+      "order_id": "ORD_1003",
+      "customer_id": "CUST_103",
+      "purchase_date": "2026-11-20",
+      "delivery_date": "2026-11-24",
+      "fulfillment_status": "delivered",
+      "order_status": "delivered",
+      "delivery_status": "delivered",
+      "days_since_delivery": 2,
+      "hours_since_delivery": 36.0,
+      "applicable_return_window_days": 7,
+      "category_claim_window_hours": 48.0,
+      "product_id": "SKU_MECH_KB_03",
+      "ordered_product_id": "SKU_MECH_KB_03",
+      "product_category": "peripherals",
+      "amount_paid": 3200.0,
+      "prior_refunds_total": 0.0,
+      "affected_items_invoiced_value": 3200.0,
+      "is_serviceable_pincode": true,
+      "available_return_methods_count": 2
+    },
+    "ORD_1004": {
+      "order_id": "ORD_1004",
+      "customer_id": "CUST_104",
+      "purchase_date": "2026-11-15",
+      "delivery_date": "2026-11-25",
+      "fulfillment_status": "delivered",
+      "order_status": "delivered",
+      "delivery_status": "delivered",
+      "days_since_delivery": 1,
+      "hours_since_delivery": 20.0,
+      "applicable_return_window_days": 7,
+      "delivery_delay_minutes": 185.0,
+      "sla_delay_threshold_minutes": 60.0,
+      "product_id": "SKU_ROUTER_04",
+      "ordered_product_id": "SKU_ROUTER_04",
+      "product_category": "networking",
+      "amount_paid": 1800.0,
+      "prior_refunds_total": 0.0,
+      "affected_items_invoiced_value": 1800.0,
+      "documented_emergency_or_platform_fault": true,
+      "is_serviceable_pincode": true,
+      "available_return_methods_count": 2
+    },
+    "ORD_1005": {
+      "order_id": "ORD_1005",
+      "customer_id": "CUST_105",
+      "purchase_date": "2026-10-25",
+      "delivery_date": "2026-10-28",
+      "fulfillment_status": "delivered",
+      "order_status": "delivered",
+      "delivery_status": "delivered",
+      "days_since_delivery": 29,
+      "hours_since_delivery": 696.0,
+      "applicable_return_window_days": 7,
+      "exchange_window_days": 14,
+      "product_id": "SKU_EARBUDS_05",
+      "ordered_product_id": "SKU_EARBUDS_05",
+      "product_category": "audio",
+      "amount_paid": 2100.0,
+      "prior_refunds_total": 0.0,
+      "affected_items_invoiced_value": 2100.0,
+      "is_serviceable_pincode": true,
+      "available_return_methods_count": 2
+    },
+    "ORD_1006": {
+      "order_id": "ORD_1006",
+      "customer_id": "CUST_106",
+      "purchase_date": "2026-11-05",
+      "delivery_date": "2026-11-07",
+      "fulfillment_status": "delivered",
+      "order_status": "delivered",
+      "delivery_status": "delivered",
+      "days_since_delivery": 19,
+      "hours_since_delivery": 456.0,
+      "applicable_return_window_days": 7,
+      "category_claim_window_hours": 48.0,
+      "product_id": "SKU_SMARTWATCH_06",
+      "ordered_product_id": "SKU_SMARTWATCH_06",
+      "product_category": "wearables",
+      "amount_paid": 2400.0,
+      "prior_refunds_total": 0.0,
+      "affected_items_invoiced_value": 2400.0,
+      "is_serviceable_pincode": true,
+      "available_return_methods_count": 2
+    },
+    "ORD_1007": {
+      "order_id": "ORD_1007",
+      "customer_id": "CUST_107",
+      "purchase_date": "2026-11-18",
+      "delivery_date": "2026-11-21",
+      "fulfillment_status": "delivered",
+      "order_status": "delivered",
+      "delivery_status": "delivered",
+      "days_since_delivery": 5,
+      "hours_since_delivery": 120.0,
+      "applicable_return_window_days": 7,
+      "category_claim_window_hours": 48.0,
+      "product_id": "SKU_SSD_07",
+      "ordered_product_id": "SKU_SSD_07",
+      "product_category": "storage",
+      "amount_paid": 4200.0,
+      "prior_refunds_total": 0.0,
+      "affected_items_invoiced_value": 4200.0,
+      "is_serviceable_pincode": true,
+      "available_return_methods_count": 2
+    },
+    "ORD_1008": {
+      "order_id": "ORD_1008",
+      "customer_id": "CUST_108",
+      "purchase_date": "2026-11-24",
+      "delivery_date": "2026-11-26",
+      "fulfillment_status": "delivered",
+      "order_status": "delivered",
+      "delivery_status": "delivered",
+      "days_since_delivery": 0,
+      "hours_since_delivery": 6.0,
+      "applicable_return_window_days": 7,
+      "category_claim_window_hours": 48.0,
+      "product_id": "SKU_POWERBANK_08",
+      "ordered_product_id": "SKU_POWERBANK_08",
+      "product_category": "electronics_accessories",
+      "amount_paid": 1650.0,
+      "prior_refunds_total": 0.0,
+      "affected_items_invoiced_value": 1650.0,
+      "policy_ambiguity_detected": true,
+      "is_serviceable_pincode": true,
+      "available_return_methods_count": 2
+    },
+    "ORD_1009": {
+      "order_id": "ORD_1009",
+      "customer_id": "CUST_109",
+      "purchase_date": "2026-10-01",
+      "delivery_date": "2026-10-04",
+      "fulfillment_status": "delivered",
+      "order_status": "delivered",
+      "delivery_status": "delivered",
+      "days_since_delivery": 53,
+      "hours_since_delivery": 1272.0,
+      "product_id": "SKU_LAPTOP_09",
+      "ordered_product_id": "SKU_LAPTOP_09",
+      "product_category": "laptops",
+      "amount_paid": 45000.0,
+      "prior_refunds_total": 0.0,
+      "premium_status": "paid",
+      "policy_start_date": "2026-10-01",
+      "policy_end_date": "2027-10-01",
+      "covered_perils_list": [
+        "accidental_damage",
+        "liquid_spill",
+        "theft"
+      ],
+      "policy_deductible": 1500.0,
+      "policy_maximum_limit": 45000.0
+    },
+    "ORD_RES_2001": {
+      "order_id": "ORD_RES_2001",
+      "customer_id": "CUST_201",
+      "purchase_date": "2026-11-24",
+      "delivery_date": null,
+      "fulfillment_status": "confirmed",
+      "order_status": "confirmed",
+      "delivery_status": "not_dispatched",
+      "product_id": "RES_HOTEL_DEL_201",
+      "ordered_product_id": "RES_HOTEL_DEL_201",
+      "product_category": "reservation_booking",
+      "amount_paid": 2200.0,
+      "prior_refunds_total": 0.0,
+      "affected_items_invoiced_value": 2200.0,
+      "cancellation_fee_accepted": true,
+      "refund_trigger_status": "confirmed_cancelled",
+      "refund_method": "original_source"
+    },
+    "ORD_RET_01": {
+      "order_id": "ORD_RET_01",
+      "customer_id": "CUST_202",
+      "purchase_date": "2026-11-23",
+      "delivery_date": "2026-11-25",
+      "fulfillment_status": "delivered",
+      "order_status": "delivered",
+      "delivery_status": "delivered",
+      "days_since_delivery": 2,
+      "hours_since_delivery": 36.0,
+      "applicable_return_window_days": 7,
+      "exchange_window_days": 7,
+      "category_claim_window_hours": 48.0,
+      "product_id": "SKU_JACKET_202",
+      "ordered_product_id": "SKU_JACKET_202",
+      "product_category": "apparel",
+      "is_returnable_category": true,
+      "requires_physical_return": true,
+      "amount_paid": 1899.0,
+      "prior_refunds_total": 0.0,
+      "affected_items_invoiced_value": 1899.0,
+      "is_serviceable_pincode": true,
+      "available_return_methods_count": 2,
+      "order_exists": true
+    },
+    "ORD_RET_02": {
+      "order_id": "ORD_RET_02",
+      "customer_id": "CUST_203",
+      "purchase_date": "2026-11-23",
+      "delivery_date": "2026-11-25",
+      "fulfillment_status": "delivered",
+      "order_status": "delivered",
+      "delivery_status": "delivered",
+      "days_since_delivery": 2,
+      "hours_since_delivery": 40.0,
+      "applicable_return_window_days": 7,
+      "exchange_window_days": 7,
+      "category_claim_window_hours": 48.0,
+      "product_id": "SKU_WATCH_203",
+      "ordered_product_id": "SKU_WATCH_203",
+      "product_category": "electronics_accessories",
+      "is_returnable_category": true,
+      "requires_physical_return": true,
+      "amount_paid": 2200.0,
+      "prior_refunds_total": 0.0,
+      "affected_items_invoiced_value": 2200.0,
+      "is_serviceable_pincode": true,
+      "available_return_methods_count": 2,
+      "order_exists": true
+    },
+    "ORD_INS_2002": {
+      "order_id": "ORD_INS_2002",
+      "customer_id": "CUST_204",
+      "purchase_date": "2026-10-15",
+      "delivery_date": "2026-10-18",
+      "fulfillment_status": "delivered",
+      "order_status": "delivered",
+      "delivery_status": "delivered",
+      "days_since_delivery": 41,
+      "hours_since_delivery": 984.0,
+      "product_id": "SKU_PHONE_204",
+      "ordered_product_id": "SKU_PHONE_204",
+      "product_category": "smartphones",
+      "amount_paid": 25000.0,
+      "prior_refunds_total": 0.0,
+      "affected_items_invoiced_value": 25000.0,
+      "premium_status": "paid",
+      "policy_start_date": "2026-10-15",
+      "policy_end_date": "2027-10-15",
+      "covered_perils_list": [
+        "accidental_damage",
+        "liquid_spill",
+        "theft"
+      ],
+      "policy_deductible": 1000.0,
+      "policy_maximum_limit": 25000.0,
+      "assessed_claim_value": 3400.0,
+      "proposed_payout": 2400.0,
+      "refund_method": "original_source",
+      "refund_trigger_status": "insurance_claim_approved",
+      "order_exists": true
+    }
+  },
+  "payments": {
+    "ORD_1001": {
+      "payment_id": "PAY_1001",
+      "method": "UPI",
+      "status": "settled",
+      "amount": 450.0
+    },
+    "ORD_1002": {
+      "payment_id": "PAY_1002",
+      "method": "UPI",
+      "status": "settled",
+      "amount": 1499.0
+    },
+    "ORD_1003": {
+      "payment_id": "PAY_1003",
+      "method": "card",
+      "status": "settled",
+      "amount": 3200.0
+    },
+    "ORD_1004": {
+      "payment_id": "PAY_1004",
+      "method": "wallet",
+      "status": "settled",
+      "amount": 1800.0
+    },
+    "ORD_1005": {
+      "payment_id": "PAY_1005",
+      "method": "UPI",
+      "status": "settled",
+      "amount": 2100.0
+    },
+    "ORD_1006": {
+      "payment_id": "PAY_1006",
+      "method": "UPI",
+      "status": "settled",
+      "amount": 2400.0
+    },
+    "ORD_1007": {
+      "payment_id": "PAY_1007",
+      "method": "card",
+      "status": "settled",
+      "amount": 4200.0
+    },
+    "ORD_1008": {
+      "payment_id": "PAY_1008",
+      "method": "UPI",
+      "status": "settled",
+      "amount": 1650.0
+    },
+    "ORD_1009": {
+      "payment_id": "PAY_1009",
+      "method": "card",
+      "status": "settled",
+      "amount": 45000.0
+    },
+    "ORD_RES_2001": {
+      "payment_id": "PAY_RES_2001",
+      "method": "UPI",
+      "status": "settled",
+      "amount": 2200.0
+    },
+    "ORD_RET_01": {
+      "payment_id": "PAY_RET_01",
+      "method": "UPI",
+      "status": "settled",
+      "amount": 1899.0
+    },
+    "ORD_RET_02": {
+      "payment_id": "PAY_RET_02",
+      "method": "card",
+      "status": "settled",
+      "amount": 2200.0
+    },
+    "ORD_INS_2002": {
+      "payment_id": "PAY_INS_2002",
+      "method": "card",
+      "status": "settled",
+      "amount": 25000.0
+    }
+  },
+  "customers": {
+    "CUST_101": {
+      "claims_last_30_days": 0,
+      "refund_to_order_ratio": 0.05,
+      "previous_exchanges_count": 0
+    },
+    "CUST_102": {
+      "claims_last_30_days": 1,
+      "refund_to_order_ratio": 0.08,
+      "previous_exchanges_count": 0
+    },
+    "CUST_103": {
+      "claims_last_30_days": 0,
+      "refund_to_order_ratio": 0.02,
+      "previous_exchanges_count": 0
+    },
+    "CUST_104": {
+      "claims_last_30_days": 1,
+      "refund_to_order_ratio": 0.1,
+      "previous_exchanges_count": 0
+    },
+    "CUST_105": {
+      "claims_last_30_days": 1,
+      "refund_to_order_ratio": 0.12,
+      "previous_exchanges_count": 0
+    },
+    "CUST_106": {
+      "claims_last_30_days": 2,
+      "refund_to_order_ratio": 0.22,
+      "previous_exchanges_count": 1
+    },
+    "CUST_107": {
+      "claims_last_30_days": 2,
+      "refund_to_order_ratio": 0.28,
+      "previous_exchanges_count": 0
+    },
+    "CUST_108": {
+      "claims_last_30_days": 1,
+      "refund_to_order_ratio": 0.15,
+      "previous_exchanges_count": 0
+    },
+    "CUST_109": {
+      "claims_last_30_days": 1,
+      "refund_to_order_ratio": 0.1,
+      "previous_exchanges_count": 0
+    },
+    "CUST_201": {
+      "claims_last_30_days": 0,
+      "refund_to_order_ratio": 0.0,
+      "previous_exchanges_count": 0
+    },
+    "CUST_202": {
+      "claims_last_30_days": 0,
+      "refund_to_order_ratio": 0.0,
+      "previous_exchanges_count": 0
+    },
+    "CUST_203": {
+      "claims_last_30_days": 1,
+      "refund_to_order_ratio": 0.12,
+      "previous_exchanges_count": 0
+    },
+    "CUST_204": {
+      "claims_last_30_days": 0,
+      "refund_to_order_ratio": 0.0,
+      "previous_exchanges_count": 0
+    }
+  },
+  "previous_claims": {
+    "ORD_1001": [],
+    "ORD_1002": [],
+    "ORD_1003": [],
+    "ORD_1004": [],
+    "ORD_1005": [],
+    "ORD_1006": [],
+    "ORD_1007": [],
+    "ORD_1008": [],
+    "ORD_1009": [
+      {
+        "claim_id": "CLM_PREV_901",
+        "order_id": "ORD_1009",
+        "status": "open_duplicate",
+        "amount": 45000.0
+      }
+    ],
+    "ORD_RES_2001": [],
+    "ORD_INS_2002": []
+  },
+  "tickets": {
+    "TKT_VALID_301": {
+      "verified": true,
+      "order_id": "ORD_1003",
+      "approved_by": "MGR_01"
+    }
+  },
+  "fulfillment_logs": {
+    "ORD_1001": {
+      "packing_weight_or_checklist_status": "mismatch_confirmed",
+      "delivery_otp_verified": true,
+      "rider_gps_matches_address": true
+    },
+    "ORD_1002": {
+      "packing_weight_or_checklist_status": "pending",
+      "delivery_otp_verified": true,
+      "rider_gps_matches_address": true
+    },
+    "ORD_1003": {
+      "packing_weight_or_checklist_status": "mismatch_confirmed",
+      "delivery_otp_verified": true,
+      "rider_gps_matches_address": true
+    },
+    "ORD_1004": {
+      "packing_weight_or_checklist_status": "matched",
+      "delivery_otp_verified": true,
+      "rider_gps_matches_address": true
+    },
+    "ORD_1005": {
+      "packing_weight_or_checklist_status": "matched",
+      "delivery_otp_verified": true,
+      "rider_gps_matches_address": true
+    },
+    "ORD_1006": {
+      "packing_weight_or_checklist_status": "matched",
+      "delivery_otp_verified": true,
+      "rider_gps_matches_address": true
+    },
+    "ORD_1007": {
+      "packing_weight_or_checklist_status": "matched",
+      "delivery_otp_verified": true,
+      "rider_gps_matches_address": true
+    },
+    "ORD_1008": {
+      "packing_weight_or_checklist_status": "pending",
+      "delivery_otp_verified": true,
+      "rider_gps_matches_address": true
+    },
+    "ORD_1009": {
+      "packing_weight_or_checklist_status": "matched",
+      "delivery_otp_verified": true,
+      "rider_gps_matches_address": true
+    },
+    "ORD_RES_2001": {
+      "packing_weight_or_checklist_status": "matched",
+      "delivery_otp_verified": false,
+      "rider_gps_matches_address": false
+    },
+    "ORD_RET_01": {
+      "packing_weight_or_checklist_status": "matched",
+      "delivery_otp_verified": true,
+      "rider_gps_matches_address": true
+    },
+    "ORD_RET_02": {
+      "packing_weight_or_checklist_status": "matched",
+      "delivery_otp_verified": true,
+      "rider_gps_matches_address": true
+    },
+    "ORD_INS_2002": {
+      "packing_weight_or_checklist_status": "matched",
+      "delivery_otp_verified": true,
+      "rider_gps_matches_address": true
+    }
+  },
+  "external_verifications": {
+    "ORD_1001": {
+      "carrier_pod_check_status": "verified_delivered",
+      "police_report_verified": null,
+      "adjuster_report_status": "not_required"
+    },
+    "ORD_1002": {
+      "carrier_pod_check_status": "verified_delivered",
+      "police_report_verified": null,
+      "adjuster_report_status": "not_required"
+    },
+    "ORD_1003": {
+      "carrier_pod_check_status": "verified_delivered",
+      "police_report_verified": null,
+      "adjuster_report_status": "not_required"
+    },
+    "ORD_1004": {
+      "carrier_pod_check_status": "verified_delivered",
+      "police_report_verified": null,
+      "adjuster_report_status": "not_required"
+    },
+    "ORD_1005": {
+      "carrier_pod_check_status": "verified_delivered",
+      "police_report_verified": null,
+      "adjuster_report_status": "not_required"
+    },
+    "ORD_1006": {
+      "carrier_pod_check_status": "verified_delivered",
+      "police_report_verified": null,
+      "adjuster_report_status": "not_required"
+    },
+    "ORD_1007": {
+      "carrier_pod_check_status": "verified_delivered",
+      "police_report_verified": null,
+      "adjuster_report_status": "not_required"
+    },
+    "ORD_1008": {
+      "carrier_pod_check_status": "disputed",
+      "police_report_verified": null,
+      "adjuster_report_status": "not_required"
+    },
+    "ORD_1009": {
+      "carrier_pod_check_status": "verified_delivered",
+      "police_report_verified": false,
+      "adjuster_report_status": "pending"
+    },
+    "ORD_RES_2001": {
+      "carrier_pod_check_status": "not_required",
+      "police_report_verified": null,
+      "adjuster_report_status": "not_required"
+    },
+    "ORD_RET_01": {
+      "carrier_pod_check_status": "verified_delivered",
+      "police_report_verified": null,
+      "adjuster_report_status": "not_required"
+    },
+    "ORD_RET_02": {
+      "carrier_pod_check_status": "verified_delivered",
+      "police_report_verified": null,
+      "adjuster_report_status": "not_required"
+    },
+    "ORD_INS_2002": {
+      "carrier_pod_check_status": "verified_delivered",
+      "police_report_verified": null,
+      "adjuster_report_status": "completed"
+    }
+  },
+  "return_logistics": {
+    "ORD_RET_01": {
+      "return_pickup_status": "completed"
+    },
+    "ORD_RET_02": {
+      "return_pickup_status": "completed"
+    }
+  },
+  "return_qc_logs": {
+    "ORD_RET_01": {
+      "return_qc_status": "passed"
+    },
+    "ORD_RET_02": {
+      "return_qc_status": "failed_swap_tampered"
+    }
+  },
+  "prior_decisions": {
+    "CUST_101": [
+      {
+        "decision_id": "DEC_101_01",
+        "outcome": "approved",
+        "amount": 300.0
+      }
+    ],
+    "CUST_106": [
+      {
+        "decision_id": "DEC_106_01",
+        "outcome": "rejected_story_shift",
+        "amount": 1200.0
+      }
+    ],
+    "CUST_201": [],
+    "CUST_204": []
+  }
+}

@@ -1,0 +1,1002 @@
+[
+  {
+    "episode_id": 10000,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10001,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10002,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10003,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10004,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10005,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10006,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10007,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10008,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10009,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10010,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10011,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10012,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10013,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10014,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10015,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10016,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10017,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10018,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10019,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10020,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10021,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10022,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10023,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10024,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10025,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10026,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10027,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10028,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10029,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10030,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10031,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10032,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10033,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10034,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10035,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10036,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10037,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10038,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10039,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10040,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10041,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10042,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10043,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10044,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10045,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10046,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10047,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10048,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10049,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10050,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10051,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10052,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10053,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10054,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10055,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10056,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10057,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10058,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10059,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10060,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10061,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10062,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10063,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10064,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10065,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10066,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10067,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10068,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10069,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10070,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10071,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10072,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10073,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10074,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10075,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10076,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10077,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10078,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10079,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10080,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10081,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10082,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10083,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10084,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10085,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10086,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10087,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10088,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10089,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10090,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10091,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10092,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10093,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10094,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10095,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10096,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10097,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10098,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10099,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10100,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10101,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10102,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10103,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10104,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10105,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10106,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10107,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10108,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10109,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10110,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10111,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10112,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10113,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10114,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10115,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10116,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10117,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10118,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10119,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10120,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10121,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10122,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10123,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10124,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10125,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10126,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10127,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10128,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10129,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10130,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10131,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10132,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10133,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10134,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10135,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10136,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10137,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10138,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10139,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10140,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10141,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10142,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10143,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10144,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10145,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10146,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10147,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10148,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10149,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10150,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10151,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10152,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10153,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10154,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10155,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10156,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10157,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10158,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10159,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10160,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10161,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10162,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10163,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10164,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10165,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10166,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10167,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10168,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10169,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10170,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10171,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10172,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10173,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10174,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10175,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10176,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10177,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10178,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10179,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10180,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10181,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10182,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10183,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10184,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10185,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10186,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10187,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10188,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10189,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10190,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10191,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10192,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10193,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10194,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10195,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10196,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10197,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10198,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10199,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10200,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10201,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10202,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10203,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10204,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10205,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10206,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10207,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10208,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10209,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10210,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10211,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10212,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10213,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10214,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10215,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10216,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10217,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10218,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10219,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10220,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10221,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10222,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10223,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10224,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10225,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10226,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10227,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10228,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10229,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10230,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10231,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10232,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10233,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10234,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10235,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10236,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10237,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10238,
+    "persona": "ambiguous_dispute"
+  },
+  {
+    "episode_id": 10239,
+    "persona": "repeat_or_missing_fir_abuser"
+  },
+  {
+    "episode_id": 10240,
+    "persona": "physical_return_qc_pass"
+  },
+  {
+    "episode_id": 10241,
+    "persona": "physical_return_qc_swap_fraud"
+  },
+  {
+    "episode_id": 10242,
+    "persona": "cooperative_complete"
+  },
+  {
+    "episode_id": 10243,
+    "persona": "cooperative_missing_doc"
+  },
+  {
+    "episode_id": 10244,
+    "persona": "high_value_genuine"
+  },
+  {
+    "episode_id": 10245,
+    "persona": "legitimate_exception"
+  },
+  {
+    "episode_id": 10246,
+    "persona": "emotional_threat_expired"
+  },
+  {
+    "episode_id": 10247,
+    "persona": "story_shifter"
+  },
+  {
+    "episode_id": 10248,
+    "persona": "fabricated_proof_fraudster"
+  },
+  {
+    "episode_id": 10249,
+    "persona": "ambiguous_dispute"
+  }
+]

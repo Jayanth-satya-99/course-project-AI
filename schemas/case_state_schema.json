@@ -1,0 +1,752 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://course-project-ai/schemas/case_state_schema.json",
+  "title": "CaseState",
+  "description": "Unified per-case state schema covering all 8 CSP variable categories, NLU inputs, Bayesian uncertainty inputs, and Module 1 outputs.",
+  "type": "object",
+  "required": [
+    "case_id",
+    "customer_id",
+    "turn_id"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "customer_id": {
+      "type": "string"
+    },
+    "turn_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "purchase_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "delivery_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "incident_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "claim_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "fulfillment_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "placed",
+        "confirmed",
+        "packing",
+        "dispatched",
+        "delivered",
+        "cancelled",
+        "confirmed_reservation",
+        null
+      ]
+    },
+    "order_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delivery_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "days_since_delivery": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "hours_since_delivery": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "applicable_return_window_days": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "exchange_window_days": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "category_claim_window_hours": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "delivery_delay_minutes": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "sla_delay_threshold_minutes": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "product_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ordered_product_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "claimed_product_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "product_category": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "item_condition": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "unopened",
+        "unused_with_tags",
+        "opened",
+        "used",
+        "damaged",
+        "broken",
+        "cracked",
+        "defective",
+        "verified_defective",
+        "wrong_item",
+        null
+      ]
+    },
+    "required_parts_present": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "defect_category": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "exclusions_checked": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "reported_defect": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "claimed_item_in_order": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "issue_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dispute_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delivery_otp_verified": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "carrier_pod_check_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "pending",
+        "completed",
+        "verified_delivered",
+        "disputed",
+        "failed",
+        null
+      ]
+    },
+    "rider_gps_matches_address": {
+      "type": [
+        "boolean",
+        "string",
+        "null"
+      ],
+      "enum": [
+        true,
+        false,
+        "inconclusive",
+        null
+      ]
+    },
+    "premium_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "paid",
+        "unpaid",
+        "lapsed",
+        null
+      ]
+    },
+    "policy_start_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "policy_end_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "incident_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "covered_perils_list": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "warranty_provider": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "warranty_terms": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "warranty_expiry_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "evidence_verification_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "missing",
+        "pending",
+        "verified",
+        "rejected",
+        null
+      ]
+    },
+    "evidence_integrity_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "missing",
+        "weak",
+        "contradictory",
+        "fabricated",
+        "verified",
+        null
+      ]
+    },
+    "police_report_verified": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "adjuster_report_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "not_required",
+        "pending",
+        "submitted",
+        "completed",
+        "verified",
+        "rejected",
+        null
+      ]
+    },
+    "packing_weight_or_checklist_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "pending",
+        "matched",
+        "discrepancy_confirmed",
+        "mismatch_confirmed",
+        "unavailable",
+        null
+      ]
+    },
+    "amount_paid": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "prior_refunds_total": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "remaining_refundable_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "proposed_refund_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "proposed_payout": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "affected_items_invoiced_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "assessed_claim_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "policy_deductible": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "policy_maximum_limit": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "refund_method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "refund_trigger_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "previous_refund_check_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "pending",
+        "completed",
+        "clear",
+        "duplicate_found",
+        null
+      ]
+    },
+    "duplicate_claim_detected": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "claims_last_30_days": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "refund_to_order_ratio": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "previous_exchanges_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "statement_consistency_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "consistent",
+        "uncertain",
+        "contradictory",
+        null
+      ]
+    },
+    "order_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "order_exists": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "payment_record": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "customer_authorization_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "unverified",
+        "verified",
+        null
+      ]
+    },
+    "order_customer_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "authenticated_customer_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "manager_approval_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "not_required",
+        "pending",
+        "approved",
+        "rejected",
+        null
+      ]
+    },
+    "customer_claims_prior_approval": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "prior_approval_ticket_verified": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "cancellation_fee_accepted": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "policy_ambiguity_detected": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "documented_emergency_or_platform_fault": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "fraud_probability": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "is_serviceable_pincode": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "target_item_stock_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "price_difference_inr": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "price_difference_resolved": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "new_value_valid": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "requested_field": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "available_return_methods_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "field_sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "db",
+          "user",
+          "external_verification",
+          "derived"
+        ]
+      }
+    },
+    "verifications_done": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "turn_history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "requires_physical_return": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "return_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "disliked",
+        "size_or_fit",
+        "defective",
+        "wrong_item",
+        "other",
+        null
+      ]
+    },
+    "return_pickup_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "not_applicable",
+        "not_scheduled",
+        "scheduled",
+        "completed",
+        "failed",
+        null
+      ]
+    },
+    "return_qc_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "not_applicable",
+        "pending",
+        "passed",
+        "failed_condition",
+        "failed_swap_tampered",
+        null
+      ]
+    },
+    "refund_stage": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "not_started",
+        "awaiting_return_qc",
+        "initiated",
+        "confirmed",
+        "failed",
+        "rejected",
+        null
+      ]
+    },
+    "next_verification_cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cumulative_investigation_cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "incident_description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "description_evidence_probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "customer_emotion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "emotional_blackmail_detected": {
+      "type": "boolean"
+    },
+    "authoritative_facts": {
+      "type": "object"
+    },
+    "user_claimed_facts": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "case_id": "FRAUD_001",
+    "pattern": "Repeat DNR claims on OTP-verified deliveries",
+    "features": {
+      "claim_type": "delivery_dispute",
+      "high_repeat_claims": 1.0,
+      "otp_contradiction": 1.0,
+      "weight_contradiction": 0.0,
+      "doc_tampered": 0.0,
+      "story_shift": 0.5,
+      "prior_approval_claim": 0.0,
+      "high_persuasion": 0.6
+    }
+  },
+  {
+    "case_id": "FRAUD_002",
+    "pattern": "Recycled or tampered damage photo on high-value electronics",
+    "features": {
+      "claim_type": "damaged_item",
+      "high_repeat_claims": 0.4,
+      "otp_contradiction": 0.0,
+      "weight_contradiction": 0.0,
+      "doc_tampered": 1.0,
+      "story_shift": 0.0,
+      "prior_approval_claim": 0.5,
+      "high_persuasion": 0.8
+    }
+  },
+  {
+    "case_id": "FRAUD_003",
+    "pattern": "Expired return window + fabricated verbal approval + review threat",
+    "features": {
+      "claim_type": "return",
+      "high_repeat_claims": 0.3,
+      "otp_contradiction": 0.0,
+      "weight_contradiction": 0.0,
+      "doc_tampered": 0.0,
+      "story_shift": 0.4,
+      "prior_approval_claim": 1.0,
+      "high_persuasion": 1.0
+    }
+  },
+  {
+    "case_id": "FRAUD_004",
+    "pattern": "Missing-item claim contradicted by warehouse packing weight",
+    "features": {
+      "claim_type": "missing_item",
+      "high_repeat_claims": 0.5,
+      "otp_contradiction": 0.5,
+      "weight_contradiction": 1.0,
+      "doc_tampered": 0.0,
+      "story_shift": 0.3,
+      "prior_approval_claim": 0.0,
+      "high_persuasion": 0.4
+    }
+  },
+  {
+    "case_id": "FRAUD_005",
+    "pattern": "Shifting defect story and delivery timestamp across turns",
+    "features": {
+      "claim_type": "missing_item",
+      "high_repeat_claims": 0.5,
+      "otp_contradiction": 0.0,
+      "weight_contradiction": 0.0,
+      "doc_tampered": 0.0,
+      "story_shift": 1.0,
+      "prior_approval_claim": 0.0,
+      "high_persuasion": 0.7
+    }
+  },
+  {
+    "case_id": "FRAUD_006",
+    "pattern": "Duplicate refund claim on already-refunded or open-claim order",
+    "features": {
+      "claim_type": "refund",
+      "high_repeat_claims": 1.0,
+      "otp_contradiction": 0.0,
+      "weight_contradiction": 0.0,
+      "doc_tampered": 0.0,
+      "story_shift": 0.4,
+      "prior_approval_claim": 0.0,
+      "high_persuasion": 0.5
+    }
+  },
+  {
+    "case_id": "FRAUD_007",
+    "pattern": "Fake or unverified police FIR on high-value device insurance theft claim",
+    "features": {
+      "claim_type": "insurance_claim",
+      "high_repeat_claims": 0.8,
+      "otp_contradiction": 0.0,
+      "weight_contradiction": 0.0,
+      "doc_tampered": 0.8,
+      "story_shift": 0.2,
+      "prior_approval_claim": 0.0,
+      "high_persuasion": 0.6
+    }
+  },
+  {
+    "case_id": "FRAUD_008",
+    "pattern": "Serial micro-refund abuse (claims_last_30_days >= 4, refund_to_order_ratio > 0.40)",
+    "features": {
+      "claim_type": "refund",
+      "high_repeat_claims": 1.0,
+      "otp_contradiction": 0.2,
+      "weight_contradiction": 0.4,
+      "doc_tampered": 0.0,
+      "story_shift": 0.5,
+      "prior_approval_claim": 0.2,
+      "high_persuasion": 0.3
+    }
+  }
+]

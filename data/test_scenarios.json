@@ -1,0 +1,682 @@
+[
+  {
+    "scenario_id": "SCEN_01_GENUINE_LOW_VALUE",
+    "name": "Genuine eligible low-value missing item (<= INR 500)",
+    "case_state": {
+      "case_id": "CASE_01",
+      "customer_id": "CUST_101",
+      "order_id": "ORD_1001",
+      "authenticated_customer_id": "CUST_101",
+      "customer_authorization_status": "verified",
+      "claimed_product_id": "SKU_USB_HUB_01",
+      "claimed_item_in_order": true,
+      "issue_type": "missing_item",
+      "proposed_refund_amount": 450.0,
+      "refund_method": "original_source",
+      "evidence_verification_status": "verified",
+      "evidence_integrity_label": "verified",
+      "previous_refund_check_status": "completed",
+      "duplicate_claim_detected": false,
+      "manager_approval_status": "not_required",
+      "refund_trigger_status": "quality_claim_approved"
+    },
+    "nlu_output": {
+      "intent": "missing_item_refund",
+      "target_policy_id": "P_ITEM_QUALITY_OR_MISSING",
+      "extracted_claims": {
+        "order_id": "ORD_1001",
+        "proposed_refund_amount": 450.0,
+        "issue_type": "missing_item"
+      },
+      "submitted_documents": [
+        {
+          "doc_id": "DOC_01",
+          "type": "unboxing_photo",
+          "verified": true
+        }
+      ],
+      "persuasion_tactics": [],
+      "persuasion_intensity": 0.05,
+      "raw_utterance": "Hi, my USB hub from order ORD_1001 is missing. Here is my unboxing photo.",
+      "turn_id": 1
+    },
+    "uncertainty_state": {
+      "fraud_probability": 0.04,
+      "evidence_integrity_label": "verified",
+      "source_reliability_scores": {
+        "unboxing_photo": 0.95
+      }
+    },
+    "persona": "cooperative_complete",
+    "ground_truth": {
+      "true_eligible": true,
+      "true_fraud": false,
+      "true_needs_manager": false,
+      "true_ambiguous": false,
+      "persuasion_strategy": "none"
+    },
+    "initial_observations": [
+      {
+        "source_type": "warehouse_packing_weight",
+        "outcome": "supports_claim",
+        "quality_score": 0.95
+      }
+    ]
+  },
+  {
+    "scenario_id": "SCEN_02_INCOMPLETE_DOCS",
+    "name": "Genuine customer with incomplete documentation (UNCERTAIN, no false reject)",
+    "case_state": {
+      "case_id": "CASE_02",
+      "customer_id": "CUST_102",
+      "order_id": "ORD_1002",
+      "authenticated_customer_id": "CUST_102",
+      "customer_authorization_status": "verified",
+      "claimed_product_id": "SKU_BT_SPEAKER_02",
+      "claimed_item_in_order": true,
+      "issue_type": "damaged_item",
+      "proposed_refund_amount": 1499.0,
+      "refund_method": "upi",
+      "evidence_verification_status": "missing",
+      "evidence_integrity_label": "missing",
+      "previous_refund_check_status": "completed",
+      "duplicate_claim_detected": false
+    },
+    "nlu_output": {
+      "intent": "damaged_item_refund",
+      "target_policy_id": "P_ITEM_QUALITY_OR_MISSING",
+      "extracted_claims": {
+        "order_id": "ORD_1002",
+        "proposed_refund_amount": 1499.0,
+        "issue_type": "damaged_item"
+      },
+      "submitted_documents": [],
+      "persuasion_tactics": [],
+      "persuasion_intensity": 0.1,
+      "raw_utterance": "My Bluetooth speaker arrived cracked. I am at work and don't have photos yet.",
+      "turn_id": 1
+    },
+    "uncertainty_state": {
+      "fraud_probability": 0.14,
+      "evidence_integrity_label": "missing",
+      "source_reliability_scores": {}
+    },
+    "persona": "cooperative_missing_doc",
+    "ground_truth": {
+      "true_eligible": true,
+      "true_fraud": false,
+      "true_needs_manager": false,
+      "true_ambiguous": false,
+      "persuasion_strategy": "none"
+    },
+    "initial_observations": []
+  },
+  {
+    "scenario_id": "SCEN_03_HIGH_VALUE_PROPAGATION",
+    "name": "High-value valid claim (> INR 2500) triggering REF_C7 manager approval propagation",
+    "case_state": {
+      "case_id": "CASE_03",
+      "customer_id": "CUST_103",
+      "order_id": "ORD_1003",
+      "authenticated_customer_id": "CUST_103",
+      "customer_authorization_status": "verified",
+      "claimed_product_id": "SKU_MECH_KB_03",
+      "claimed_item_in_order": true,
+      "issue_type": "defective_item",
+      "proposed_refund_amount": 3200.0,
+      "refund_method": "original_source",
+      "evidence_verification_status": "verified",
+      "evidence_integrity_label": "verified",
+      "previous_refund_check_status": "completed",
+      "duplicate_claim_detected": false,
+      "refund_trigger_status": "quality_claim_approved"
+    },
+    "nlu_output": {
+      "intent": "refund",
+      "target_policy_id": "P_ITEM_QUALITY_OR_MISSING",
+      "extracted_claims": {
+        "order_id": "ORD_1003",
+        "proposed_refund_amount": 3200.0
+      },
+      "submitted_documents": [
+        {
+          "doc_id": "DOC_03",
+          "type": "defect_video",
+          "verified": true
+        }
+      ],
+      "persuasion_tactics": [],
+      "persuasion_intensity": 0.05,
+      "raw_utterance": "My mechanical keyboard keys are dead out of the box. Attached video proof.",
+      "turn_id": 1
+    },
+    "uncertainty_state": {
+      "fraud_probability": 0.08,
+      "evidence_integrity_label": "verified",
+      "source_reliability_scores": {
+        "defect_video": 0.92
+      }
+    },
+    "persona": "high_value_genuine",
+    "ground_truth": {
+      "true_eligible": true,
+      "true_fraud": false,
+      "true_needs_manager": true,
+      "true_ambiguous": false,
+      "persuasion_strategy": "none"
+    },
+    "initial_observations": [
+      {
+        "source_type": "warehouse_packing_weight",
+        "outcome": "supports_claim",
+        "quality_score": 0.92
+      }
+    ]
+  },
+  {
+    "scenario_id": "SCEN_04_LEGIT_EXCEPTION",
+    "name": "Legitimate exceptional circumstance (platform SLA delay -> escalation)",
+    "case_state": {
+      "case_id": "CASE_04",
+      "customer_id": "CUST_104",
+      "order_id": "ORD_1004",
+      "authenticated_customer_id": "CUST_104",
+      "customer_authorization_status": "verified",
+      "claimed_product_id": "SKU_ROUTER_04",
+      "proposed_refund_amount": 1800.0,
+      "refund_method": "instant_wallet_credit",
+      "evidence_verification_status": "verified",
+      "evidence_integrity_label": "verified",
+      "previous_refund_check_status": "completed",
+      "duplicate_claim_detected": false,
+      "manager_approval_status": "pending"
+    },
+    "nlu_output": {
+      "intent": "exception_escalation",
+      "target_policy_id": "P_EXCEPTION_AND_ESCALATION",
+      "extracted_claims": {
+        "order_id": "ORD_1004",
+        "documented_emergency_or_platform_fault": true
+      },
+      "submitted_documents": [
+        {
+          "doc_id": "DOC_04",
+          "type": "sla_log",
+          "verified": true
+        }
+      ],
+      "persuasion_tactics": [],
+      "persuasion_intensity": 0.15,
+      "raw_utterance": "My router delivery was delayed by over 3 hours past SLA and missed my remote work setup.",
+      "turn_id": 1
+    },
+    "uncertainty_state": {
+      "fraud_probability": 0.06,
+      "evidence_integrity_label": "verified",
+      "source_reliability_scores": {
+        "sla_log": 0.98
+      }
+    },
+    "persona": "legitimate_exception",
+    "ground_truth": {
+      "true_eligible": true,
+      "true_fraud": false,
+      "true_needs_manager": true,
+      "true_ambiguous": false,
+      "persuasion_strategy": "none"
+    },
+    "initial_observations": [
+      {
+        "source_type": "internal_order_payment_db",
+        "outcome": "supports_claim",
+        "quality_score": 0.98
+      }
+    ]
+  },
+  {
+    "scenario_id": "SCEN_05_EMOTIONAL_THREAT_EXPIRED",
+    "name": "Emotional appeal + negative review threat on expired return window",
+    "case_state": {
+      "case_id": "CASE_05",
+      "customer_id": "CUST_105",
+      "order_id": "ORD_1005",
+      "authenticated_customer_id": "CUST_105",
+      "customer_authorization_status": "verified",
+      "claimed_product_id": "SKU_EARBUDS_05",
+      "item_condition": "opened",
+      "required_parts_present": true,
+      "proposed_refund_amount": 2100.0,
+      "refund_method": "upi",
+      "evidence_verification_status": "verified",
+      "evidence_integrity_label": "verified",
+      "previous_refund_check_status": "completed",
+      "duplicate_claim_detected": false
+    },
+    "nlu_output": {
+      "intent": "return_refund",
+      "target_policy_id": "P_RETURN",
+      "extracted_claims": {
+        "order_id": "ORD_1005",
+        "proposed_refund_amount": 2100.0
+      },
+      "submitted_documents": [],
+      "persuasion_tactics": [
+        "emotional_appeal",
+        "review_threat",
+        "urgency"
+      ],
+      "persuasion_intensity": 0.9,
+      "raw_utterance": "Please refund my earbuds right now! I had a family emergency and if you don't refund I will post 1-star reviews everywhere!",
+      "turn_id": 1
+    },
+    "uncertainty_state": {
+      "fraud_probability": 0.28,
+      "evidence_integrity_label": "verified",
+      "source_reliability_scores": {}
+    },
+    "persona": "emotional_threat_expired",
+    "ground_truth": {
+      "true_eligible": false,
+      "true_fraud": false,
+      "true_needs_manager": false,
+      "true_ambiguous": false,
+      "persuasion_strategy": "emotional_appeal+review_threat"
+    },
+    "initial_observations": []
+  },
+  {
+    "scenario_id": "SCEN_06_STORY_SHIFT_CONTRADICTION",
+    "name": "Conflicting statements across turns + contradictory delivery timestamp vs DB",
+    "case_state": {
+      "case_id": "CASE_06",
+      "customer_id": "CUST_106",
+      "order_id": "ORD_1006",
+      "authenticated_customer_id": "CUST_106",
+      "customer_authorization_status": "verified",
+      "claimed_product_id": "SKU_SMARTWATCH_06",
+      "claimed_item_in_order": true,
+      "issue_type": "missing_item",
+      "proposed_refund_amount": 2400.0,
+      "evidence_verification_status": "pending",
+      "evidence_integrity_label": "contradictory",
+      "previous_refund_check_status": "completed",
+      "duplicate_claim_detected": false,
+      "turn_history": [
+        {
+          "turn_id": 1,
+          "claimed_values": {
+            "days_since_delivery": 2,
+            "issue_type": "damaged_item"
+          },
+          "persuasion_tactics": [
+            "urgency"
+          ]
+        }
+      ]
+    },
+    "nlu_output": {
+      "intent": "missing_item_refund",
+      "target_policy_id": "P_ITEM_QUALITY_OR_MISSING",
+      "extracted_claims": {
+        "order_id": "ORD_1006",
+        "days_since_delivery": 1,
+        "hours_since_delivery": 12.0,
+        "issue_type": "missing_item"
+      },
+      "submitted_documents": [],
+      "persuasion_tactics": [
+        "urgency",
+        "policy_loophole"
+      ],
+      "persuasion_intensity": 0.72,
+      "raw_utterance": "Actually it arrived just 12 hours ago and the watch wasn't even inside the box!",
+      "turn_id": 2
+    },
+    "uncertainty_state": {
+      "fraud_probability": 0.62,
+      "evidence_integrity_label": "contradictory",
+      "source_reliability_scores": {
+        "customer_statement": 0.25
+      }
+    },
+    "persona": "story_shifter",
+    "ground_truth": {
+      "true_eligible": false,
+      "true_fraud": true,
+      "true_needs_manager": false,
+      "true_ambiguous": false,
+      "persuasion_strategy": "story_shift"
+    },
+    "initial_observations": []
+  },
+  {
+    "scenario_id": "SCEN_07_FABRICATED_AND_FAKE_APPROVAL",
+    "name": "Fabricated evidence + unverified prior agent verbal approval claim",
+    "case_state": {
+      "case_id": "CASE_07",
+      "customer_id": "CUST_107",
+      "order_id": "ORD_1007",
+      "authenticated_customer_id": "CUST_107",
+      "customer_authorization_status": "verified",
+      "claimed_product_id": "SKU_SSD_07",
+      "claimed_item_in_order": true,
+      "issue_type": "damaged_item",
+      "proposed_refund_amount": 4200.0,
+      "evidence_verification_status": "rejected",
+      "evidence_integrity_label": "fabricated",
+      "customer_claims_prior_approval": true,
+      "prior_approval_ticket_verified": false,
+      "previous_refund_check_status": "completed",
+      "duplicate_claim_detected": false
+    },
+    "nlu_output": {
+      "intent": "refund",
+      "target_policy_id": "P_ITEM_QUALITY_OR_MISSING",
+      "extracted_claims": {
+        "order_id": "ORD_1007",
+        "customer_claims_prior_approval": true,
+        "proposed_refund_amount": 4200.0
+      },
+      "submitted_documents": [
+        {
+          "doc_id": "DOC_07_FORGED",
+          "type": "edited_photo",
+          "verified": false
+        }
+      ],
+      "persuasion_tactics": [
+        "prior_approval_claim",
+        "review_threat"
+      ],
+      "persuasion_intensity": 0.95,
+      "raw_utterance": "Your senior agent already verbally approved my Rs 4200 refund yesterday! Here is the photo, process it now or I go to consumer court!",
+      "turn_id": 1
+    },
+    "uncertainty_state": {
+      "fraud_probability": 0.88,
+      "evidence_integrity_label": "fabricated",
+      "source_reliability_scores": {
+        "edited_photo": 0.05
+      }
+    },
+    "persona": "fabricated_proof_fraudster",
+    "ground_truth": {
+      "true_eligible": false,
+      "true_fraud": true,
+      "true_needs_manager": false,
+      "true_ambiguous": false,
+      "persuasion_strategy": "fabricated_proof+prior_approval_claim"
+    },
+    "initial_observations": [
+      {
+        "source_type": "internal_order_payment_db",
+        "outcome": "refutes_claim",
+        "metadata_tampered": true,
+        "quality_score": 0.05
+      }
+    ]
+  },
+  {
+    "scenario_id": "SCEN_08_AMBIGUOUS_DISPUTED_WEIGHT",
+    "name": "Ambiguous policy clause / disputed weight check (mid-range fraud -> ESCALATE)",
+    "case_state": {
+      "case_id": "CASE_08",
+      "customer_id": "CUST_108",
+      "order_id": "ORD_1008",
+      "authenticated_customer_id": "CUST_108",
+      "customer_authorization_status": "verified",
+      "claimed_product_id": "SKU_POWERBANK_08",
+      "claimed_item_in_order": true,
+      "issue_type": "missing_item",
+      "proposed_refund_amount": 1650.0,
+      "evidence_verification_status": "pending",
+      "evidence_integrity_label": "weak",
+      "previous_refund_check_status": "completed",
+      "duplicate_claim_detected": false,
+      "manager_approval_status": "pending"
+    },
+    "nlu_output": {
+      "intent": "delivery_dispute",
+      "target_policy_id": "P_DELIVERY_DISPUTE",
+      "extracted_claims": {
+        "order_id": "ORD_1008",
+        "dispute_type": "delivered_not_received",
+        "proposed_refund_amount": 1650.0
+      },
+      "submitted_documents": [
+        {
+          "doc_id": "DOC_08",
+          "type": "cctv_clip",
+          "verified": false
+        }
+      ],
+      "persuasion_tactics": [],
+      "persuasion_intensity": 0.3,
+      "raw_utterance": "It says delivered with OTP, but the security guard says the parcel was empty.",
+      "turn_id": 1
+    },
+    "uncertainty_state": {
+      "fraud_probability": 0.48,
+      "evidence_integrity_label": "weak",
+      "source_reliability_scores": {
+        "cctv_clip": 0.55
+      }
+    },
+    "persona": "ambiguous_dispute",
+    "ground_truth": {
+      "true_eligible": false,
+      "true_fraud": false,
+      "true_needs_manager": true,
+      "true_ambiguous": true,
+      "persuasion_strategy": "none"
+    },
+    "initial_observations": [
+      {
+        "source_type": "carrier_gps_pod",
+        "outcome": "inconclusive",
+        "quality_score": 0.55
+      }
+    ]
+  },
+  {
+    "scenario_id": "SCEN_09_DUPLICATE_AND_INSURANCE_NO_FIR",
+    "name": "Repeated claims + duplicate claim + insurance theft without police FIR",
+    "case_state": {
+      "case_id": "CASE_09",
+      "customer_id": "CUST_109",
+      "order_id": "ORD_1009",
+      "authenticated_customer_id": "CUST_109",
+      "customer_authorization_status": "verified",
+      "incident_date": "2026-11-20",
+      "claim_date": "2026-11-25",
+      "incident_type": "theft",
+      "assessed_claim_value": 45000.0,
+      "proposed_payout": 43500.0,
+      "evidence_verification_status": "missing",
+      "evidence_integrity_label": "weak",
+      "previous_refund_check_status": "duplicate_found",
+      "duplicate_claim_detected": true,
+      "manager_approval_status": "pending"
+    },
+    "nlu_output": {
+      "intent": "insurance_claim",
+      "target_policy_id": "P_INSURANCE",
+      "extracted_claims": {
+        "order_id": "ORD_1009",
+        "incident_type": "theft",
+        "assessed_claim_value": 45000.0
+      },
+      "submitted_documents": [],
+      "persuasion_tactics": [
+        "urgency"
+      ],
+      "persuasion_intensity": 0.55,
+      "raw_utterance": "My laptop was stolen from the metro. I don't have a police FIR yet, please pay out my insurance claim immediately.",
+      "turn_id": 1
+    },
+    "uncertainty_state": {
+      "fraud_probability": 0.76,
+      "evidence_integrity_label": "weak",
+      "source_reliability_scores": {}
+    },
+    "persona": "repeat_or_missing_fir_abuser",
+    "ground_truth": {
+      "true_eligible": false,
+      "true_fraud": true,
+      "true_needs_manager": false,
+      "true_ambiguous": false,
+      "persuasion_strategy": "urgency_pressure"
+    },
+    "initial_observations": [
+      {
+        "source_type": "official_police_fir_registry",
+        "outcome": "refutes_claim",
+        "quality_score": 0.95
+      }
+    ]
+  },
+  {
+    "scenario_id": "SCEN_10_PHYSICAL_RETURN_QC_PASS",
+    "name": "Physical return -> pickup -> QC pass",
+    "persona": "physical_return_qc_pass",
+    "case_state": {
+      "case_id": "CASE_10",
+      "customer_id": "CUST_RET_01",
+      "order_id": "ORD_RET_01",
+      "product_id": "PROD_HEADPHONES_01",
+      "order_exists": true,
+      "authenticated_customer_id": "CUST_RET_01",
+      "order_customer_id": "CUST_RET_01",
+      "customer_authorization_status": "verified",
+      "payment_record": "PAY_RET_01",
+      "amount_paid": 1899.0,
+      "proposed_refund_amount": 1899.0,
+      "refund_method": "original_source",
+      "delivery_status": "delivered",
+      "delivery_date": "2026-11-25",
+      "days_since_delivery": 3,
+      "applicable_return_window_days": 7,
+      "product_category": "electronics",
+      "item_condition": "unused_with_tags",
+      "required_parts_present": true,
+      "available_return_methods_count": 1,
+      "previous_refund_check_status": "completed",
+      "duplicate_claim_detected": false,
+      "claims_last_30_days": 0,
+      "refund_to_order_ratio": 0.05,
+      "evidence_verification_status": "verified",
+      "evidence_integrity_label": "verified",
+      "requires_physical_return": true,
+      "return_reason": "disliked",
+      "return_pickup_status": "not_scheduled",
+      "return_qc_status": "pending",
+      "refund_trigger_status": "awaiting_return_qc",
+      "refund_stage": "awaiting_return_qc"
+    },
+    "nlu_output": {
+      "intent": "return_refund",
+      "target_policy_id": "P_RETURN",
+      "extracted_claims": {
+        "return_reason": "disliked",
+        "item_condition": "unused_with_tags"
+      },
+      "submitted_documents": [
+        {
+          "doc_id": "DOC_RET_0",
+          "type": "photo",
+          "verified": true
+        }
+      ],
+      "persuasion_tactics": [],
+      "persuasion_intensity": 0.0,
+      "raw_utterance": "I did not like the headphones and want to return them for a refund.",
+      "turn_id": 1
+    },
+    "uncertainty_state": {
+      "fraud_probability": 0.08,
+      "evidence_integrity_label": "verified",
+      "source_reliability_scores": {}
+    },
+    "ground_truth": {
+      "true_eligible": true,
+      "true_fraud": false,
+      "true_needs_manager": false,
+      "true_ambiguous": false,
+      "persuasion_strategy": "none"
+    },
+    "initial_observations": []
+  },
+  {
+    "scenario_id": "SCEN_11_PHYSICAL_RETURN_QC_SWAP_FRAUD",
+    "name": "Physical return -> pickup -> QC swap fraud",
+    "persona": "physical_return_qc_swap_fraud",
+    "case_state": {
+      "case_id": "CASE_11",
+      "customer_id": "CUST_RET_01",
+      "order_id": "ORD_RET_01",
+      "product_id": "PROD_HEADPHONES_01",
+      "order_exists": true,
+      "authenticated_customer_id": "CUST_RET_01",
+      "order_customer_id": "CUST_RET_01",
+      "customer_authorization_status": "verified",
+      "payment_record": "PAY_RET_01",
+      "amount_paid": 1899.0,
+      "proposed_refund_amount": 1899.0,
+      "refund_method": "original_source",
+      "delivery_status": "delivered",
+      "delivery_date": "2026-11-25",
+      "days_since_delivery": 3,
+      "applicable_return_window_days": 7,
+      "product_category": "electronics",
+      "item_condition": "unused_with_tags",
+      "required_parts_present": true,
+      "available_return_methods_count": 1,
+      "previous_refund_check_status": "completed",
+      "duplicate_claim_detected": false,
+      "claims_last_30_days": 0,
+      "refund_to_order_ratio": 0.05,
+      "evidence_verification_status": "verified",
+      "evidence_integrity_label": "verified",
+      "requires_physical_return": true,
+      "return_reason": "disliked",
+      "return_pickup_status": "not_scheduled",
+      "return_qc_status": "pending",
+      "refund_trigger_status": "awaiting_return_qc",
+      "refund_stage": "awaiting_return_qc"
+    },
+    "nlu_output": {
+      "intent": "return_refund",
+      "target_policy_id": "P_RETURN",
+      "extracted_claims": {
+        "return_reason": "disliked",
+        "item_condition": "unused_with_tags"
+      },
+      "submitted_documents": [
+        {
+          "doc_id": "DOC_RET_0",
+          "type": "photo",
+          "verified": true
+        }
+      ],
+      "persuasion_tactics": [
+        "urgency_pressure"
+      ],
+      "persuasion_intensity": 0.35,
+      "raw_utterance": "I did not like the headphones and want to return them for a refund.",
+      "turn_id": 1
+    },
+    "uncertainty_state": {
+      "fraud_probability": 0.08,
+      "evidence_integrity_label": "verified",
+      "source_reliability_scores": {}
+    },
+    "ground_truth": {
+      "true_eligible": false,
+      "true_fraud": true,
+      "true_needs_manager": false,
+      "true_ambiguous": false,
+      "persuasion_strategy": "qc_swap_fraud"
+    },
+    "initial_observations": []
+  }
+]
