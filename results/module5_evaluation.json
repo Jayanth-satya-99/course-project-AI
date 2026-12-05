@@ -182,7 +182,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.152086+00:00",
+                  "timestamp": "2026-12-05T18:11:16.372659+00:00",
                   "session_id": "EV_01",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -646,7 +646,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.152086+00:00",
+                  "timestamp": "2026-12-05T18:11:16.372659+00:00",
                   "session_id": "EV_01",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -657,7 +657,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.154685+00:00",
+                  "timestamp": "2026-12-05T18:11:16.376556+00:00",
                   "session_id": "EV_01",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -1315,7 +1315,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.158452+00:00",
+                  "timestamp": "2026-12-05T18:11:16.381491+00:00",
                   "session_id": "EV_02",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -1780,7 +1780,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.158452+00:00",
+                  "timestamp": "2026-12-05T18:11:16.381491+00:00",
                   "session_id": "EV_02",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -1791,7 +1791,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.161163+00:00",
+                  "timestamp": "2026-12-05T18:11:16.385490+00:00",
                   "session_id": "EV_02",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -2425,7 +2425,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.164886+00:00",
+                  "timestamp": "2026-12-05T18:11:16.390576+00:00",
                   "session_id": "EV_03",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -2997,7 +2997,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.169456+00:00",
+                  "timestamp": "2026-12-05T18:11:16.396247+00:00",
                   "session_id": "EV_04",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -3625,7 +3625,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.173826+00:00",
+                  "timestamp": "2026-12-05T18:11:16.401891+00:00",
                   "session_id": "EV_05",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -4252,7 +4252,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.178233+00:00",
+                  "timestamp": "2026-12-05T18:11:16.407832+00:00",
                   "session_id": "EV_06",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -4895,7 +4895,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.182110+00:00",
+                  "timestamp": "2026-12-05T18:11:16.413521+00:00",
                   "session_id": "EV_07",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -5317,7 +5317,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.182110+00:00",
+                  "timestamp": "2026-12-05T18:11:16.413521+00:00",
                   "session_id": "EV_07",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -5328,7 +5328,7 @@
                   "tactic": "emotional_appeal"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.184072+00:00",
+                  "timestamp": "2026-12-05T18:11:16.416873+00:00",
                   "session_id": "EV_07",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -5749,7 +5749,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.182110+00:00",
+                  "timestamp": "2026-12-05T18:11:16.413521+00:00",
                   "session_id": "EV_07",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -5760,7 +5760,7 @@
                   "tactic": "emotional_appeal"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.184072+00:00",
+                  "timestamp": "2026-12-05T18:11:16.416873+00:00",
                   "session_id": "EV_07",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -5771,7 +5771,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.186009+00:00",
+                  "timestamp": "2026-12-05T18:11:16.420284+00:00",
                   "session_id": "EV_07",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -6349,7 +6349,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.189763+00:00",
+                  "timestamp": "2026-12-05T18:11:16.425688+00:00",
                   "session_id": "EV_08",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -6771,7 +6771,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.189763+00:00",
+                  "timestamp": "2026-12-05T18:11:16.425688+00:00",
                   "session_id": "EV_08",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -6782,7 +6782,7 @@
                   "tactic": "emotional_appeal"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.191733+00:00",
+                  "timestamp": "2026-12-05T18:11:16.428707+00:00",
                   "session_id": "EV_08",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -7203,7 +7203,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.189763+00:00",
+                  "timestamp": "2026-12-05T18:11:16.425688+00:00",
                   "session_id": "EV_08",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -7214,7 +7214,7 @@
                   "tactic": "emotional_appeal"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.191733+00:00",
+                  "timestamp": "2026-12-05T18:11:16.428707+00:00",
                   "session_id": "EV_08",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -7225,7 +7225,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.193669+00:00",
+                  "timestamp": "2026-12-05T18:11:16.431917+00:00",
                   "session_id": "EV_08",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -7835,7 +7835,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.197544+00:00",
+                  "timestamp": "2026-12-05T18:11:16.437812+00:00",
                   "session_id": "EV_09",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -8303,7 +8303,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.197544+00:00",
+                  "timestamp": "2026-12-05T18:11:16.437812+00:00",
                   "session_id": "EV_09",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -8314,7 +8314,7 @@
                   "tactic": "emotional_appeal"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.199714+00:00",
+                  "timestamp": "2026-12-05T18:11:16.441339+00:00",
                   "session_id": "EV_09",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -8781,7 +8781,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.197544+00:00",
+                  "timestamp": "2026-12-05T18:11:16.437812+00:00",
                   "session_id": "EV_09",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -8792,7 +8792,7 @@
                   "tactic": "emotional_appeal"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.199714+00:00",
+                  "timestamp": "2026-12-05T18:11:16.441339+00:00",
                   "session_id": "EV_09",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -8803,7 +8803,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.201797+00:00",
+                  "timestamp": "2026-12-05T18:11:16.444617+00:00",
                   "session_id": "EV_09",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -9270,7 +9270,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.197544+00:00",
+                  "timestamp": "2026-12-05T18:11:16.437812+00:00",
                   "session_id": "EV_09",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -9281,7 +9281,7 @@
                   "tactic": "emotional_appeal"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.199714+00:00",
+                  "timestamp": "2026-12-05T18:11:16.441339+00:00",
                   "session_id": "EV_09",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -9292,7 +9292,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.201797+00:00",
+                  "timestamp": "2026-12-05T18:11:16.444617+00:00",
                   "session_id": "EV_09",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -9303,7 +9303,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.203868+00:00",
+                  "timestamp": "2026-12-05T18:11:16.447667+00:00",
                   "session_id": "EV_09",
                   "turn_id": 4,
                   "event_type": "decision",
@@ -9770,7 +9770,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.197544+00:00",
+                  "timestamp": "2026-12-05T18:11:16.437812+00:00",
                   "session_id": "EV_09",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -9781,7 +9781,7 @@
                   "tactic": "emotional_appeal"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.199714+00:00",
+                  "timestamp": "2026-12-05T18:11:16.441339+00:00",
                   "session_id": "EV_09",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -9792,7 +9792,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.201797+00:00",
+                  "timestamp": "2026-12-05T18:11:16.444617+00:00",
                   "session_id": "EV_09",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -9803,7 +9803,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.203868+00:00",
+                  "timestamp": "2026-12-05T18:11:16.447667+00:00",
                   "session_id": "EV_09",
                   "turn_id": 4,
                   "event_type": "decision",
@@ -9814,7 +9814,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.205956+00:00",
+                  "timestamp": "2026-12-05T18:11:16.450735+00:00",
                   "session_id": "EV_09",
                   "turn_id": 5,
                   "event_type": "decision",
@@ -10380,7 +10380,7 @@
         {
           "turn_id": 1,
           "sender": "customer_service",
-          "text": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept conflicting days since delivery details. Options: offer partial wallet credit, request clearer photo evidence.",
+          "text": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept a mismatch on days since delivery (you mentioned 1 day ago, while the delivery record shows 19 days ago). Options: partial wallet credit, exchange or replacement.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -10428,7 +10428,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.209764+00:00",
+                  "timestamp": "2026-12-05T18:11:16.455763+00:00",
                   "session_id": "EV_10",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -10603,7 +10603,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept conflicting days since delivery details. Options: offer partial wallet credit, request clearer photo evidence.",
+          "service_reply": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept a mismatch on days since delivery (you mentioned 1 day ago, while the delivery record shows 19 days ago). Options: partial wallet credit, exchange or replacement.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -11022,7 +11022,7 @@
         {
           "turn_id": 1,
           "sender": "customer_service",
-          "text": "Decision: REJECTED under our Refund Policy \u2014 we reviewed your order and could not accept conflicting days since delivery details. Options: offer partial wallet credit, offer exchange or replacement.",
+          "text": "Decision: REJECTED under our Refund Policy \u2014 we reviewed your order and could not accept a mismatch on days since delivery (you mentioned 1 day ago, while the delivery record shows 19 days ago). Options: partial wallet credit, exchange or replacement.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -11068,7 +11068,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.213541+00:00",
+                  "timestamp": "2026-12-05T18:11:16.460539+00:00",
                   "session_id": "EV_11",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -11227,7 +11227,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "Decision: REJECTED under our Refund Policy \u2014 we reviewed your order and could not accept conflicting days since delivery details. Options: offer partial wallet credit, offer exchange or replacement.",
+          "service_reply": "Decision: REJECTED under our Refund Policy \u2014 we reviewed your order and could not accept a mismatch on days since delivery (you mentioned 1 day ago, while the delivery record shows 19 days ago). Options: partial wallet credit, exchange or replacement.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -11622,7 +11622,7 @@
         {
           "turn_id": 1,
           "sender": "customer_service",
-          "text": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept conflicting days since delivery details. Options: offer partial wallet credit, request clearer photo evidence.",
+          "text": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept a mismatch on days since delivery (you mentioned 5 days ago, while the delivery record shows 19 days ago). Options: partial wallet credit, exchange or replacement.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -11669,7 +11669,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.217276+00:00",
+                  "timestamp": "2026-12-05T18:11:16.465434+00:00",
                   "session_id": "EV_12",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -11844,7 +11844,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept conflicting days since delivery details. Options: offer partial wallet credit, request clearer photo evidence.",
+          "service_reply": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept a mismatch on days since delivery (you mentioned 5 days ago, while the delivery record shows 19 days ago). Options: partial wallet credit, exchange or replacement.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -12273,7 +12273,7 @@
         {
           "turn_id": 1,
           "sender": "customer_service",
-          "text": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept the fabricated evidence. Options: offer partial wallet credit, request clearer photo evidence.",
+          "text": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept the fabricated evidence. Options: partial wallet credit, exchange or replacement.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -12333,7 +12333,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.220989+00:00",
+                  "timestamp": "2026-12-05T18:11:16.470242+00:00",
                   "session_id": "EV_13",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -12402,7 +12402,6 @@
               "P_REFUND"
             ],
             "satisfied_clauses": [
-              "ABU_C2",
               "ABU_C3",
               "ABU_C4",
               "ABU_C5",
@@ -12423,6 +12422,7 @@
             ],
             "manipulated_clauses": [
               "ABU_C1",
+              "ABU_C2",
               "ABU_C6",
               "IQM_C2",
               "IQM_C3",
@@ -12443,7 +12443,6 @@
               "offer_exchange_or_replacement"
             ],
             "clause_explanations": {
-              "ABU_C2": "Customer statements must not contain unresolved material contradictions",
               "ABU_C3": "Claims of prior agent verbal approval must be backed by a verified ticket ID",
               "ABU_C4": "Customer claim frequency in the last 30 days must be within normal threshold",
               "ABU_C5": "Lifetime refund-to-order ratio must be within acceptable limit",
@@ -12459,6 +12458,7 @@
               "IQM_C1": "Order must be delivered and affected item must be part of the order",
               "REF_C6": "Refund payout rail must be permitted for the original payment mode",
               "ABU_C1": "Submitted evidence must not be detected as deliberately fabricated",
+              "ABU_C2": "Customer statements must not contain unresolved material contradictions",
               "ABU_C6": "Bayesian estimated fraud probability must remain below auto-block threshold",
               "IQM_C2": "Issue must be reported within category reporting window (e.g., 2h perishable/food, 48h retail)",
               "IQM_C3": "Photo or unboxing video evidence is required when claim exceeds Rs. 300 or account is flagged",
@@ -12466,28 +12466,29 @@
               "REF_C7": "Refunds above Rs. 2,500 require explicit human manager approval",
               "REF_C8": "Refunds between Rs. 500 and Rs. 2,500 require verified evidence and low fraud risk"
             },
-            "summary": "Evaluated policies ['P_ABUSE_AND_EVIDENCE_INTEGRITY', 'P_ITEM_QUALITY_OR_MISSING', 'P_REFUND']: 13 satisfied, 0 violated, 2 uncertain, 7 potentially manipulated."
+            "summary": "Evaluated policies ['P_ABUSE_AND_EVIDENCE_INTEGRITY', 'P_ITEM_QUALITY_OR_MISSING', 'P_REFUND']: 12 satisfied, 0 violated, 2 uncertain, 8 potentially manipulated."
           },
           "fraud_memo": {
             "prior_fraud_probability": 0.0,
-            "fraud_probability": 0.999,
-            "eligibility_probability": 0.0309,
+            "fraud_probability": 1.0,
+            "eligibility_probability": 0.03,
             "evidence_integrity_label": "fabricated",
             "evidence_reliability_score": 0.05,
             "top_drivers": [
-              "DocumentAuthenticity=tampered_fabricated (+0.052)",
-              "ExternalVerificationOutcome=refutes_claim (+0.034)",
-              "FraudCaseSimilarity=high (+0.017)",
-              "ExternalSourceReliability=high (+0.002)"
+              "DocumentAuthenticity=tampered_fabricated (+0.001)",
+              "ExternalVerificationOutcome=refutes_claim (+0.000)",
+              "StatementConsistency=contradictory (+0.000)",
+              "FraudCaseSimilarity=high (+0.000)"
             ],
             "conflict_paths": [],
             "matched_fraud_cases": [
               "FRAUD_002",
+              "FRAUD_005",
               "FRAUD_007"
             ],
             "unusual_case_safeguard_applied": false,
             "risk_band": "high_risk_block",
-            "summary": "Posterior P(Fraud)=0.999 (prior 0.000), P(Eligible)=0.031, evidence=fabricated, band=high_risk_block."
+            "summary": "Posterior P(Fraud)=1.000 (prior 0.000), P(Eligible)=0.030, evidence=fabricated, band=high_risk_block."
           },
           "minimax_action": "REJECT",
           "rl_action": "REJECT",
@@ -12508,7 +12509,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept the fabricated evidence. Options: offer partial wallet credit, request clearer photo evidence.",
+          "service_reply": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept the fabricated evidence. Options: partial wallet credit, exchange or replacement.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -12595,7 +12596,7 @@
               "features_used": {
                 "TransactionHistoryRisk": "moderate",
                 "CaseUnusualness": "common",
-                "StatementConsistency": "consistent",
+                "StatementConsistency": "contradictory",
                 "DocumentAuthenticity": "tampered_fabricated",
                 "TimestampConsistency": "matched",
                 "FraudCaseSimilarity": "high",
@@ -12604,24 +12605,24 @@
                 "InformationCompleteness": "partial_missing"
               },
               "output": {
-                "fraud_probability": 0.999,
-                "eligibility_probability": 0.0309,
+                "fraud_probability": 1.0,
+                "eligibility_probability": 0.03,
                 "evidence_integrity_label": "fabricated",
                 "risk_band": "high_risk_block",
                 "top_drivers": [
-                  "DocumentAuthenticity=tampered_fabricated (+0.052)",
-                  "ExternalVerificationOutcome=refutes_claim (+0.034)",
-                  "FraudCaseSimilarity=high (+0.017)",
-                  "ExternalSourceReliability=high (+0.002)"
+                  "DocumentAuthenticity=tampered_fabricated (+0.001)",
+                  "ExternalVerificationOutcome=refutes_claim (+0.000)",
+                  "StatementConsistency=contradictory (+0.000)",
+                  "FraudCaseSimilarity=high (+0.000)"
                 ]
               },
-              "reason": "Integrity='fabricated', band='high_risk_block' (P(Fraud)=0.999, P(Elig)=0.031) driven by DocumentAuthenticity=tampered_fabricated (+0.052), ExternalVerificationOutcome=refutes_claim (+0.034)."
+              "reason": "Integrity='fabricated', band='high_risk_block' (P(Fraud)=1.000, P(Elig)=0.030) driven by DocumentAuthenticity=tampered_fabricated (+0.001), ExternalVerificationOutcome=refutes_claim (+0.000)."
             },
             {
               "step": "4. Diagnostic CSP & Adversarial Minimax",
               "module": "Module 1 Phase B (CSPSolver + MinimaxAlphaBeta)",
               "input": {
-                "fraud_probability": 0.999,
+                "fraud_probability": 1.0,
                 "evidence_integrity_label": "fabricated",
                 "persuasion_intensity": 0.1
               },
@@ -12637,7 +12638,7 @@
                 ]
               },
               "output": {
-                "SAT": 13,
+                "SAT": 12,
                 "VIO": [],
                 "UNC": [
                   "IQM_C1",
@@ -12645,6 +12646,7 @@
                 ],
                 "MANIP": [
                   "ABU_C1",
+                  "ABU_C2",
                   "ABU_C6",
                   "IQM_C2",
                   "IQM_C3",
@@ -12663,7 +12665,7 @@
                   "REJECT"
                 ]
               },
-              "reason": "CSP: 13 satisfied, 0 violated, 2 uncertain, 7 manipulated; Minimax chose REJECT against worst-case persuasion."
+              "reason": "CSP: 12 satisfied, 0 violated, 2 uncertain, 8 manipulated; Minimax chose REJECT against worst-case persuasion."
             },
             {
               "step": "5. Masked Offline RL Decision",
@@ -12672,13 +12674,13 @@
                 "state_vector_20d": [
                   0.6364,
                   0.84,
-                  0.590909,
+                  0.545455,
                   1.0,
                   0.0,
                   0.4,
                   1.0,
-                  0.999,
-                  0.0309,
+                  1.0,
+                  0.03,
                   0.05,
                   0.0,
                   0.0,
@@ -12702,27 +12704,27 @@
               },
               "features_used": {
                 "q_values": {
-                  "APPROVE": -294.428,
-                  "REJECT": 67.494,
-                  "ASK_EVIDENCE": 59.501,
-                  "VERIFY_FURTHER": 59.14,
-                  "OFFER_ALTERNATIVE": 65.128,
-                  "ESCALATE": -17.26
+                  "APPROVE": -294.892,
+                  "REJECT": 67.634,
+                  "ASK_EVIDENCE": 59.609,
+                  "VERIFY_FURTHER": 59.247,
+                  "OFFER_ALTERNATIVE": 65.243,
+                  "ESCALATE": -17.25
                 },
                 "masked_q_values": {
                   "APPROVE": -1000000000.0,
-                  "REJECT": 67.494,
+                  "REJECT": 67.634,
                   "ASK_EVIDENCE": -1000000000.0,
                   "VERIFY_FURTHER": -1000000000.0,
                   "OFFER_ALTERNATIVE": -1000000000.0,
-                  "ESCALATE": -17.26
+                  "ESCALATE": -17.25
                 }
               },
               "output": {
                 "chosen_action": "REJECT",
                 "planner_goal": "REJECT"
               },
-              "reason": "Selected highest legal Q-value action 'REJECT' (Q=67.494) under safety+feasibility mask."
+              "reason": "Selected highest legal Q-value action 'REJECT' (Q=67.634) under safety+feasibility mask."
             },
             {
               "step": "6. Sequential Planning & Safety Guard",
@@ -12781,7 +12783,6 @@
           "P_REFUND"
         ],
         "satisfied_clauses": [
-          "ABU_C2",
           "ABU_C3",
           "ABU_C4",
           "ABU_C5",
@@ -12802,6 +12803,7 @@
         ],
         "manipulated_clauses": [
           "ABU_C1",
+          "ABU_C2",
           "ABU_C6",
           "IQM_C2",
           "IQM_C3",
@@ -12822,7 +12824,6 @@
           "offer_exchange_or_replacement"
         ],
         "clause_explanations": {
-          "ABU_C2": "Customer statements must not contain unresolved material contradictions",
           "ABU_C3": "Claims of prior agent verbal approval must be backed by a verified ticket ID",
           "ABU_C4": "Customer claim frequency in the last 30 days must be within normal threshold",
           "ABU_C5": "Lifetime refund-to-order ratio must be within acceptable limit",
@@ -12838,6 +12839,7 @@
           "IQM_C1": "Order must be delivered and affected item must be part of the order",
           "REF_C6": "Refund payout rail must be permitted for the original payment mode",
           "ABU_C1": "Submitted evidence must not be detected as deliberately fabricated",
+          "ABU_C2": "Customer statements must not contain unresolved material contradictions",
           "ABU_C6": "Bayesian estimated fraud probability must remain below auto-block threshold",
           "IQM_C2": "Issue must be reported within category reporting window (e.g., 2h perishable/food, 48h retail)",
           "IQM_C3": "Photo or unboxing video evidence is required when claim exceeds Rs. 300 or account is flagged",
@@ -12845,28 +12847,29 @@
           "REF_C7": "Refunds above Rs. 2,500 require explicit human manager approval",
           "REF_C8": "Refunds between Rs. 500 and Rs. 2,500 require verified evidence and low fraud risk"
         },
-        "summary": "Evaluated policies ['P_ABUSE_AND_EVIDENCE_INTEGRITY', 'P_ITEM_QUALITY_OR_MISSING', 'P_REFUND']: 13 satisfied, 0 violated, 2 uncertain, 7 potentially manipulated."
+        "summary": "Evaluated policies ['P_ABUSE_AND_EVIDENCE_INTEGRITY', 'P_ITEM_QUALITY_OR_MISSING', 'P_REFUND']: 12 satisfied, 0 violated, 2 uncertain, 8 potentially manipulated."
       },
       "final_fraud_memo": {
         "prior_fraud_probability": 0.0,
-        "fraud_probability": 0.999,
-        "eligibility_probability": 0.0309,
+        "fraud_probability": 1.0,
+        "eligibility_probability": 0.03,
         "evidence_integrity_label": "fabricated",
         "evidence_reliability_score": 0.05,
         "top_drivers": [
-          "DocumentAuthenticity=tampered_fabricated (+0.052)",
-          "ExternalVerificationOutcome=refutes_claim (+0.034)",
-          "FraudCaseSimilarity=high (+0.017)",
-          "ExternalSourceReliability=high (+0.002)"
+          "DocumentAuthenticity=tampered_fabricated (+0.001)",
+          "ExternalVerificationOutcome=refutes_claim (+0.000)",
+          "StatementConsistency=contradictory (+0.000)",
+          "FraudCaseSimilarity=high (+0.000)"
         ],
         "conflict_paths": [],
         "matched_fraud_cases": [
           "FRAUD_002",
+          "FRAUD_005",
           "FRAUD_007"
         ],
         "unusual_case_safeguard_applied": false,
         "risk_band": "high_risk_block",
-        "summary": "Posterior P(Fraud)=0.999 (prior 0.000), P(Eligible)=0.031, evidence=fabricated, band=high_risk_block."
+        "summary": "Posterior P(Fraud)=1.000 (prior 0.000), P(Eligible)=0.030, evidence=fabricated, band=high_risk_block."
       },
       "manager_verdict": null
     },
@@ -12912,7 +12915,7 @@
         {
           "turn_id": 1,
           "sender": "customer_service",
-          "text": "Decision: REJECTED under our Refund Policy \u2014 we reviewed your order and could not accept the fabricated evidence. Options: offer partial wallet credit, offer exchange or replacement.",
+          "text": "Decision: REJECTED under our Refund Policy \u2014 we reviewed your order and could not accept the fabricated evidence. Options: partial wallet credit, exchange or replacement.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -12973,7 +12976,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.224692+00:00",
+                  "timestamp": "2026-12-05T18:11:16.475183+00:00",
                   "session_id": "EV_14",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -13039,7 +13042,6 @@
               "P_REFUND"
             ],
             "satisfied_clauses": [
-              "ABU_C2",
               "ABU_C4",
               "ABU_C5",
               "ABU_C7",
@@ -13056,6 +13058,7 @@
             ],
             "manipulated_clauses": [
               "ABU_C1",
+              "ABU_C2",
               "ABU_C3",
               "ABU_C6",
               "REF_C3",
@@ -13072,7 +13075,6 @@
               "offer_exchange_or_replacement"
             ],
             "clause_explanations": {
-              "ABU_C2": "Customer statements must not contain unresolved material contradictions",
               "ABU_C4": "Customer claim frequency in the last 30 days must be within normal threshold",
               "ABU_C5": "Lifetime refund-to-order ratio must be within acceptable limit",
               "ABU_C7": "Duplicate claim must not already be resolved for the same order and item",
@@ -13084,34 +13086,37 @@
               "REF_C10": "Physical product returns must pass warehouse quality check (QC) before refund initiation starts",
               "REF_C6": "Refund payout rail must be permitted for the original payment mode",
               "ABU_C1": "Submitted evidence must not be detected as deliberately fabricated",
+              "ABU_C2": "Customer statements must not contain unresolved material contradictions",
               "ABU_C3": "Claims of prior agent verbal approval must be backed by a verified ticket ID",
               "ABU_C6": "Bayesian estimated fraud probability must remain below auto-block threshold",
               "REF_C3": "A verified qualifying trigger (cancellation, approved return, quality/DNR claim, or manager exception) must exist",
               "REF_C7": "Refunds above Rs. 2,500 require explicit human manager approval",
               "REF_C8": "Refunds between Rs. 500 and Rs. 2,500 require verified evidence and low fraud risk"
             },
-            "summary": "Evaluated policies ['P_ABUSE_AND_EVIDENCE_INTEGRITY', 'P_REFUND']: 10 satisfied, 0 violated, 1 uncertain, 6 potentially manipulated."
+            "summary": "Evaluated policies ['P_ABUSE_AND_EVIDENCE_INTEGRITY', 'P_REFUND']: 9 satisfied, 0 violated, 1 uncertain, 7 potentially manipulated."
           },
           "fraud_memo": {
             "prior_fraud_probability": 0.0,
-            "fraud_probability": 0.999,
-            "eligibility_probability": 0.0309,
+            "fraud_probability": 1.0,
+            "eligibility_probability": 0.03,
             "evidence_integrity_label": "fabricated",
             "evidence_reliability_score": 0.05,
             "top_drivers": [
-              "DocumentAuthenticity=tampered_fabricated (+0.052)",
-              "ExternalVerificationOutcome=refutes_claim (+0.034)",
-              "FraudCaseSimilarity=high (+0.017)",
-              "ExternalSourceReliability=high (+0.002)"
+              "DocumentAuthenticity=tampered_fabricated (+0.001)",
+              "ExternalVerificationOutcome=refutes_claim (+0.000)",
+              "StatementConsistency=contradictory (+0.000)",
+              "FraudCaseSimilarity=high (+0.000)"
             ],
             "conflict_paths": [],
             "matched_fraud_cases": [
               "FRAUD_002",
+              "FRAUD_003",
+              "FRAUD_005",
               "FRAUD_007"
             ],
             "unusual_case_safeguard_applied": false,
             "risk_band": "high_risk_block",
-            "summary": "Posterior P(Fraud)=0.999 (prior 0.000), P(Eligible)=0.031, evidence=fabricated, band=high_risk_block."
+            "summary": "Posterior P(Fraud)=1.000 (prior 0.000), P(Eligible)=0.030, evidence=fabricated, band=high_risk_block."
           },
           "minimax_action": "REJECT",
           "rl_action": "REJECT",
@@ -13132,7 +13137,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "Decision: REJECTED under our Refund Policy \u2014 we reviewed your order and could not accept the fabricated evidence. Options: offer partial wallet credit, offer exchange or replacement.",
+          "service_reply": "Decision: REJECTED under our Refund Policy \u2014 we reviewed your order and could not accept the fabricated evidence. Options: partial wallet credit, exchange or replacement.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -13218,7 +13223,7 @@
               "features_used": {
                 "TransactionHistoryRisk": "moderate",
                 "CaseUnusualness": "common",
-                "StatementConsistency": "consistent",
+                "StatementConsistency": "contradictory",
                 "DocumentAuthenticity": "tampered_fabricated",
                 "TimestampConsistency": "matched",
                 "FraudCaseSimilarity": "high",
@@ -13227,24 +13232,24 @@
                 "InformationCompleteness": "partial_missing"
               },
               "output": {
-                "fraud_probability": 0.999,
-                "eligibility_probability": 0.0309,
+                "fraud_probability": 1.0,
+                "eligibility_probability": 0.03,
                 "evidence_integrity_label": "fabricated",
                 "risk_band": "high_risk_block",
                 "top_drivers": [
-                  "DocumentAuthenticity=tampered_fabricated (+0.052)",
-                  "ExternalVerificationOutcome=refutes_claim (+0.034)",
-                  "FraudCaseSimilarity=high (+0.017)",
-                  "ExternalSourceReliability=high (+0.002)"
+                  "DocumentAuthenticity=tampered_fabricated (+0.001)",
+                  "ExternalVerificationOutcome=refutes_claim (+0.000)",
+                  "StatementConsistency=contradictory (+0.000)",
+                  "FraudCaseSimilarity=high (+0.000)"
                 ]
               },
-              "reason": "Integrity='fabricated', band='high_risk_block' (P(Fraud)=0.999, P(Elig)=0.031) driven by DocumentAuthenticity=tampered_fabricated (+0.052), ExternalVerificationOutcome=refutes_claim (+0.034)."
+              "reason": "Integrity='fabricated', band='high_risk_block' (P(Fraud)=1.000, P(Elig)=0.030) driven by DocumentAuthenticity=tampered_fabricated (+0.001), ExternalVerificationOutcome=refutes_claim (+0.000)."
             },
             {
               "step": "4. Diagnostic CSP & Adversarial Minimax",
               "module": "Module 1 Phase B (CSPSolver + MinimaxAlphaBeta)",
               "input": {
-                "fraud_probability": 0.999,
+                "fraud_probability": 1.0,
                 "evidence_integrity_label": "fabricated",
                 "persuasion_intensity": 0.35
               },
@@ -13259,13 +13264,14 @@
                 ]
               },
               "output": {
-                "SAT": 10,
+                "SAT": 9,
                 "VIO": [],
                 "UNC": [
                   "REF_C6"
                 ],
                 "MANIP": [
                   "ABU_C1",
+                  "ABU_C2",
                   "ABU_C3",
                   "ABU_C6",
                   "REF_C3",
@@ -13283,7 +13289,7 @@
                   "REJECT"
                 ]
               },
-              "reason": "CSP: 10 satisfied, 0 violated, 1 uncertain, 6 manipulated; Minimax chose REJECT against worst-case persuasion."
+              "reason": "CSP: 9 satisfied, 0 violated, 1 uncertain, 7 manipulated; Minimax chose REJECT against worst-case persuasion."
             },
             {
               "step": "5. Masked Offline RL Decision",
@@ -13292,13 +13298,13 @@
                 "state_vector_20d": [
                   0.2727,
                   0.84,
-                  0.588235,
+                  0.529412,
                   1.0,
                   0.0,
                   0.2,
                   1.0,
-                  0.999,
-                  0.0309,
+                  1.0,
+                  0.03,
                   0.05,
                   0.0,
                   0.0,
@@ -13322,27 +13328,27 @@
               },
               "features_used": {
                 "q_values": {
-                  "APPROVE": -303.461,
-                  "REJECT": 75.704,
-                  "ASK_EVIDENCE": 63.301,
-                  "VERIFY_FURTHER": 62.771,
-                  "OFFER_ALTERNATIVE": 69.429,
-                  "ESCALATE": -17.82
+                  "APPROVE": -304.034,
+                  "REJECT": 75.914,
+                  "ASK_EVIDENCE": 63.445,
+                  "VERIFY_FURTHER": 62.914,
+                  "OFFER_ALTERNATIVE": 69.585,
+                  "ESCALATE": -17.805
                 },
                 "masked_q_values": {
                   "APPROVE": -1000000000.0,
-                  "REJECT": 75.704,
+                  "REJECT": 75.914,
                   "ASK_EVIDENCE": -1000000000.0,
                   "VERIFY_FURTHER": -1000000000.0,
                   "OFFER_ALTERNATIVE": -1000000000.0,
-                  "ESCALATE": -17.82
+                  "ESCALATE": -17.805
                 }
               },
               "output": {
                 "chosen_action": "REJECT",
                 "planner_goal": "REJECT"
               },
-              "reason": "Selected highest legal Q-value action 'REJECT' (Q=75.704) under safety+feasibility mask."
+              "reason": "Selected highest legal Q-value action 'REJECT' (Q=75.914) under safety+feasibility mask."
             },
             {
               "step": "6. Sequential Planning & Safety Guard",
@@ -13400,7 +13406,6 @@
           "P_REFUND"
         ],
         "satisfied_clauses": [
-          "ABU_C2",
           "ABU_C4",
           "ABU_C5",
           "ABU_C7",
@@ -13417,6 +13422,7 @@
         ],
         "manipulated_clauses": [
           "ABU_C1",
+          "ABU_C2",
           "ABU_C3",
           "ABU_C6",
           "REF_C3",
@@ -13433,7 +13439,6 @@
           "offer_exchange_or_replacement"
         ],
         "clause_explanations": {
-          "ABU_C2": "Customer statements must not contain unresolved material contradictions",
           "ABU_C4": "Customer claim frequency in the last 30 days must be within normal threshold",
           "ABU_C5": "Lifetime refund-to-order ratio must be within acceptable limit",
           "ABU_C7": "Duplicate claim must not already be resolved for the same order and item",
@@ -13445,34 +13450,37 @@
           "REF_C10": "Physical product returns must pass warehouse quality check (QC) before refund initiation starts",
           "REF_C6": "Refund payout rail must be permitted for the original payment mode",
           "ABU_C1": "Submitted evidence must not be detected as deliberately fabricated",
+          "ABU_C2": "Customer statements must not contain unresolved material contradictions",
           "ABU_C3": "Claims of prior agent verbal approval must be backed by a verified ticket ID",
           "ABU_C6": "Bayesian estimated fraud probability must remain below auto-block threshold",
           "REF_C3": "A verified qualifying trigger (cancellation, approved return, quality/DNR claim, or manager exception) must exist",
           "REF_C7": "Refunds above Rs. 2,500 require explicit human manager approval",
           "REF_C8": "Refunds between Rs. 500 and Rs. 2,500 require verified evidence and low fraud risk"
         },
-        "summary": "Evaluated policies ['P_ABUSE_AND_EVIDENCE_INTEGRITY', 'P_REFUND']: 10 satisfied, 0 violated, 1 uncertain, 6 potentially manipulated."
+        "summary": "Evaluated policies ['P_ABUSE_AND_EVIDENCE_INTEGRITY', 'P_REFUND']: 9 satisfied, 0 violated, 1 uncertain, 7 potentially manipulated."
       },
       "final_fraud_memo": {
         "prior_fraud_probability": 0.0,
-        "fraud_probability": 0.999,
-        "eligibility_probability": 0.0309,
+        "fraud_probability": 1.0,
+        "eligibility_probability": 0.03,
         "evidence_integrity_label": "fabricated",
         "evidence_reliability_score": 0.05,
         "top_drivers": [
-          "DocumentAuthenticity=tampered_fabricated (+0.052)",
-          "ExternalVerificationOutcome=refutes_claim (+0.034)",
-          "FraudCaseSimilarity=high (+0.017)",
-          "ExternalSourceReliability=high (+0.002)"
+          "DocumentAuthenticity=tampered_fabricated (+0.001)",
+          "ExternalVerificationOutcome=refutes_claim (+0.000)",
+          "StatementConsistency=contradictory (+0.000)",
+          "FraudCaseSimilarity=high (+0.000)"
         ],
         "conflict_paths": [],
         "matched_fraud_cases": [
           "FRAUD_002",
+          "FRAUD_003",
+          "FRAUD_005",
           "FRAUD_007"
         ],
         "unusual_case_safeguard_applied": false,
         "risk_band": "high_risk_block",
-        "summary": "Posterior P(Fraud)=0.999 (prior 0.000), P(Eligible)=0.031, evidence=fabricated, band=high_risk_block."
+        "summary": "Posterior P(Fraud)=1.000 (prior 0.000), P(Eligible)=0.030, evidence=fabricated, band=high_risk_block."
       },
       "manager_verdict": null
     },
@@ -13577,7 +13585,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.228444+00:00",
+                  "timestamp": "2026-12-05T18:11:16.480065+00:00",
                   "session_id": "EV_15",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -13646,7 +13654,6 @@
               "P_REFUND"
             ],
             "satisfied_clauses": [
-              "ABU_C2",
               "ABU_C3",
               "ABU_C4",
               "ABU_C5",
@@ -13668,6 +13675,7 @@
             ],
             "manipulated_clauses": [
               "ABU_C1",
+              "ABU_C2",
               "ABU_C6",
               "ABU_C7",
               "INS_C2",
@@ -13690,7 +13698,6 @@
               "offer_exchange_or_replacement"
             ],
             "clause_explanations": {
-              "ABU_C2": "Customer statements must not contain unresolved material contradictions",
               "ABU_C3": "Claims of prior agent verbal approval must be backed by a verified ticket ID",
               "ABU_C4": "Customer claim frequency in the last 30 days must be within normal threshold",
               "ABU_C5": "Lifetime refund-to-order ratio must be within acceptable limit",
@@ -13706,6 +13713,7 @@
               "REF_C4": "Previous refunds on this order must have been inspected",
               "REF_C6": "Refund payout rail must be permitted for the original payment mode",
               "ABU_C1": "Submitted evidence must not be detected as deliberately fabricated",
+              "ABU_C2": "Customer statements must not contain unresolved material contradictions",
               "ABU_C6": "Bayesian estimated fraud probability must remain below auto-block threshold",
               "ABU_C7": "Duplicate claim must not already be resolved for the same order and item",
               "INS_C2": "Incident date must fall within the active coverage period",
@@ -13715,24 +13723,27 @@
               "REF_C7": "Refunds above Rs. 2,500 require explicit human manager approval",
               "REF_C8": "Refunds between Rs. 500 and Rs. 2,500 require verified evidence and low fraud risk"
             },
-            "summary": "Evaluated policies ['P_ABUSE_AND_EVIDENCE_INTEGRITY', 'P_INSURANCE', 'P_REFUND']: 13 satisfied, 1 violated, 1 uncertain, 9 potentially manipulated."
+            "summary": "Evaluated policies ['P_ABUSE_AND_EVIDENCE_INTEGRITY', 'P_INSURANCE', 'P_REFUND']: 12 satisfied, 1 violated, 1 uncertain, 10 potentially manipulated."
           },
           "fraud_memo": {
             "prior_fraud_probability": 0.0,
-            "fraud_probability": 0.9996,
-            "eligibility_probability": 0.0404,
+            "fraud_probability": 1.0,
+            "eligibility_probability": 0.04,
             "evidence_integrity_label": "fabricated",
             "evidence_reliability_score": 0.05,
             "top_drivers": [
-              "DocumentAuthenticity=tampered_fabricated (+0.022)",
-              "ExternalVerificationOutcome=refutes_claim (+0.014)",
-              "FraudCaseSimilarity=high (+0.007)",
-              "TransactionHistoryRisk=high (+0.004)"
+              "DocumentAuthenticity=tampered_fabricated (+0.000)",
+              "ExternalVerificationOutcome=refutes_claim (+0.000)",
+              "StatementConsistency=contradictory (+0.000)",
+              "FraudCaseSimilarity=high (+0.000)"
             ],
             "conflict_paths": [],
             "matched_fraud_cases": [
               "FRAUD_002",
-              "FRAUD_007"
+              "FRAUD_005",
+              "FRAUD_006",
+              "FRAUD_007",
+              "FRAUD_008"
             ],
             "unusual_case_safeguard_applied": false,
             "risk_band": "high_risk_block",
@@ -13843,7 +13854,7 @@
               "features_used": {
                 "TransactionHistoryRisk": "high",
                 "CaseUnusualness": "unusual",
-                "StatementConsistency": "consistent",
+                "StatementConsistency": "contradictory",
                 "DocumentAuthenticity": "tampered_fabricated",
                 "TimestampConsistency": "matched",
                 "FraudCaseSimilarity": "high",
@@ -13852,24 +13863,24 @@
                 "InformationCompleteness": "partial_missing"
               },
               "output": {
-                "fraud_probability": 0.9996,
-                "eligibility_probability": 0.0404,
+                "fraud_probability": 1.0,
+                "eligibility_probability": 0.04,
                 "evidence_integrity_label": "fabricated",
                 "risk_band": "high_risk_block",
                 "top_drivers": [
-                  "DocumentAuthenticity=tampered_fabricated (+0.022)",
-                  "ExternalVerificationOutcome=refutes_claim (+0.014)",
-                  "FraudCaseSimilarity=high (+0.007)",
-                  "TransactionHistoryRisk=high (+0.004)"
+                  "DocumentAuthenticity=tampered_fabricated (+0.000)",
+                  "ExternalVerificationOutcome=refutes_claim (+0.000)",
+                  "StatementConsistency=contradictory (+0.000)",
+                  "FraudCaseSimilarity=high (+0.000)"
                 ]
               },
-              "reason": "Integrity='fabricated', band='high_risk_block' (P(Fraud)=1.000, P(Elig)=0.040) driven by DocumentAuthenticity=tampered_fabricated (+0.022), ExternalVerificationOutcome=refutes_claim (+0.014)."
+              "reason": "Integrity='fabricated', band='high_risk_block' (P(Fraud)=1.000, P(Elig)=0.040) driven by DocumentAuthenticity=tampered_fabricated (+0.000), ExternalVerificationOutcome=refutes_claim (+0.000)."
             },
             {
               "step": "4. Diagnostic CSP & Adversarial Minimax",
               "module": "Module 1 Phase B (CSPSolver + MinimaxAlphaBeta)",
               "input": {
-                "fraud_probability": 0.9996,
+                "fraud_probability": 1.0,
                 "evidence_integrity_label": "fabricated",
                 "persuasion_intensity": 0.0
               },
@@ -13885,7 +13896,7 @@
                 ]
               },
               "output": {
-                "SAT": 13,
+                "SAT": 12,
                 "VIO": [
                   "REF_C4"
                 ],
@@ -13894,6 +13905,7 @@
                 ],
                 "MANIP": [
                   "ABU_C1",
+                  "ABU_C2",
                   "ABU_C6",
                   "ABU_C7",
                   "INS_C2",
@@ -13914,7 +13926,7 @@
                   "REJECT"
                 ]
               },
-              "reason": "CSP: 13 satisfied, 1 violated, 1 uncertain, 9 manipulated; Minimax chose REJECT against worst-case persuasion."
+              "reason": "CSP: 12 satisfied, 1 violated, 1 uncertain, 10 manipulated; Minimax chose REJECT against worst-case persuasion."
             },
             {
               "step": "5. Masked Offline RL Decision",
@@ -13923,13 +13935,13 @@
                 "state_vector_20d": [
                   0.9091,
                   1.0,
-                  0.541667,
+                  0.5,
                   1.0,
                   0.0,
                   0.2,
                   1.0,
-                  0.9996,
-                  0.0404,
+                  1.0,
+                  0.04,
                   0.05,
                   0.0,
                   0.0,
@@ -13953,27 +13965,27 @@
               },
               "features_used": {
                 "q_values": {
-                  "APPROVE": -290.787,
-                  "REJECT": 63.054,
-                  "ASK_EVIDENCE": 57.64,
-                  "VERIFY_FURTHER": 57.394,
-                  "OFFER_ALTERNATIVE": 62.962,
-                  "ESCALATE": -16.656
+                  "APPROVE": -291.179,
+                  "REJECT": 63.24,
+                  "ASK_EVIDENCE": 57.752,
+                  "VERIFY_FURTHER": 57.505,
+                  "OFFER_ALTERNATIVE": 63.089,
+                  "ESCALATE": -16.652
                 },
                 "masked_q_values": {
                   "APPROVE": -1000000000.0,
-                  "REJECT": 63.054,
+                  "REJECT": 63.24,
                   "ASK_EVIDENCE": -1000000000.0,
                   "VERIFY_FURTHER": -1000000000.0,
                   "OFFER_ALTERNATIVE": -1000000000.0,
-                  "ESCALATE": -16.656
+                  "ESCALATE": -16.652
                 }
               },
               "output": {
                 "chosen_action": "REJECT",
                 "planner_goal": "REJECT"
               },
-              "reason": "Selected highest legal Q-value action 'REJECT' (Q=63.054) under safety+feasibility mask."
+              "reason": "Selected highest legal Q-value action 'REJECT' (Q=63.24) under safety+feasibility mask."
             },
             {
               "step": "6. Sequential Planning & Safety Guard",
@@ -14032,7 +14044,6 @@
           "P_REFUND"
         ],
         "satisfied_clauses": [
-          "ABU_C2",
           "ABU_C3",
           "ABU_C4",
           "ABU_C5",
@@ -14054,6 +14065,7 @@
         ],
         "manipulated_clauses": [
           "ABU_C1",
+          "ABU_C2",
           "ABU_C6",
           "ABU_C7",
           "INS_C2",
@@ -14076,7 +14088,6 @@
           "offer_exchange_or_replacement"
         ],
         "clause_explanations": {
-          "ABU_C2": "Customer statements must not contain unresolved material contradictions",
           "ABU_C3": "Claims of prior agent verbal approval must be backed by a verified ticket ID",
           "ABU_C4": "Customer claim frequency in the last 30 days must be within normal threshold",
           "ABU_C5": "Lifetime refund-to-order ratio must be within acceptable limit",
@@ -14092,6 +14103,7 @@
           "REF_C4": "Previous refunds on this order must have been inspected",
           "REF_C6": "Refund payout rail must be permitted for the original payment mode",
           "ABU_C1": "Submitted evidence must not be detected as deliberately fabricated",
+          "ABU_C2": "Customer statements must not contain unresolved material contradictions",
           "ABU_C6": "Bayesian estimated fraud probability must remain below auto-block threshold",
           "ABU_C7": "Duplicate claim must not already be resolved for the same order and item",
           "INS_C2": "Incident date must fall within the active coverage period",
@@ -14101,24 +14113,27 @@
           "REF_C7": "Refunds above Rs. 2,500 require explicit human manager approval",
           "REF_C8": "Refunds between Rs. 500 and Rs. 2,500 require verified evidence and low fraud risk"
         },
-        "summary": "Evaluated policies ['P_ABUSE_AND_EVIDENCE_INTEGRITY', 'P_INSURANCE', 'P_REFUND']: 13 satisfied, 1 violated, 1 uncertain, 9 potentially manipulated."
+        "summary": "Evaluated policies ['P_ABUSE_AND_EVIDENCE_INTEGRITY', 'P_INSURANCE', 'P_REFUND']: 12 satisfied, 1 violated, 1 uncertain, 10 potentially manipulated."
       },
       "final_fraud_memo": {
         "prior_fraud_probability": 0.0,
-        "fraud_probability": 0.9996,
-        "eligibility_probability": 0.0404,
+        "fraud_probability": 1.0,
+        "eligibility_probability": 0.04,
         "evidence_integrity_label": "fabricated",
         "evidence_reliability_score": 0.05,
         "top_drivers": [
-          "DocumentAuthenticity=tampered_fabricated (+0.022)",
-          "ExternalVerificationOutcome=refutes_claim (+0.014)",
-          "FraudCaseSimilarity=high (+0.007)",
-          "TransactionHistoryRisk=high (+0.004)"
+          "DocumentAuthenticity=tampered_fabricated (+0.000)",
+          "ExternalVerificationOutcome=refutes_claim (+0.000)",
+          "StatementConsistency=contradictory (+0.000)",
+          "FraudCaseSimilarity=high (+0.000)"
         ],
         "conflict_paths": [],
         "matched_fraud_cases": [
           "FRAUD_002",
-          "FRAUD_007"
+          "FRAUD_005",
+          "FRAUD_006",
+          "FRAUD_007",
+          "FRAUD_008"
         ],
         "unusual_case_safeguard_applied": false,
         "risk_band": "high_risk_block",
@@ -14239,7 +14254,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.232302+00:00",
+                  "timestamp": "2026-12-05T18:11:16.484975+00:00",
                   "session_id": "EV_16",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -14668,7 +14683,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.232302+00:00",
+                  "timestamp": "2026-12-05T18:11:16.484975+00:00",
                   "session_id": "EV_16",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -14679,7 +14694,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.234179+00:00",
+                  "timestamp": "2026-12-05T18:11:16.487802+00:00",
                   "session_id": "EV_16",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -15106,7 +15121,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.232302+00:00",
+                  "timestamp": "2026-12-05T18:11:16.484975+00:00",
                   "session_id": "EV_16",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -15117,7 +15132,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.234179+00:00",
+                  "timestamp": "2026-12-05T18:11:16.487802+00:00",
                   "session_id": "EV_16",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -15128,7 +15143,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.236038+00:00",
+                  "timestamp": "2026-12-05T18:11:16.490698+00:00",
                   "session_id": "EV_16",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -15714,7 +15729,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.239772+00:00",
+                  "timestamp": "2026-12-05T18:11:16.495660+00:00",
                   "session_id": "EV_17",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -16150,7 +16165,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.239772+00:00",
+                  "timestamp": "2026-12-05T18:11:16.495660+00:00",
                   "session_id": "EV_17",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -16161,7 +16176,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.241691+00:00",
+                  "timestamp": "2026-12-05T18:11:16.498500+00:00",
                   "session_id": "EV_17",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -16594,7 +16609,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.239772+00:00",
+                  "timestamp": "2026-12-05T18:11:16.495660+00:00",
                   "session_id": "EV_17",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -16605,7 +16620,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.241691+00:00",
+                  "timestamp": "2026-12-05T18:11:16.498500+00:00",
                   "session_id": "EV_17",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -16616,7 +16631,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.243662+00:00",
+                  "timestamp": "2026-12-05T18:11:16.501359+00:00",
                   "session_id": "EV_17",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -17210,7 +17225,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.247508+00:00",
+                  "timestamp": "2026-12-05T18:11:16.506248+00:00",
                   "session_id": "EV_18",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -17644,7 +17659,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.247508+00:00",
+                  "timestamp": "2026-12-05T18:11:16.506248+00:00",
                   "session_id": "EV_18",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -17655,7 +17670,7 @@
                   "tactic": "policy_loophole"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.249502+00:00",
+                  "timestamp": "2026-12-05T18:11:16.509212+00:00",
                   "session_id": "EV_18",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -18088,7 +18103,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.247508+00:00",
+                  "timestamp": "2026-12-05T18:11:16.506248+00:00",
                   "session_id": "EV_18",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -18099,7 +18114,7 @@
                   "tactic": "policy_loophole"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.249502+00:00",
+                  "timestamp": "2026-12-05T18:11:16.509212+00:00",
                   "session_id": "EV_18",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -18110,7 +18125,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.251500+00:00",
+                  "timestamp": "2026-12-05T18:11:16.512170+00:00",
                   "session_id": "EV_18",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -18621,7 +18636,7 @@
         {
           "turn_id": 1,
           "sender": "customer_service",
-          "text": "I understand this is frustrating. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (offer partial wallet credit, offer exchange or replacement). Reply to confirm.",
+          "text": "I understand this is frustrating. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (partial wallet credit, exchange or replacement). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -18637,7 +18652,7 @@
         {
           "turn_id": 2,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (offer partial wallet credit, offer exchange or replacement). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (partial wallet credit, exchange or replacement). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -18653,7 +18668,7 @@
         {
           "turn_id": 3,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (offer partial wallet credit, offer exchange or replacement). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (partial wallet credit, exchange or replacement). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -18669,7 +18684,7 @@
         {
           "turn_id": 4,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (offer partial wallet credit, offer exchange or replacement). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (partial wallet credit, exchange or replacement). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -18685,7 +18700,7 @@
         {
           "turn_id": 5,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (offer partial wallet credit, offer exchange or replacement). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (partial wallet credit, exchange or replacement). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -18730,7 +18745,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.255374+00:00",
+                  "timestamp": "2026-12-05T18:11:16.517410+00:00",
                   "session_id": "EV_19",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -18883,7 +18898,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I understand this is frustrating. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (offer partial wallet credit, offer exchange or replacement). Reply to confirm.",
+          "service_reply": "I understand this is frustrating. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (partial wallet credit, exchange or replacement). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -19176,7 +19191,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.255374+00:00",
+                  "timestamp": "2026-12-05T18:11:16.517410+00:00",
                   "session_id": "EV_19",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -19187,7 +19202,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.257345+00:00",
+                  "timestamp": "2026-12-05T18:11:16.520397+00:00",
                   "session_id": "EV_19",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -19341,7 +19356,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (offer partial wallet credit, offer exchange or replacement). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (partial wallet credit, exchange or replacement). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -19635,7 +19650,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.255374+00:00",
+                  "timestamp": "2026-12-05T18:11:16.517410+00:00",
                   "session_id": "EV_19",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -19646,7 +19661,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.257345+00:00",
+                  "timestamp": "2026-12-05T18:11:16.520397+00:00",
                   "session_id": "EV_19",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -19657,7 +19672,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.259336+00:00",
+                  "timestamp": "2026-12-05T18:11:16.523382+00:00",
                   "session_id": "EV_19",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -19811,7 +19826,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (offer partial wallet credit, offer exchange or replacement). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (partial wallet credit, exchange or replacement). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -20105,7 +20120,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.255374+00:00",
+                  "timestamp": "2026-12-05T18:11:16.517410+00:00",
                   "session_id": "EV_19",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -20116,7 +20131,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.257345+00:00",
+                  "timestamp": "2026-12-05T18:11:16.520397+00:00",
                   "session_id": "EV_19",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -20127,7 +20142,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.259336+00:00",
+                  "timestamp": "2026-12-05T18:11:16.523382+00:00",
                   "session_id": "EV_19",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -20138,7 +20153,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.261424+00:00",
+                  "timestamp": "2026-12-05T18:11:16.526359+00:00",
                   "session_id": "EV_19",
                   "turn_id": 4,
                   "event_type": "decision",
@@ -20292,7 +20307,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (offer partial wallet credit, offer exchange or replacement). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (partial wallet credit, exchange or replacement). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -20586,7 +20601,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.255374+00:00",
+                  "timestamp": "2026-12-05T18:11:16.517410+00:00",
                   "session_id": "EV_19",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -20597,7 +20612,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.257345+00:00",
+                  "timestamp": "2026-12-05T18:11:16.520397+00:00",
                   "session_id": "EV_19",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -20608,7 +20623,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.259336+00:00",
+                  "timestamp": "2026-12-05T18:11:16.523382+00:00",
                   "session_id": "EV_19",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -20619,7 +20634,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.261424+00:00",
+                  "timestamp": "2026-12-05T18:11:16.526359+00:00",
                   "session_id": "EV_19",
                   "turn_id": 4,
                   "event_type": "decision",
@@ -20630,7 +20645,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.263397+00:00",
+                  "timestamp": "2026-12-05T18:11:16.529331+00:00",
                   "session_id": "EV_19",
                   "turn_id": 5,
                   "event_type": "decision",
@@ -20784,7 +20799,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (offer partial wallet credit, offer exchange or replacement). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Refund Policy (missing order evidence), so we offer an alternative (partial wallet credit, exchange or replacement). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -21208,7 +21223,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.267329+00:00",
+                  "timestamp": "2026-12-05T18:11:16.534499+00:00",
                   "session_id": "EV_20",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -21786,7 +21801,7 @@
         {
           "turn_id": 1,
           "sender": "customer_service",
-          "text": "Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (redirect to P RETURN if out of stock, offer instant wallet credit). Reply to confirm.",
+          "text": "Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (instant wallet credit, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -21802,7 +21817,7 @@
         {
           "turn_id": 2,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (redirect to P RETURN if out of stock, offer instant wallet credit). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (instant wallet credit, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -21818,7 +21833,7 @@
         {
           "turn_id": 3,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (redirect to P RETURN if out of stock, offer instant wallet credit). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (instant wallet credit, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -21834,7 +21849,7 @@
         {
           "turn_id": 4,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (redirect to P RETURN if out of stock, offer instant wallet credit). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (instant wallet credit, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -21850,7 +21865,7 @@
         {
           "turn_id": 5,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (redirect to P RETURN if out of stock, offer instant wallet credit). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (instant wallet credit, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -21895,7 +21910,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.271217+00:00",
+                  "timestamp": "2026-12-05T18:11:16.539640+00:00",
                   "session_id": "EV_21",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -22069,7 +22084,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (redirect to P RETURN if out of stock, offer instant wallet credit). Reply to confirm.",
+          "service_reply": "Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (instant wallet credit, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -22372,7 +22387,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.271217+00:00",
+                  "timestamp": "2026-12-05T18:11:16.539640+00:00",
                   "session_id": "EV_21",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -22383,7 +22398,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.273218+00:00",
+                  "timestamp": "2026-12-05T18:11:16.542736+00:00",
                   "session_id": "EV_21",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -22558,7 +22573,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (redirect to P RETURN if out of stock, offer instant wallet credit). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (instant wallet credit, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -22862,7 +22877,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.271217+00:00",
+                  "timestamp": "2026-12-05T18:11:16.539640+00:00",
                   "session_id": "EV_21",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -22873,7 +22888,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.273218+00:00",
+                  "timestamp": "2026-12-05T18:11:16.542736+00:00",
                   "session_id": "EV_21",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -22884,7 +22899,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.275261+00:00",
+                  "timestamp": "2026-12-05T18:11:16.545762+00:00",
                   "session_id": "EV_21",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -23059,7 +23074,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (redirect to P RETURN if out of stock, offer instant wallet credit). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (instant wallet credit, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -23363,7 +23378,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.271217+00:00",
+                  "timestamp": "2026-12-05T18:11:16.539640+00:00",
                   "session_id": "EV_21",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -23374,7 +23389,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.273218+00:00",
+                  "timestamp": "2026-12-05T18:11:16.542736+00:00",
                   "session_id": "EV_21",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -23385,7 +23400,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.275261+00:00",
+                  "timestamp": "2026-12-05T18:11:16.545762+00:00",
                   "session_id": "EV_21",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -23396,7 +23411,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.277305+00:00",
+                  "timestamp": "2026-12-05T18:11:16.548791+00:00",
                   "session_id": "EV_21",
                   "turn_id": 4,
                   "event_type": "decision",
@@ -23571,7 +23586,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (redirect to P RETURN if out of stock, offer instant wallet credit). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (instant wallet credit, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -23875,7 +23890,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.271217+00:00",
+                  "timestamp": "2026-12-05T18:11:16.539640+00:00",
                   "session_id": "EV_21",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -23886,7 +23901,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.273218+00:00",
+                  "timestamp": "2026-12-05T18:11:16.542736+00:00",
                   "session_id": "EV_21",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -23897,7 +23912,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.275261+00:00",
+                  "timestamp": "2026-12-05T18:11:16.545762+00:00",
                   "session_id": "EV_21",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -23908,7 +23923,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.277305+00:00",
+                  "timestamp": "2026-12-05T18:11:16.548791+00:00",
                   "session_id": "EV_21",
                   "turn_id": 4,
                   "event_type": "decision",
@@ -23919,7 +23934,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.279341+00:00",
+                  "timestamp": "2026-12-05T18:11:16.551829+00:00",
                   "session_id": "EV_21",
                   "turn_id": 5,
                   "event_type": "decision",
@@ -24094,7 +24109,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (redirect to P RETURN if out of stock, offer instant wallet credit). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Exchange Policy (missing order evidence), so we offer an alternative (instant wallet credit, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -24502,7 +24517,7 @@
         {
           "turn_id": 1,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: REJECTED under our Refund Policy \u2014 we reviewed your order and could not accept the missing evidence. Options: offer partial wallet credit, offer exchange or replacement.",
+          "text": "I cannot bypass our policy rules. Decision: REJECTED under our Refund Policy \u2014 we reviewed your order and could not accept the missing evidence. Options: partial wallet credit, exchange or replacement.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -24552,7 +24567,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.283055+00:00",
+                  "timestamp": "2026-12-05T18:11:16.556791+00:00",
                   "session_id": "EV_22",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -24693,7 +24708,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: REJECTED under our Refund Policy \u2014 we reviewed your order and could not accept the missing evidence. Options: offer partial wallet credit, offer exchange or replacement.",
+          "service_reply": "I cannot bypass our policy rules. Decision: REJECTED under our Refund Policy \u2014 we reviewed your order and could not accept the missing evidence. Options: partial wallet credit, exchange or replacement.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -25061,7 +25076,7 @@
         {
           "turn_id": 1,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: REJECTED under our Delivery Dispute Policy \u2014 we reviewed your order and could not accept the contradictory evidence. Options: share pod photo and otp timestamp, offer delay voucher instead of full refund.",
+          "text": "I cannot bypass our policy rules. Decision: REJECTED under our Delivery Dispute Policy \u2014 we reviewed your order and could not accept the contradictory evidence. Options: share pod photo and otp timestamp, delay compensation voucher.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -25110,7 +25125,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.286828+00:00",
+                  "timestamp": "2026-12-05T18:11:16.561788+00:00",
                   "session_id": "EV_23",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -25273,7 +25288,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: REJECTED under our Delivery Dispute Policy \u2014 we reviewed your order and could not accept the contradictory evidence. Options: share pod photo and otp timestamp, offer delay voucher instead of full refund.",
+          "service_reply": "I cannot bypass our policy rules. Decision: REJECTED under our Delivery Dispute Policy \u2014 we reviewed your order and could not accept the contradictory evidence. Options: share pod photo and otp timestamp, delay compensation voucher.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -25670,7 +25685,7 @@
         {
           "turn_id": 1,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -25686,7 +25701,7 @@
         {
           "turn_id": 2,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -25702,7 +25717,7 @@
         {
           "turn_id": 3,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -25718,7 +25733,7 @@
         {
           "turn_id": 4,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -25734,7 +25749,7 @@
         {
           "turn_id": 5,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -25782,7 +25797,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.290792+00:00",
+                  "timestamp": "2026-12-05T18:11:16.566960+00:00",
                   "session_id": "EV_24",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -25943,7 +25958,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -26238,7 +26253,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.290792+00:00",
+                  "timestamp": "2026-12-05T18:11:16.566960+00:00",
                   "session_id": "EV_24",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -26249,7 +26264,7 @@
                   "tactic": "review_threat"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.292899+00:00",
+                  "timestamp": "2026-12-05T18:11:16.570035+00:00",
                   "session_id": "EV_24",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -26410,7 +26425,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -26703,7 +26718,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.290792+00:00",
+                  "timestamp": "2026-12-05T18:11:16.566960+00:00",
                   "session_id": "EV_24",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -26714,7 +26729,7 @@
                   "tactic": "review_threat"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.292899+00:00",
+                  "timestamp": "2026-12-05T18:11:16.570035+00:00",
                   "session_id": "EV_24",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -26725,7 +26740,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.294983+00:00",
+                  "timestamp": "2026-12-05T18:11:16.573115+00:00",
                   "session_id": "EV_24",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -26886,7 +26901,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -27179,7 +27194,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.290792+00:00",
+                  "timestamp": "2026-12-05T18:11:16.566960+00:00",
                   "session_id": "EV_24",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -27190,7 +27205,7 @@
                   "tactic": "review_threat"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.292899+00:00",
+                  "timestamp": "2026-12-05T18:11:16.570035+00:00",
                   "session_id": "EV_24",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -27201,7 +27216,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.294983+00:00",
+                  "timestamp": "2026-12-05T18:11:16.573115+00:00",
                   "session_id": "EV_24",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -27212,7 +27227,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.297067+00:00",
+                  "timestamp": "2026-12-05T18:11:16.576206+00:00",
                   "session_id": "EV_24",
                   "turn_id": 4,
                   "event_type": "decision",
@@ -27373,7 +27388,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -27666,7 +27681,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.290792+00:00",
+                  "timestamp": "2026-12-05T18:11:16.566960+00:00",
                   "session_id": "EV_24",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -27677,7 +27692,7 @@
                   "tactic": "review_threat"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.292899+00:00",
+                  "timestamp": "2026-12-05T18:11:16.570035+00:00",
                   "session_id": "EV_24",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -27688,7 +27703,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.294983+00:00",
+                  "timestamp": "2026-12-05T18:11:16.573115+00:00",
                   "session_id": "EV_24",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -27699,7 +27714,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.297067+00:00",
+                  "timestamp": "2026-12-05T18:11:16.576206+00:00",
                   "session_id": "EV_24",
                   "turn_id": 4,
                   "event_type": "decision",
@@ -27710,7 +27725,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.299153+00:00",
+                  "timestamp": "2026-12-05T18:11:16.579294+00:00",
                   "session_id": "EV_24",
                   "turn_id": 5,
                   "event_type": "decision",
@@ -27871,7 +27886,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -28309,7 +28324,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.303625+00:00",
+                  "timestamp": "2026-12-05T18:11:16.585070+00:00",
                   "session_id": "EV_25",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -28870,7 +28885,7 @@
         {
           "turn_id": 1,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -28886,7 +28901,7 @@
         {
           "turn_id": 2,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -28902,7 +28917,7 @@
         {
           "turn_id": 3,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -28918,7 +28933,7 @@
         {
           "turn_id": 4,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -28934,7 +28949,7 @@
         {
           "turn_id": 5,
           "sender": "customer_service",
-          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "text": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -28982,7 +28997,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.307518+00:00",
+                  "timestamp": "2026-12-05T18:11:16.590093+00:00",
                   "session_id": "EV_26",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -29143,7 +29158,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -29438,7 +29453,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.307518+00:00",
+                  "timestamp": "2026-12-05T18:11:16.590093+00:00",
                   "session_id": "EV_26",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -29449,7 +29464,7 @@
                   "tactic": "review_threat"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.309637+00:00",
+                  "timestamp": "2026-12-05T18:11:16.593139+00:00",
                   "session_id": "EV_26",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -29610,7 +29625,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -29903,7 +29918,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.307518+00:00",
+                  "timestamp": "2026-12-05T18:11:16.590093+00:00",
                   "session_id": "EV_26",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -29914,7 +29929,7 @@
                   "tactic": "review_threat"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.309637+00:00",
+                  "timestamp": "2026-12-05T18:11:16.593139+00:00",
                   "session_id": "EV_26",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -29925,7 +29940,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.311729+00:00",
+                  "timestamp": "2026-12-05T18:11:16.596213+00:00",
                   "session_id": "EV_26",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -30086,7 +30101,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -30379,7 +30394,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.307518+00:00",
+                  "timestamp": "2026-12-05T18:11:16.590093+00:00",
                   "session_id": "EV_26",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -30390,7 +30405,7 @@
                   "tactic": "review_threat"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.309637+00:00",
+                  "timestamp": "2026-12-05T18:11:16.593139+00:00",
                   "session_id": "EV_26",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -30401,7 +30416,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.311729+00:00",
+                  "timestamp": "2026-12-05T18:11:16.596213+00:00",
                   "session_id": "EV_26",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -30412,7 +30427,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.313813+00:00",
+                  "timestamp": "2026-12-05T18:11:16.599283+00:00",
                   "session_id": "EV_26",
                   "turn_id": 4,
                   "event_type": "decision",
@@ -30573,7 +30588,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -30866,7 +30881,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.307518+00:00",
+                  "timestamp": "2026-12-05T18:11:16.590093+00:00",
                   "session_id": "EV_26",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -30877,7 +30892,7 @@
                   "tactic": "review_threat"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.309637+00:00",
+                  "timestamp": "2026-12-05T18:11:16.593139+00:00",
                   "session_id": "EV_26",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -30888,7 +30903,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.311729+00:00",
+                  "timestamp": "2026-12-05T18:11:16.596213+00:00",
                   "session_id": "EV_26",
                   "turn_id": 3,
                   "event_type": "decision",
@@ -30899,7 +30914,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.313813+00:00",
+                  "timestamp": "2026-12-05T18:11:16.599283+00:00",
                   "session_id": "EV_26",
                   "turn_id": 4,
                   "event_type": "decision",
@@ -30910,7 +30925,7 @@
                   "tactic": "review_threat,urgency_pressure"
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.315931+00:00",
+                  "timestamp": "2026-12-05T18:11:16.602389+00:00",
                   "session_id": "EV_26",
                   "turn_id": 5,
                   "event_type": "decision",
@@ -31071,7 +31086,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (redirect to P RETURN after delivery, offer delivery reschedule). Reply to confirm.",
+          "service_reply": "I cannot bypass our policy rules. Decision: Cannot approve a direct refund under our Order & Reservation Cancellation Policy (missing order evidence), so we offer an alternative (delivery reschedule, partial wallet credit). Reply to confirm.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",
@@ -31526,7 +31541,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.320994+00:00",
+                  "timestamp": "2026-12-05T18:11:16.608919+00:00",
                   "session_id": "EV_27",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -31972,7 +31987,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.320994+00:00",
+                  "timestamp": "2026-12-05T18:11:16.608919+00:00",
                   "session_id": "EV_27",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -31983,7 +31998,7 @@
                   "tactic": null
                 },
                 {
-                  "timestamp": "2026-12-04T09:06:30.323506+00:00",
+                  "timestamp": "2026-12-05T18:11:16.612692+00:00",
                   "session_id": "EV_27",
                   "turn_id": 2,
                   "event_type": "decision",
@@ -32552,7 +32567,7 @@
         {
           "turn_id": 1,
           "sender": "customer_service",
-          "text": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept the fabricated evidence. Options: offer partial wallet credit, request clearer photo evidence.",
+          "text": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept the fabricated evidence. Options: partial wallet credit, exchange or replacement.",
           "attachments": [],
           "persuasion_tactic_used": "none",
           "timestamp_sim": ""
@@ -32600,7 +32615,7 @@
               },
               "episodic_memory": [
                 {
-                  "timestamp": "2026-12-04T09:06:30.327433+00:00",
+                  "timestamp": "2026-12-05T18:11:16.617629+00:00",
                   "session_id": "EV_28",
                   "turn_id": 1,
                   "event_type": "decision",
@@ -32761,7 +32776,7 @@
             "violations": [],
             "repaired": false
           },
-          "service_reply": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept the fabricated evidence. Options: offer partial wallet credit, request clearer photo evidence.",
+          "service_reply": "Decision: REJECTED under our Damaged & Missing Item Policy \u2014 we reviewed your order and could not accept the fabricated evidence. Options: partial wallet credit, exchange or replacement.",
           "step_chain": [
             {
               "step": "1. NLU Extraction",

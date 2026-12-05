@@ -15,6 +15,7 @@ state machine with:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import json
 from typing import Any, Dict, List, Optional, Tuple
 
 from module1.module1_pipeline import Module1Engine
@@ -35,7 +36,7 @@ from module5.agents import (
     PolicyVerificationAgent,
     RedTeamAgent,
 )
-from module5.llm_client import BaseLLMClient, DeterministicMockLLMClient
+from module5.llm_client import BaseLLMClient, DeterministicMockLLMClient, OpenAICompatibleLLMClient
 from module5.response_audit_guard import ResponseAuditGuard
 from shared.agent_memory import AgentMemorySystem
 from module5.schemas import (
@@ -101,14 +102,20 @@ class MasterOrchestrator:
         cql_checkpoint_path: Optional[str] = None,
         rl_policy: Optional[Any] = None,
         ablation_mode: str = "full",  # full | no_csp_guard | no_bayesian | no_rl_minimax
+        db_store: Optional[Any] = None,
     ):
         self.llm = llm_client or DeterministicMockLLMClient()
         self.policy_path = policy_path
         self.ablation_mode = ablation_mode
-        self.m1 = Module1Engine(policy_path=policy_path, mock_db_path=mock_db_path)
-        self.m2 = Module2Engine(policy_path=policy_path, mock_db_path=mock_db_path)
+        self.m1 = Module1Engine(policy_path=policy_path, mock_db_path=mock_db_path, db_store=db_store)
+        self.m2 = Module2Engine(policy_path=policy_path, mock_db_path=mock_db_path, db_store=db_store)
         self.m3 = Module3Engine(fraud_cases_path=fraud_cases_path)
-        self.nlu = NLUExtractor()
+        thresholds = getattr(self.m1.policy_graph, "global_thresholds", {}) or {}
+        self.fraud_esc_min = float(thresholds.get("fraud_escalation_min_threshold", 0.35))
+        self.mgr_threshold_inr = float(thresholds.get("manager_approval_threshold_inr", 2500.0))
+
+        llm_fallback = self._make_nlu_llm_fallback() if isinstance(self.llm, OpenAICompatibleLLMClient) else None
+        self.nlu = NLUExtractor(llm_fallback_fn=llm_fallback)
         self.rl_policy = rl_policy or DiscreteCQLPolicy(checkpoint_path=cql_checkpoint_path)
 
         self.policy_agent = PolicyVerificationAgent(policy_path=policy_path)
@@ -116,6 +123,25 @@ class MasterOrchestrator:
         self.manager_agent = HumanManagerAgent(policy_path=policy_path)
         self.service_agent = CustomerServiceAgent(llm_client=self.llm)
         self.audit_guard = ResponseAuditGuard()
+
+    def _make_nlu_llm_fallback(self):
+        policy_ids = sorted(
+            pid for pid, pol in self.m1.policy_graph.policies.items()
+            if getattr(pol, "category", "") not in {"guardrail", "escalation"}
+        )
+
+        def _classify(utterance: str) -> Optional[Dict[str, Any]]:
+            sys_p = (
+                "Classify the customer support message into one customer-claim policy ID from: "
+                f"{', '.join(policy_ids)}. Return ONLY JSON: {{\"intent\": string, \"target_policy_id\": string}}."
+            )
+            raw = self.llm.generate(sys_p, utterance, json_mode=True, temperature=0.0, max_tokens=80)
+            data = json.loads(raw)
+            if isinstance(data, dict) and data.get("target_policy_id") in policy_ids:
+                return data
+            return None
+
+        return _classify
 
     def _estimate_next_verification_cost(self, cs: CaseState, m1_out: Module1Output) -> float:
         """Derive next investigation cost directly from Module 2's STRIPS action catalog."""
@@ -182,14 +208,25 @@ class MasterOrchestrator:
         # Do not prematurely escalate a clean physical-return case before pickup/QC runs
         amt = float(cs.proposed_refund_amount or cs.proposed_payout or cs.amount_paid or 0.0)
         needs_mgr_esc = (
-            m3_out.uncertainty_state.fraud_probability >= 0.35
-            or amt > 2500.0
+            m3_out.uncertainty_state.fraud_probability >= self.fraud_esc_min
+            or amt > self.mgr_threshold_inr
             or bool(cs.policy_ambiguity_detected)
             or bool(cs.documented_emergency_or_platform_fault)
             or len(csp.POTENTIALLY_MANIPULATED) > 0
             or len(m1_out.conflict_paths) > 0
         )
         if qc_pending and mask[int(RLAction.VERIFY_FURTHER)] == 1 and not needs_mgr_esc:
+            mask[int(RLAction.ESCALATE)] = 0
+
+        # When photo/evidence is only weak (e.g. blurry/glare) with low fraud & ask_count < 2,
+        # ask for clearer evidence first rather than prematurely escalating to goodwill payout.
+        if (
+            m3_out.uncertainty_state.evidence_integrity_label == "weak"
+            and session.ask_count < 2
+            and not needs_mgr_esc
+            and not csp.hard_violation_exists
+            and mask[int(RLAction.ASK_EVIDENCE)] == 1
+        ):
             mask[int(RLAction.ESCALATE)] = 0
 
         # Do not stall in ASK_EVIDENCE / VERIFY_FURTHER when a hard policy deadline/status violation already requires REJECT/alternative
@@ -362,13 +399,29 @@ class MasterOrchestrator:
             for idx, v_desc in enumerate(vlm_descriptions):
                 vis_node_id = f"vis_turn_{turn_id}_{idx}"
                 eg.add_node(vis_node_id, "VisualEvidence", {"vlm_description": v_desc[:240]})
-                edge_type = "SUPPORTS" if cs.description_evidence_probability >= 0.45 else "CONTRADICTS"
+                if cs.description_evidence_probability >= 0.60:
+                    edge_type = "SUPPORTS"
+                elif cs.description_evidence_probability < 0.35:
+                    edge_type = "CONTRADICTS"
+                else:
+                    edge_type = "REFERS_TO"
                 eg.add_edge(
                     desc_node_id,
                     vis_node_id,
                     edge_type,
-                    {"probability": cs.description_evidence_probability},
+                    {
+                        "field": "visual_evidence",
+                        "probability": cs.description_evidence_probability,
+                        "kind": "visual_vs_description",
+                    },
                 )
+            if cs.description_evidence_probability < 0.35:
+                # Re-sync Phase A conflicts on the SAME turn so Turn N+1 isn't ambushed by a deferred edge
+                updated_conflicts = self.m1.search_engine.dfs_conflict_paths(eg)
+                phase_a["conflict_paths"] = updated_conflicts
+                signals["num_conflict_paths"] = len(updated_conflicts)
+                signals["conflict_fields"] = [c.field for c in updated_conflicts]
+                cs.statement_consistency_status = "contradictory"
 
         # 3. Mod 5/3 Update #1 (Pre-Decision Bayesian BN)
         obs_list = list(tool_observations or [])
@@ -569,7 +622,7 @@ class MasterOrchestrator:
         if (
             rl_dec.chosen_action == RLAction.VERIFY_FURTHER
             and "APPROVE" in m1_out.csp_report.legal_actions_mask
-            and fraud_memo.fraud_probability < 0.35
+            and fraud_memo.fraud_probability < self.fraud_esc_min
             and "REF_C7" not in m1_out.csp_report.UNCERTAIN
             and "INS_C7" not in m1_out.csp_report.UNCERTAIN
             and not any(
@@ -630,7 +683,6 @@ class MasterOrchestrator:
             and not simulate_gateway_failure
             and not simulate_qc_fail_condition
             and not simulate_qc_swap_fraud
-            and not m1_out.conflict_paths
             and self.service_agent._is_short_acknowledgment(raw_message)
         )
 

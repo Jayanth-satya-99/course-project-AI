@@ -102,6 +102,7 @@ class VisionPreprocessor:
             "model": model,
             "stream": False,
             "messages": [msg],
+            "keep_alive": os.environ.get("OLLAMA_KEEP_ALIVE", "30m"),
             "options": {"temperature": 0.1, "top_p": 0.85},
         }
         if json_mode:
@@ -119,6 +120,30 @@ class VisionPreprocessor:
             return json.loads(content)
         except Exception:
             return None
+
+    def preload_models(self, warm_ollama: bool = True) -> Dict[str, Any]:
+        """Eagerly load all HF & Ollama models once into memory and keep them warm for reuse."""
+        hf_res = self.hf_backend.preload_all_models()
+        ollama_warmed: List[str] = []
+        if warm_ollama:
+            keep_alive = os.environ.get("OLLAMA_KEEP_ALIVE", "30m")
+            models_to_warm = [self.llm_model]
+            if self.vlm_model and not (self.hf_backend.is_ready and self.hf_backend.vlm_model_id):
+                models_to_warm.append(self.vlm_model)
+            for mod in dict.fromkeys(m for m in models_to_warm if m):
+                try:
+                    req = urllib.request.Request(
+                        f"{self.ollama_base}/api/generate",
+                        data=json.dumps({"model": mod, "keep_alive": keep_alive, "stream": False}).encode("utf-8"),
+                        headers={"Content-Type": "application/json"},
+                        method="POST",
+                    )
+                    with urllib.request.urlopen(req, timeout=15) as r:
+                        if r.status == 200:
+                            ollama_warmed.append(mod)
+                except Exception:
+                    pass
+        return {"hf": hf_res, "ollama_warmed": ollama_warmed}
 
     def _describe_image(
         self,
@@ -474,7 +499,8 @@ class VisionPreprocessor:
                 )
                 verified = bool(att.get("verified", (not tampered and gen_score >= 0.60)))
                 outcome = "refutes_claim" if (tampered or gen_score < 0.35) else ("supports_claim" if gen_score >= 0.60 else "inconclusive")
-                summaries.append(f"[damaged_item: {vlm_desc} | genuineness={gen_score:.2f}]")
+                sum_tag = "intact_return_item" if (cat == "intact_return_item" or "intact" in rationale.lower()) else "item_photo"
+                summaries.append(f"[{sum_tag}: {vlm_desc} | genuineness={gen_score:.2f}]")
                 observations.append(
                     EvidenceObservation(
                         source_type="internal_order_payment_db" if verified else "submitted_photo_video_unverified",

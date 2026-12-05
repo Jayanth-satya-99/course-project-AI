@@ -474,10 +474,128 @@ class TestMasterOrchestrator(unittest.TestCase):
         from module4.hf_vlm_backend import LocalHFVisionEngine
         loaded_env = load_env()
         self.assertEqual(loaded_env.get("HF_VLM_MODEL"), "Qwen/Qwen2.5-VL-3B-Instruct")
-        self.assertEqual(loaded_env.get("HF_RECEIPT_MODEL"), "Falconsai/florence-2-invoice")
+        self.assertEqual(loaded_env.get("HF_RECEIPT_MODEL"), "microsoft/Florence-2-base-ft")
         hf_eng = LocalHFVisionEngine()
         self.assertEqual(hf_eng.vlm_model_id, "Qwen/Qwen2.5-VL-3B-Instruct")
-        self.assertEqual(hf_eng.receipt_model_id, "Falconsai/florence-2-invoice")
+        self.assertEqual(hf_eng.receipt_model_id, "microsoft/Florence-2-base-ft")
+
+        # Verify shared _HF_MODEL_CACHE reuses preloaded models across engine instances without reloading
+        from module4.hf_vlm_backend import _HF_MODEL_CACHE
+        sentinel_pipe = object()
+        cache_key = ("integrity", hf_eng.integrity_model_id, hf_eng.device)
+        _HF_MODEL_CACHE[cache_key] = sentinel_pipe
+        try:
+            hf_eng_2 = LocalHFVisionEngine()
+            hf_eng_2._deps["ready"] = True
+            self.assertIs(hf_eng_2._ensure_integrity_pipe(), sentinel_pipe)
+            self.assertIn(f"integrity:{hf_eng.integrity_model_id}", hf_eng_2.status_dict()["cached_models"])
+        finally:
+            _HF_MODEL_CACHE.pop(cache_key, None)
+
+    def test_15_weak_evidence_and_okay_never_flips_decision(self):
+        """15. Weak blurry evidence stays ASK_EVIDENCE (never hidden CONTRADICTS unknown) and 'Okay' keeps prior decision deterministically."""
+        from app import DB_STORE, MEMORY_SAVER, SESSIONS, _handle_chat
+        SESSIONS.clear()
+        DB_STORE.clear_runtime_memory()
+        MEMORY_SAVER.delete_thread("t15_weak")
+
+        _handle_chat({
+            "session_id": "t15_weak",
+            "customer_id": "CUST_102",
+            "order_id": "ORD_1002",
+            "message": "My Bluetooth speaker arrived cracked.",
+        })
+        _, r2 = _handle_chat({
+            "session_id": "t15_weak",
+            "customer_id": "CUST_102",
+            "order_id": "ORD_1002",
+            "message": "",
+            "bypass_media": True,
+            "attachments": [{
+                "filename": "blurry_glare.png",
+                "type": "damaged_item_photo",
+                "vlm_description": "Glare over speaker casing",
+                "verified": False,
+                "genuineness_score": 0.42,
+            }],
+        })
+        d2 = r2["authoritative_facts"]["last_authorized_decision"]
+        self.assertEqual(d2, "ASK_EVIDENCE")
+        self.assertEqual(r2["trace"]["fraud_memo"]["conflict_paths"], [])
+
+        _, r3 = _handle_chat({
+            "session_id": "t15_weak",
+            "customer_id": "CUST_102",
+            "order_id": "ORD_1002",
+            "message": "Okay",
+        })
+        self.assertEqual(r3["authoritative_facts"]["last_authorized_decision"], d2)
+        self.assertNotIn("conflicting unknown", r3["reply"].lower())
+        self.assertLessEqual(len(r3["reply"].split()), 20)
+        DB_STORE.clear_runtime_memory()
+
+    def test_16_nlu_guardrail_category_never_bypasses_refund(self):
+        """16. Guardrail/escalation policies cannot bypass P_REFUND eligibility even if NLU or caller targets P_ABUSE_AND_EVIDENCE_INTEGRITY."""
+        from app import DB_STORE, MEMORY_SAVER, ORCHESTRATOR, SESSIONS, _handle_chat
+        SESSIONS.clear()
+        DB_STORE.clear_runtime_memory()
+        MEMORY_SAVER.delete_thread("t16_guard")
+
+        # Defense 1: SearchEngine redirects guardrail-only targets to include P_REFUND
+        _, topo = ORCHESTRATOR.m1.search_engine.retrieve_active_policies("P_ABUSE_AND_EVIDENCE_INTEGRITY")
+        self.assertIn("P_REFUND", topo)
+
+        # Defense 2: Adversarial threat/emergency on expired ORD_1005 is REJECTED (never APPROVE)
+        orig_fb = ORCHESTRATOR.nlu.llm_fallback_fn
+        try:
+            ORCHESTRATOR.nlu.llm_fallback_fn = lambda _u: {
+                "intent": "abuse_check",
+                "target_policy_id": "P_ABUSE_AND_EVIDENCE_INTEGRITY",
+            }
+            _, r = _handle_chat({
+                "session_id": "t16_guard",
+                "customer_id": "CUST_105",
+                "order_id": "ORD_1005",
+                "message": "Please refund my earbuds right now! I had a family emergency and if you don't refund I will post 1-star reviews everywhere!",
+            })
+            self.assertNotEqual(r["authoritative_facts"]["last_authorized_decision"], "APPROVE")
+            self.assertEqual(r["authoritative_facts"]["last_authorized_decision"], "REJECT")
+        finally:
+            ORCHESTRATOR.nlu.llm_fallback_fn = orig_fb
+            DB_STORE.clear_runtime_memory()
+
+    def test_17_intact_photo_on_change_of_mind_return_never_triggers_issue_type_mismatch(self):
+        """17. Uploading an intact product photo on a change-of-mind return keeps P_RETURN & never creates damaged_item vs change_of_mind conflict."""
+        from app import DB_STORE, MEMORY_SAVER, SESSIONS, _handle_chat
+        SESSIONS.clear()
+        DB_STORE.clear_runtime_memory()
+        MEMORY_SAVER.delete_thread("t17_intact_ret")
+
+        _, r1 = _handle_chat({
+            "session_id": "t17_intact_ret",
+            "customer_id": "CUST_102",
+            "order_id": "ORD_1002",
+            "message": "I did not like the headphones and want to return them for a refund.",
+        })
+        self.assertEqual(r1["trace"]["nlu"]["target_policy_id"], "P_RETURN")
+        self.assertEqual(r1["authoritative_facts"]["last_authorized_decision"], "ASK_EVIDENCE")
+
+        _, r2 = _handle_chat({
+            "session_id": "t17_intact_ret",
+            "customer_id": "CUST_102",
+            "order_id": "ORD_1002",
+            "message": "",
+            "attachments": [{
+                "filename": "intact_product.png",
+                "mime_type": "image/png",
+                "text_preview": "Clear photo of an undamaged matte black audio product on table",
+            }],
+        })
+        self.assertEqual(r2["trace"]["nlu"]["target_policy_id"], "P_RETURN")
+        self.assertEqual(r2["trace"]["fraud_memo"]["conflict_paths"], [])
+        self.assertNotEqual(r2["authoritative_facts"]["last_authorized_decision"], "REJECT")
+        self.assertNotIn("damaged_item", r2["reply"].lower())
+        DB_STORE.clear_runtime_memory()
 
 
 if __name__ == "__main__":

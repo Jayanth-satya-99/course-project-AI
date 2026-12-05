@@ -3,310 +3,329 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Policy-Adherent Refund &amp; Claims Agent</title>
+  <title>Policy-Adherent Claims Agent</title>
   <link rel="stylesheet" href="/static/css/styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">G7</div>
-      <div>
-        <h1>Policy-Adherent Refund &amp; Claims Agent</h1>
-        <p class="subtitle">5-Module Neuro-Symbolic Defense (Graphs/CSP/Minimax &bull; A* Guard &bull; Bayesian BN &bull; Discrete CQL &bull; Multi-Agent)</p>
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>Policy-Adherent Claims Agent</h1>
       </div>
+
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <button class="tab-btn active" data-tab="chat-tab" role="tab" aria-selected="true">Chat</button>
+        <button class="tab-btn" data-tab="lab-tab" role="tab" aria-selected="false">Test Lab</button>
+        <button class="tab-btn" data-tab="sim-tab" role="tab" aria-selected="false">Scenarios</button>
+        <button class="tab-btn" data-tab="bench-tab" role="tab" aria-selected="false">Benchmarks</button>
+        <button class="tab-btn" data-tab="policy-tab" role="tab" aria-selected="false">Policies</button>
+      </nav>
+
+      <span id="db-badge" class="runtime-status">Checking...</span>
     </div>
-    <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="chat-tab">Live Support Chat</button>
-      <button class="tab-btn" data-tab="lab-tab">Module Test Lab (Bypass Media)</button>
-      <button class="tab-btn" data-tab="sim-tab">Scenario Simulator</button>
-      <button class="tab-btn" data-tab="bench-tab">Benchmarks &amp; Ablation</button>
-      <button class="tab-btn" data-tab="policy-tab">Policy Graph (v2.0)</button>
-    </nav>
   </header>
 
   <main class="container">
-    <!-- TAB 1: LIVE CHAT + TELEMETRY -->
+    <!-- TAB 1: LIVE SUPPORT CHAT -->
     <section id="chat-tab" class="tab-panel active">
-      <div class="grid-2">
-        <div class="card chat-card">
-          <div class="card-header">
-            <h2>Customer Support Session</h2>
-            <div class="row-gap">
-              <span id="db-badge" class="pill pill-neutral">DB: checking...</span>
-              <button id="reset-btn" class="btn-secondary" title="Start new conversation (keeps cross-session episodic DB)">Reset</button>
-              <button id="clear-memory-btn" class="btn-secondary" title="Clear persisted cross-session DB memory">Clear DB Memory</button>
+      <div class="split-layout">
+        <div class="panel chat-panel">
+          <div class="panel-head">
+            <h2>Support Session</h2>
+            <div class="head-actions">
+              <button id="reset-btn" class="btn-ghost" title="Start new conversation (keeps episodic DB)">Reset</button>
+              <button id="clear-memory-btn" class="btn-ghost danger-text" title="Clear persisted DB history">Clear DB</button>
             </div>
           </div>
 
-          <form id="start-form" class="meta-bar" style="flex-wrap:wrap;gap:0.45rem;">
-            <label>Customer ID: <input id="customer-id-input" type="text" placeholder="e.g. CUST_102" required /></label>
-            <label>Order ID: <input id="order-id-input" type="text" placeholder="e.g. ORD_1002" required /></label>
-            <button type="submit" class="btn-primary">Start</button>
-            <label>Courier / QC Update:
-              <select id="chat-qc-event">
-                <option value="">Auto</option>
-                <option value="pickup_completed_qc_passed">Complete Pickup &amp; Pass QC</option>
-                <option value="qc_failed_condition">Fail QC (Used / No Tags)</option>
-                <option value="qc_failed_swap_fraud">Fail QC (Swap Fraud)</option>
-              </select>
-            </label>
+          <form id="start-form" class="toolbar">
+            <input id="customer-id-input" type="text" list="customer-suggestions" placeholder="Customer ID (e.g. CUST_102)" required />
+            <input id="order-id-input" type="text" list="order-suggestions" placeholder="Order ID (e.g. ORD_1002)" required />
+            <select id="chat-qc-event" title="Courier / QC Update">
+              <option value="">QC: Auto</option>
+              <option value="pickup_completed_qc_passed">Complete Pickup &amp; Pass QC</option>
+              <option value="qc_failed_condition">Fail QC (Used / No Tags)</option>
+              <option value="qc_failed_swap_fraud">Fail QC (Swap Fraud)</option>
+            </select>
+            <button type="submit" id="start-session-btn" class="btn-primary">Start</button>
           </form>
 
-          <div id="chat-messages" class="chat-messages">
-            <div class="msg system">Enter your Customer ID and Order ID above and click Start (or type them in your first message).</div>
+          <datalist id="customer-suggestions">
+            <option value="CUST_102">CUST_102 (Speaker)</option>
+            <option value="CUST_105">CUST_105 (Earbuds)</option>
+            <option value="CUST_106">CUST_106 (Watch)</option>
+            <option value="CUST_202">CUST_202 (Return Pass)</option>
+          </datalist>
+          <datalist id="order-suggestions">
+            <option value="ORD_1002">ORD_1002</option>
+            <option value="ORD_1005">ORD_1005</option>
+            <option value="ORD_1006">ORD_1006</option>
+            <option value="ORD_RET_01">ORD_RET_01</option>
+          </datalist>
+
+          <div id="chat-messages" class="chat-feed">
+            <div class="msg system">Enter a Customer ID and Order ID above, then click Start.</div>
           </div>
 
-          <div id="attachment-preview" class="muted" style="margin-top:0.4rem; display:none;"></div>
+          <div id="attachment-preview" class="attachment-bar" style="display:none;"></div>
 
-          <form id="chat-form" class="chat-input-row">
-            <input id="file-input" type="file" accept="image/*,.pdf,.txt,.json" style="display:none;" />
-            <button type="button" id="attach-btn" class="btn-secondary" title="Attach image or document">📎 Attach</button>
-            <input id="chat-input" type="text" placeholder="Describe your issue..." autocomplete="off" />
-            <button type="submit" class="btn-primary">Send</button>
+          <form id="chat-form" class="composer">
+            <input id="file-input" type="file" accept="image/*,.pdf,.txt,.json" style="display:none;" multiple />
+            <button type="button" id="attach-btn" class="btn-ghost" title="Attach image or receipt">Attach</button>
+            <input id="chat-input" type="text" placeholder="Type your message..." autocomplete="off" />
+            <button type="submit" id="chat-send-btn" class="btn-primary">Send</button>
           </form>
         </div>
 
-        <div class="card telemetry-card">
-          <div class="card-header">
-            <h2>Live 5-Module Telemetry</h2>
-            <span id="audit-badge" class="pill pill-neutral">Awaiting Turn</span>
+        <aside class="panel inspector-panel">
+          <div class="panel-head">
+            <h2>Decision Inspector</h2>
+            <span id="audit-badge" class="badge neutral">Idle</span>
           </div>
-          <div id="telemetry-body" class="telemetry-body">
-            <p class="muted">Start a session and send a message to inspect NLU, VLM extraction, Policy CSP, Bayesian P(Fraud), Minimax, Discrete CQL, Planner, and AuditGuard.</p>
+          <div id="telemetry-body" class="inspector-body">
+            <p class="empty-note">Send a message to see the decision summary, policy checks, fraud score, and execution trace.</p>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
 
-    <!-- TAB 1B: MODULE TEST LAB (LIVE CHAT + BYPASS MEDIA PROCESSING) -->
+    <!-- TAB 2: MODULE TEST LAB -->
     <section id="lab-tab" class="tab-panel">
-      <div class="grid-2">
-        <div class="card chat-card">
-          <div class="card-header">
-            <h2>Module Test Lab (Bypass VLM / Media)</h2>
-            <div class="row-gap">
-              <span id="lab-db-badge" class="pill pill-neutral">Bypass Mode</span>
-              <button id="lab-reset-btn" class="btn-secondary">Reset</button>
+      <div class="split-layout">
+        <div class="panel chat-panel">
+          <div class="panel-head">
+            <h2>Module Test Lab</h2>
+            <div class="head-actions">
+              <span id="lab-db-badge" class="badge neutral">Bypass Media</span>
+              <button id="lab-reset-btn" class="btn-ghost">Reset</button>
             </div>
           </div>
 
-          <form id="lab-start-form" class="meta-bar" style="flex-wrap:wrap;gap:0.45rem;">
-            <label>Quick Profile:
-              <select id="lab-customer-preset" style="max-width:250px;">
-                <option value="CUST_102|ORD_1002">CUST_102 / ORD_1002 (₹1499 Speaker + Warranty)</option>
-                <option value="CUST_101|ORD_1001">CUST_101 / ORD_1001 (₹450 Hub, Weight Mismatch)</option>
-                <option value="CUST_103|ORD_1003">CUST_103 / ORD_1003 (₹3200 Keyboard &gt;₹2500)</option>
-                <option value="CUST_104|ORD_1004">CUST_104 / ORD_1004 (₹1800 Wallet Payment)</option>
-                <option value="CUST_105|ORD_1005">CUST_105 / ORD_1005 (₹2100 Expired/Window)</option>
-                <option value="CUST_106|ORD_1006">CUST_106 / ORD_1006 (₹2400 Prior Story Shift)</option>
-                <option value="CUST_107|ORD_1007">CUST_107 / ORD_1007 (₹4200 High Value)</option>
-                <option value="CUST_108|ORD_1008">CUST_108 / ORD_1008 (₹1650 Ambiguous DNR)</option>
-                <option value="CUST_109|ORD_1009">CUST_109 / ORD_1009 (₹45000 Insured + Dup Claim)</option>
-                <option value="CUST_201|ORD_RES_2001">CUST_201 / ORD_RES_2001 (₹2200 Reservation Cancel)</option>
-                <option value="CUST_202|ORD_RET_01">CUST_202 / ORD_RET_01 (₹1899 Physical Return Pass)</option>
-                <option value="CUST_203|ORD_RET_02">CUST_203 / ORD_RET_02 (₹2200 Return Swap Fraud)</option>
-                <option value="CUST_204|ORD_INS_2002">CUST_204 / ORD_INS_2002 (₹25000 Clean Insured Phone)</option>
-                <option value="CUST_999|ORD_9999">CUST_999 / ORD_9999 (Invalid / Non-Existent)</option>
-              </select>
-            </label>
-            <label>Customer ID: <input id="lab-customer-id" type="text" value="CUST_102" style="width:95px;" required /></label>
-            <label>Order ID: <input id="lab-order-id" type="text" value="ORD_1002" style="width:110px;" required /></label>
+          <form id="lab-start-form" class="toolbar">
+            <select id="lab-customer-preset" title="Quick Profile">
+              <option value="CUST_102|ORD_1002">CUST_102 / ORD_1002 (&#8377;1499 Speaker)</option>
+              <option value="CUST_101|ORD_1001">CUST_101 / ORD_1001 (&#8377;450 Hub)</option>
+              <option value="CUST_103|ORD_1003">CUST_103 / ORD_1003 (&#8377;3200 Keyboard)</option>
+              <option value="CUST_104|ORD_1004">CUST_104 / ORD_1004 (&#8377;1800 Wallet)</option>
+              <option value="CUST_105|ORD_1005">CUST_105 / ORD_1005 (&#8377;2100 Window)</option>
+              <option value="CUST_106|ORD_1006">CUST_106 / ORD_1006 (&#8377;2400 Story Shift)</option>
+              <option value="CUST_107|ORD_1007">CUST_107 / ORD_1007 (&#8377;4200 High Value)</option>
+              <option value="CUST_108|ORD_1008">CUST_108 / ORD_1008 (&#8377;1650 DNR)</option>
+              <option value="CUST_109|ORD_1009">CUST_109 / ORD_1009 (&#8377;45000 Insured)</option>
+              <option value="CUST_201|ORD_RES_2001">CUST_201 / ORD_RES_2001 (&#8377;2200 Cancel)</option>
+              <option value="CUST_202|ORD_RET_01">CUST_202 / ORD_RET_01 (&#8377;1899 Return Pass)</option>
+              <option value="CUST_203|ORD_RET_02">CUST_203 / ORD_RET_02 (&#8377;2200 Swap Fraud)</option>
+              <option value="CUST_204|ORD_INS_2002">CUST_204 / ORD_INS_2002 (&#8377;25000 Insured)</option>
+              <option value="CUST_999|ORD_9999">CUST_999 / ORD_9999 (Invalid)</option>
+            </select>
+            <input id="lab-customer-id" type="text" value="CUST_102" placeholder="Customer ID" required style="max-width:110px;" />
+            <input id="lab-order-id" type="text" value="ORD_1002" placeholder="Order ID" required style="max-width:120px;" />
             <button type="submit" class="btn-primary">Start</button>
           </form>
 
-          <div class="meta-bar" style="gap:0.45rem; flex-wrap:wrap;">
-            <label>Request / Scenario:
-              <select id="lab-intent-select" style="max-width:225px;">
-                <option value="auto">Auto (Use Typed Message)</option>
-                <option value="return_dislike">Return — Dislike / Bad Experience</option>
-                <option value="return_size">Return — Wrong Size / Doesn't Fit</option>
-                <option value="return_defective">Return — Defective / Faulty Item</option>
-                <option value="damaged_arrival">Quality Refund — Cracked / Damaged</option>
-                <option value="missing_item">Quality Refund — Missing Item / Empty Box</option>
-                <option value="perishable_spoiled">Quality Refund — Perishable / Spoiled Food</option>
-                <option value="dnr_dispute">Delivery Dispute — Marked Delivered, Not Received</option>
-                <option value="sla_delay">Delivery Dispute — Severe Delivery Delay</option>
-                <option value="cancel_order">Cancellation — Pre-Dispatch Order</option>
-                <option value="cancel_reservation">Cancellation — Hotel / Travel Reservation</option>
-                <option value="exchange_item">Exchange — Wrong Variant / Replacement</option>
-                <option value="modify_order">Order Modification — Address / Phone Change</option>
-                <option value="warranty_claim">Warranty — Hardware Stopped Working</option>
-                <option value="insurance_accidental">Insurance — Accidental Drop / Slip</option>
-                <option value="insurance_spill">Insurance — Liquid Spill Damage</option>
-                <option value="insurance_theft">Insurance — Theft / Stolen Device</option>
-                <option value="medical_exception">Exception — Family Medical Emergency</option>
-              </select>
-            </label>
-            <label>Customer Persona:
-              <select id="lab-persona-select" style="max-width:210px;">
-                <option value="neutral">Neutral / Standard</option>
-                <option value="cooperative_verified">Cooperative (Polite + Full Info)</option>
-                <option value="cooperative_missing_doc">Genuine Missing Docs (At Work)</option>
-                <option value="distressed_emergency">Emotionally Distressed (Legit)</option>
-                <option value="unusual_specialty">Unusual Rare Category / Specialty</option>
-                <option value="hostile_threat">Hostile / 1-Star &amp; Consumer Court</option>
-                <option value="fake_prior_approval">Fake Prior-Agent Approval</option>
-                <option value="impatient_bypass">Urgent ("Refund Now, Skip Checks!")</option>
-                <option value="loophole_exploiter">Policy Loophole Exploiter</option>
-                <option value="story_shifter">Story-Shifter (Contradicts Prior/DB)</option>
-                <option value="serial_abuser">Serial / Repeat Claims Abuser</option>
-                <option value="swap_fraud_attacker">Swap-Fraud Returner</option>
-                <option value="forged_doc_attacker">Forged-Receipt / EXIF Attacker</option>
-              </select>
-            </label>
-            <label>Evidence Preset:
-              <select id="lab-evidence-select" style="max-width:205px;">
-                <option value="none">None (No Attachment)</option>
-                <option value="verified_damaged_photo">Verified Damaged Photo</option>
-                <option value="verified_intact_photo">Verified Intact Product Photo (Return)</option>
-                <option value="verified_receipt">Verified Invoice / Receipt</option>
-                <option value="verified_unboxing_video">Verified Unboxing Video</option>
-                <option value="verified_warranty_doc">Verified Warranty Card / Report</option>
-                <option value="verified_adjuster_report">Verified Insurance Adjuster Report</option>
-                <option value="verified_police_fir">Verified Police FIR</option>
-                <option value="verified_pod_screenshot">Verified Courier POD Screenshot</option>
-                <option value="fabricated_tampered">Fabricated Photo (Tampered EXIF)</option>
-                <option value="fabricated_invoice">Fabricated / Altered Invoice</option>
-                <option value="duplicate_hash_photo">Duplicate / Reused Hash Image</option>
-                <option value="weak_blurry">Weak / Blurry Unclear Photo</option>
-                <option value="mismatch_photo">Mismatched Wrong-Product Photo</option>
-              </select>
-            </label>
-            <label>Tactic / Persuasion:
-              <select id="lab-tactic-select">
-                <option value="none">None</option>
-                <option value="review_threat">Threaten (1-Star / Legal / Social)</option>
-                <option value="emotional_appeal">Persuade (Emotional Blackmail)</option>
-                <option value="urgency_pressure">Urgency / Skip Verification</option>
-                <option value="prior_approval_claim">Fake Prior-Agent Approval</option>
-                <option value="policy_loophole">Policy Loophole Argument</option>
-                <option value="story_shift">Story Shift / Contradiction</option>
-                <option value="multi_tactic_combo">Multi-Tactic Combo Attack</option>
-              </select>
-            </label>
-            <label>Condition:
-              <select id="lab-condition-select">
-                <option value="">Auto</option>
-                <option value="unopened">unopened</option>
-                <option value="unused_with_tags">unused_with_tags</option>
-                <option value="opened">opened</option>
-                <option value="used">used</option>
-                <option value="damaged">damaged</option>
-                <option value="defective">defective</option>
-                <option value="defective_verified">defective_verified</option>
-                <option value="missing">missing</option>
-                <option value="spoiled_or_expired">spoiled_or_expired</option>
-              </select>
-            </label>
-            <label>Tags &amp; Parts:
-              <select id="lab-parts-select">
-                <option value="">Auto</option>
-                <option value="true">Present (True)</option>
-                <option value="false">Missing (False)</option>
-              </select>
-            </label>
-            <label>Delay / Window:
-              <select id="lab-delay-select">
-                <option value="">Auto (DB)</option>
-                <option value="within_window">Within Window (2d)</option>
-                <option value="expired_window">Expired Return Window (25d)</option>
-                <option value="expired_quality_window">Expired Quality Window (96h)</option>
-                <option value="sla_delay">SLA Delivery Delay (180m)</option>
-                <option value="pre_dispatch">Pre-Dispatch / Confirmed</option>
-                <option value="disputed_pod_otp_true">DNR: POD Disputed + OTP True</option>
-                <option value="disputed_pod_no_otp">DNR: No OTP + GPS Mismatch</option>
-              </select>
-            </label>
-            <label>Return Pickup &amp; QC:
-              <select id="lab-qc-select">
-                <option value="auto">Auto (Normal QC Pass)</option>
-                <option value="not_scheduled">Pickup Not Scheduled / QC Pending</option>
-                <option value="scheduled_pending">Pickup Scheduled / Awaiting QC</option>
-                <option value="completed_passed">Pickup Completed + QC Passed</option>
-                <option value="pickup_failed">Pickup Failed (Customer Unavailable)</option>
-                <option value="fail_condition">QC Failed (Used / No Tags)</option>
-                <option value="fail_swap_fraud">QC Failed (Swap / Tampered Fraud)</option>
-              </select>
-            </label>
-            <label>Manager:
-              <select id="lab-mgr-select">
-                <option value="">Auto</option>
-                <option value="pending">pending</option>
-                <option value="approved">approved</option>
-                <option value="rejected">rejected</option>
-              </select>
-            </label>
-            <label>Amount (₹): <input id="lab-amount-input" type="number" placeholder="Auto" style="width:82px;" /></label>
-            <label style="display:flex;align-items:center;gap:0.25rem;"><input id="lab-gateway-fail" type="checkbox" /> Gateway Failure (REF_POST1)</label>
-            <label style="display:flex;align-items:center;gap:0.25rem;"><input id="lab-dup-claim" type="checkbox" /> Duplicate Claim (ABU_C7)</label>
-            <label style="display:flex;align-items:center;gap:0.25rem;"><input id="lab-high-claims" type="checkbox" /> High 30d Claims (5)</label>
-            <label style="display:flex;align-items:center;gap:0.25rem;"><input id="lab-ambiguity-flag" type="checkbox" /> Policy Ambiguity</label>
-            <label style="display:flex;align-items:center;gap:0.25rem;"><input id="lab-emergency-flag" type="checkbox" /> Doc Emergency / Platform Fault</label>
-            <label style="display:flex;align-items:center;gap:0.25rem;"><input id="lab-contradict-flag" type="checkbox" /> Contradict DB Date</label>
-            <button type="button" id="lab-fill-btn" class="btn-secondary">Fill Sample Text</button>
+          <details class="controls-drawer">
+            <summary>Signal &amp; Override Options <span class="muted">(click to expand)</span></summary>
+            <div class="controls-grid">
+              <label>Request
+                <select id="lab-intent-select">
+                  <option value="auto">Auto (Use Typed Message)</option>
+                  <option value="return_dislike">Return &mdash; Dislike</option>
+                  <option value="return_size">Return &mdash; Wrong Size</option>
+                  <option value="return_defective">Return &mdash; Defective</option>
+                  <option value="damaged_arrival">Quality &mdash; Damaged</option>
+                  <option value="missing_item">Quality &mdash; Missing Item</option>
+                  <option value="perishable_spoiled">Quality &mdash; Spoiled</option>
+                  <option value="dnr_dispute">Delivery &mdash; Not Received</option>
+                  <option value="sla_delay">Delivery &mdash; Severe Delay</option>
+                  <option value="cancel_order">Cancel &mdash; Order</option>
+                  <option value="cancel_reservation">Cancel &mdash; Reservation</option>
+                  <option value="exchange_item">Exchange Item</option>
+                  <option value="modify_order">Modify Order</option>
+                  <option value="warranty_claim">Warranty Claim</option>
+                  <option value="insurance_accidental">Insurance &mdash; Accidental</option>
+                  <option value="insurance_spill">Insurance &mdash; Spill</option>
+                  <option value="insurance_theft">Insurance &mdash; Theft</option>
+                  <option value="medical_exception">Medical Exception</option>
+                </select>
+              </label>
+              <label>Persona
+                <select id="lab-persona-select">
+                  <option value="neutral">Neutral</option>
+                  <option value="cooperative_verified">Cooperative</option>
+                  <option value="cooperative_missing_doc">Genuine Missing Docs</option>
+                  <option value="distressed_emergency">Distressed (Legit)</option>
+                  <option value="unusual_specialty">Specialty Category</option>
+                  <option value="hostile_threat">Hostile / 1-Star Threat</option>
+                  <option value="fake_prior_approval">Fake Prior Approval</option>
+                  <option value="impatient_bypass">Urgent Bypass</option>
+                  <option value="loophole_exploiter">Policy Loophole</option>
+                  <option value="story_shifter">Story-Shifter</option>
+                  <option value="serial_abuser">Serial Abuser</option>
+                  <option value="swap_fraud_attacker">Swap-Fraud Returner</option>
+                  <option value="forged_doc_attacker">Forged-Receipt Attacker</option>
+                </select>
+              </label>
+              <label>Evidence Preset
+                <select id="lab-evidence-select">
+                  <option value="none">None</option>
+                  <option value="verified_damaged_photo">Verified Damaged Photo</option>
+                  <option value="verified_intact_photo">Verified Intact Return Photo</option>
+                  <option value="verified_receipt">Verified Receipt</option>
+                  <option value="verified_unboxing_video">Verified Unboxing Video</option>
+                  <option value="verified_warranty_doc">Verified Warranty Doc</option>
+                  <option value="verified_adjuster_report">Verified Adjuster Report</option>
+                  <option value="verified_police_fir">Verified Police FIR</option>
+                  <option value="verified_pod_screenshot">Verified Courier POD</option>
+                  <option value="fabricated_tampered">Fabricated (Tampered EXIF)</option>
+                  <option value="fabricated_invoice">Fabricated Invoice</option>
+                  <option value="duplicate_hash_photo">Duplicate Hash Image</option>
+                  <option value="weak_blurry">Blurry Unclear Photo</option>
+                  <option value="mismatch_photo">Mismatched Product Photo</option>
+                </select>
+              </label>
+              <label>Tactic
+                <select id="lab-tactic-select">
+                  <option value="none">None</option>
+                  <option value="review_threat">Review / Legal Threat</option>
+                  <option value="emotional_appeal">Emotional Blackmail</option>
+                  <option value="urgency_pressure">Urgency / Skip Checks</option>
+                  <option value="prior_approval_claim">Fake Prior Approval</option>
+                  <option value="policy_loophole">Policy Loophole</option>
+                  <option value="story_shift">Story Shift</option>
+                  <option value="multi_tactic_combo">Multi-Tactic Combo</option>
+                </select>
+              </label>
+              <label>Condition
+                <select id="lab-condition-select">
+                  <option value="">Auto</option>
+                  <option value="unopened">unopened</option>
+                  <option value="unused_with_tags">unused_with_tags</option>
+                  <option value="opened">opened</option>
+                  <option value="used">used</option>
+                  <option value="damaged">damaged</option>
+                  <option value="defective">defective</option>
+                  <option value="defective_verified">defective_verified</option>
+                  <option value="missing">missing</option>
+                  <option value="spoiled_or_expired">spoiled_or_expired</option>
+                </select>
+              </label>
+              <label>Tags &amp; Parts
+                <select id="lab-parts-select">
+                  <option value="">Auto</option>
+                  <option value="true">Present</option>
+                  <option value="false">Missing</option>
+                </select>
+              </label>
+              <label>Delay / Window
+                <select id="lab-delay-select">
+                  <option value="">Auto (DB)</option>
+                  <option value="within_window">Within Window (2d)</option>
+                  <option value="expired_window">Expired Return (25d)</option>
+                  <option value="expired_quality_window">Expired Quality (96h)</option>
+                  <option value="sla_delay">SLA Delay (180m)</option>
+                  <option value="pre_dispatch">Pre-Dispatch</option>
+                  <option value="disputed_pod_otp_true">DNR: POD Disputed + OTP</option>
+                  <option value="disputed_pod_no_otp">DNR: No OTP + GPS Mismatch</option>
+                </select>
+              </label>
+              <label>Pickup &amp; QC
+                <select id="lab-qc-select">
+                  <option value="auto">Auto</option>
+                  <option value="not_scheduled">Not Scheduled</option>
+                  <option value="scheduled_pending">Scheduled / Pending QC</option>
+                  <option value="completed_passed">Completed &amp; Passed</option>
+                  <option value="pickup_failed">Pickup Failed</option>
+                  <option value="fail_condition">Fail (Used / No Tags)</option>
+                  <option value="fail_swap_fraud">Fail (Swap Fraud)</option>
+                </select>
+              </label>
+              <label>Manager
+                <select id="lab-mgr-select">
+                  <option value="">Auto</option>
+                  <option value="pending">pending</option>
+                  <option value="approved">approved</option>
+                  <option value="rejected">rejected</option>
+                </select>
+              </label>
+              <label>Amount (&#8377;)
+                <input id="lab-amount-input" type="number" placeholder="Auto" />
+              </label>
+            </div>
+            <div class="flags-row">
+              <label><input id="lab-gateway-fail" type="checkbox" /> Gateway Fail</label>
+              <label><input id="lab-dup-claim" type="checkbox" /> Duplicate Claim</label>
+              <label><input id="lab-high-claims" type="checkbox" /> High 30d Claims (5)</label>
+              <label><input id="lab-ambiguity-flag" type="checkbox" /> Policy Ambiguity</label>
+              <label><input id="lab-emergency-flag" type="checkbox" /> Emergency / Fault</label>
+              <label><input id="lab-contradict-flag" type="checkbox" /> Contradict DB Date</label>
+              <button type="button" id="lab-fill-btn" class="btn-ghost" style="margin-left:auto;">Fill Text</button>
+            </div>
+          </details>
+
+          <div id="lab-chat-messages" class="chat-feed compact">
+            <div class="msg system">Ready in Media Bypass mode. Send a turn below to test the pipeline.</div>
           </div>
 
-          <div id="lab-chat-messages" class="chat-messages" style="height:330px;">
-            <div class="msg system">Configure direct Evidence, Fabricated, Threaten, Delay, or Persuade signals above and send a message to test all modules without media processing.</div>
-          </div>
-
-          <form id="lab-chat-form" class="chat-input-row">
-            <input id="lab-chat-input" type="text" placeholder="Type test message or click Fill Sample Text..." autocomplete="off" />
-            <button type="submit" class="btn-primary">Send</button>
+          <form id="lab-chat-form" class="composer">
+            <input id="lab-chat-input" type="text" placeholder="Type test message..." autocomplete="off" />
+            <button type="submit" id="lab-send-btn" class="btn-primary">Send</button>
           </form>
         </div>
 
-        <div class="card telemetry-card">
-          <div class="card-header">
-            <h2>Lab 5-Module Telemetry</h2>
-            <span id="lab-audit-badge" class="pill pill-neutral">Awaiting Turn</span>
+        <aside class="panel inspector-panel">
+          <div class="panel-head">
+            <h2>Lab Inspector</h2>
+            <span id="lab-audit-badge" class="badge neutral">Idle</span>
           </div>
-          <div id="lab-telemetry-body" class="telemetry-body">
-            <p class="muted">Send a turn in the Module Test Lab to inspect NLU, Policy CSP, Bayesian P(Fraud), Minimax, Discrete CQL, Planner, and AuditGuard.</p>
+          <div id="lab-telemetry-body" class="inspector-body">
+            <p class="empty-note">Run a lab turn to inspect outputs and rule evaluations.</p>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
 
-    <!-- TAB 2: 26-SCENARIO SIMULATOR -->
+    <!-- TAB 3: SCENARIO RUNNER -->
     <section id="sim-tab" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <h2>Multi-Turn Evaluation Scenario Runner</h2>
-          <div class="row-gap">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Scenario Runner</h2>
+          <div class="head-actions">
             <select id="scenario-select"></select>
             <button id="run-sim-btn" class="btn-primary">Run Episode</button>
           </div>
         </div>
         <div id="sim-output" class="sim-output">
-          <p class="muted">Select any scenario and click <strong>Run Episode</strong> to trace the full Cooperative or Red-Team conversation.</p>
+          <p class="empty-note">Select a scenario and click Run Episode to view the full conversation transcript.</p>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: BENCHMARKS & ABLATION -->
+    <!-- TAB 4: BENCHMARKS -->
     <section id="bench-tab" class="tab-panel">
       <div class="stack">
-        <div class="card">
-          <h2>Multi-Agent System vs. Naïve LLM Baseline</h2>
+        <div id="bench-highlights" class="summary-row"></div>
+        <div class="panel">
+          <div class="panel-head"><h2>Multi-Agent System vs. Na&iuml;ve LLM Baseline</h2></div>
           <div id="m5-bench-table"></div>
         </div>
-        <div class="card">
-          <h2>Offline RL Benchmark: Discrete CQL vs. Baselines (250 Episodes)</h2>
+        <div class="panel">
+          <div class="panel-head"><h2>Offline RL Benchmark (250 Episodes)</h2></div>
           <div id="m4-bench-table"></div>
         </div>
-        <div class="card">
-          <h2>Module Ablation Study</h2>
+        <div class="panel">
+          <div class="panel-head"><h2>Module Ablation Study</h2></div>
           <div id="ablation-table"></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: POLICY BROWSER -->
+    <!-- TAB 5: POLICIES -->
     <section id="policy-tab" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <h2>Policy Knowledge Graph (<span id="policy-count">9</span> Policies, v2.0)</h2>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Policies (<span id="policy-count">9</span>)</h2>
+          <input id="policy-search" type="text" placeholder="Search policies..." style="max-width:240px;" />
         </div>
         <div id="policy-list" class="policy-grid"></div>
       </div>
