@@ -28,9 +28,10 @@ class Module1Engine:
         policy_path: Optional[str] = None,
         mock_db_path: Optional[str] = None,
         minimax_depth: int = 4,
+        db_store: Optional[Any] = None,
     ):
         self.policy_graph = PolicyGraph(source_path=policy_path)
-        self.search_engine = SearchEngine(self.policy_graph, mock_db_path=mock_db_path)
+        self.search_engine = SearchEngine(self.policy_graph, mock_db_path=mock_db_path, db_store=db_store)
         self.csp_solver = DiagnosticCSPSolver(self.policy_graph)
         self.minimax_agent = MinimaxAlphaBetaAgent(
             max_depth=minimax_depth,

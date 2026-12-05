@@ -18,7 +18,7 @@ INTENT_POLICY_MAP: List[Tuple[str, str, str]] = [
     (r"\b(stolen|theft|insurance|accidental|accidentally|slipped|slipping|dropped|liquid spill|fir)\b", "insurance_claim", "P_INSURANCE"),
     (r"\b(warranty|service center|manufacturing defect|stopped working|not working)\b", "warranty_claim", "P_WARRANTY"),
     (r"\b(not received|never delivered|marked delivered|otp.*didn't|severe delay|delayed delivery)\b", "delivery_dispute", "P_DELIVERY_DISPUTE"),
-    (r"\b(empty box|missing item|missing from|spilled|spoiled)\b", "missing_item_refund", "P_ITEM_QUALITY_OR_MISSING"),
+    (r"\b(empty (?:box|parcel|package)|missing item|missing from|wasn'?t (?:even )?(?:inside|in the box|included)|not (?:even )?(?:inside|in the box)|nothing (?:inside|in the box)|spilled|spoiled)\b", "missing_item_refund", "P_ITEM_QUALITY_OR_MISSING"),
     (r"\b(return|send back)\b.*\b(damaged|broken|cracked|defective|wrong item)\b", "return_refund", "P_RETURN"),
     (r"\b(damaged|broken|cracked|defective|wrong item)\b.*\b(return|send back)\b", "return_refund", "P_RETURN"),
     (r"\b(dislike|do not like|did not like|don't like|dont like|didn't like|didnt like|not satisfied|not worth|doesn't fit|wrong size|change of mind|changed my mind|not up to the mark|not unto the mark|bad experience|bad user experience)\b", "return_refund", "P_RETURN"),
@@ -65,8 +65,13 @@ DOC_PATTERNS: List[Tuple[str, str]] = [
 class NLUExtractor:
     """Hybrid deterministic + optional LLM NLU Extractor outputting NLUOutput."""
 
-    def __init__(self, llm_callable: Optional[Callable[[str], str]] = None):
+    def __init__(
+        self,
+        llm_callable: Optional[Callable[[str], str]] = None,
+        llm_fallback_fn: Optional[Callable[[str], Optional[Dict[str, Any]]]] = None,
+    ):
         self.llm_callable = llm_callable
+        self.llm_fallback_fn = llm_fallback_fn
 
     def extract(
         self,
@@ -81,7 +86,23 @@ class NLUExtractor:
                 return NLUOutput.model_validate(parsed)
             except Exception:
                 pass
-        return self._extract_deterministic(utterance, turn_id=turn_id, previous_turns=previous_turns)
+        det = self._extract_deterministic(utterance, turn_id=turn_id, previous_turns=previous_turns)
+        if (
+            self.llm_fallback_fn is not None
+            and det.target_policy_id == "P_REFUND"
+            and len(utterance.strip().split()) >= 4
+            and not previous_turns
+        ):
+            try:
+                patch = self.llm_fallback_fn(utterance)
+                if isinstance(patch, dict):
+                    if patch.get("target_policy_id"):
+                        det.target_policy_id = str(patch["target_policy_id"])
+                    if patch.get("intent"):
+                        det.intent = str(patch["intent"])
+            except Exception:
+                pass
+        return det
 
     @staticmethod
     def _normalize_typos(text: str) -> str:

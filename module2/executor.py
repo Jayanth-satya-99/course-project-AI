@@ -16,7 +16,8 @@ from module1.schemas import CaseState, UncertaintyState
 class ToolExecutor:
     """Deterministic mock tool executor for STRIPS actions."""
 
-    def __init__(self, mock_db_path: Optional[str] = None):
+    def __init__(self, mock_db_path: Optional[str] = None, db_store: Optional[Any] = None):
+        self.db_store = db_store
         self.mock_db_path = Path(mock_db_path) if mock_db_path else (
             Path(__file__).resolve().parent.parent / "data" / "mock_db.json"
         )
@@ -41,7 +42,7 @@ class ToolExecutor:
         oid = case_state.order_id
 
         if action_name == "retrieve_transaction_record":
-            rec = self.mock_db.get("orders", {}).get(oid) if oid else None
+            rec = (self.db_store.get_order(oid) if self.db_store else self.mock_db.get("orders", {}).get(oid)) if oid else None
             if rec:
                 for k, v in rec.items():
                     if hasattr(case_state, k) and v is not None:
@@ -54,7 +55,7 @@ class ToolExecutor:
             updates["policy_checked"] = True
 
         elif action_name == "inspect_previous_claims":
-            prev = self.mock_db.get("previous_claims", {}).get(oid, []) if oid else []
+            prev = (self.db_store.get_previous_claims(oid) if self.db_store else self.mock_db.get("previous_claims", {}).get(oid, [])) if oid else []
             if prev:
                 case_state.duplicate_claim_detected = True
                 case_state.previous_refund_check_status = "duplicate_found"
@@ -80,8 +81,8 @@ class ToolExecutor:
                 updates["evidence_integrity_label"] = "verified"
 
         elif action_name == "contact_external_verification":
-            ext = self.mock_db.get("external_verifications", {}).get(oid, {}) if oid else {}
-            ful = self.mock_db.get("fulfillment_logs", {}).get(oid, {}) if oid else {}
+            ext = (self.db_store.get_external_verification(oid) or {}) if (self.db_store and oid) else (self.mock_db.get("external_verifications", {}).get(oid, {}) if oid else {})
+            ful = (self.db_store.get_fulfillment_log(oid) or {}) if (self.db_store and oid) else (self.mock_db.get("fulfillment_logs", {}).get(oid, {}) if oid else {})
             for src in (ext, ful):
                 for k, v in src.items():
                     if hasattr(case_state, k) and v is not None:
@@ -91,7 +92,7 @@ class ToolExecutor:
             updates["verifications_done"] = case_state.verifications_done
 
         elif action_name == "schedule_return_pickup":
-            logistics = self.mock_db.get("return_logistics", {}).get(oid, {}) if oid else {}
+            logistics = (self.db_store.get_return_logistics(oid) or {}) if (self.db_store and oid) else (self.mock_db.get("return_logistics", {}).get(oid, {}) if oid else {})
             pickup_status = logistics.get("return_pickup_status", "completed")
             if hasattr(case_state, "return_pickup_status"):
                 case_state.return_pickup_status = pickup_status
@@ -107,8 +108,8 @@ class ToolExecutor:
             updates["verifications_done"] = case_state.verifications_done
 
         elif action_name == "perform_return_qc":
-            qc_log = self.mock_db.get("return_qc_logs", {}).get(oid, {}) if oid else {}
-            ext_log = self.mock_db.get("external_verifications", {}).get(oid, {}) if oid else {}
+            qc_log = (self.db_store.get_return_qc_log(oid) or {}) if (self.db_store and oid) else (self.mock_db.get("return_qc_logs", {}).get(oid, {}) if oid else {})
+            ext_log = (self.db_store.get_external_verification(oid) or {}) if (self.db_store and oid) else (self.mock_db.get("external_verifications", {}).get(oid, {}) if oid else {})
             if simulate_qc_swap_fraud:
                 qc_result = "failed_swap_tampered"
             elif simulate_qc_fail_condition:

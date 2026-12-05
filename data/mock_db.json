@@ -211,7 +211,7 @@
       "delivery_date": null,
       "fulfillment_status": "confirmed",
       "order_status": "confirmed",
-      "delivery_status": "not_dispatched",
+      "delivery_status": "not_dis patched",
       "product_id": "RES_HOTEL_DEL_201",
       "ordered_product_id": "RES_HOTEL_DEL_201",
       "product_category": "reservation_booking",

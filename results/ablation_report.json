@@ -96,7 +96,7 @@
       "audit_failures_caught": 21,
       "audit_repairs_done": 0,
       "replan_count": 0,
-      "minimax_pruning_pct_avg": 57.49
+      "minimax_pruning_pct_avg": 54.95
     },
     {
       "system_name": "No RL / Minimax",

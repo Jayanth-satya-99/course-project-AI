@@ -25,8 +25,9 @@ class SearchEngine:
         "ON_APPROVE_TRIGGERS",
     }
 
-    def __init__(self, policy_graph: PolicyGraph, mock_db_path: Optional[str] = None):
+    def __init__(self, policy_graph: PolicyGraph, mock_db_path: Optional[str] = None, db_store: Optional[Any] = None):
         self.policy_graph = policy_graph
+        self.db_store = db_store
         self.mock_db_path = Path(mock_db_path) if mock_db_path else (
             Path(__file__).resolve().parent.parent / "data" / "mock_db.json"
         )
@@ -49,6 +50,12 @@ class SearchEngine:
         """
         if target_policy_id not in self.policy_graph.policies:
             target_policy_id = self.policy_graph.resolve_intent_to_policy_id(target_policy_id)
+        if (
+            target_policy_id in self.policy_graph.policies
+            and getattr(self.policy_graph.policies[target_policy_id], "category", "") in {"guardrail", "escalation"}
+            and "P_REFUND" in self.policy_graph.policies
+        ):
+            target_policy_id = "P_REFUND"
 
         visited: Set[str] = set()
         queue: deque[str] = deque([target_policy_id])
@@ -179,8 +186,8 @@ class SearchEngine:
             expanded_order.append({"step": step_name, "cost": cost})
 
             if step_name == "order_payment_db":
-                order_rec = self.mock_db.get("orders", {}).get(order_id) if order_id else None
-                pay_rec = self.mock_db.get("payments", {}).get(order_id) if order_id else None
+                order_rec = (self.db_store.get_order(order_id) if self.db_store else self.mock_db.get("orders", {}).get(order_id)) if order_id else None
+                pay_rec = (self.db_store.get_payment(order_id) if self.db_store else self.mock_db.get("payments", {}).get(order_id)) if order_id else None
                 if order_rec:
                     nid = f"ORD_{order_id}"
                     evidence_graph.register_authoritative_record(nid, "OrderRecord", order_rec, req_id)
@@ -202,20 +209,20 @@ class SearchEngine:
                     case_state.field_sources["payment_record"] = "db"
 
             elif step_name == "claims_and_tickets":
-                cust_rec = self.mock_db.get("customers", {}).get(customer_id, {})
+                cust_rec = (self.db_store.get_customer(customer_id) or {}) if (self.db_store and customer_id) else self.mock_db.get("customers", {}).get(customer_id, {})
                 if cust_rec:
                     cid_node = f"CUST_REC_{customer_id}"
                     evidence_graph.register_authoritative_record(cid_node, "PriorDecision", cust_rec, req_id)
                     retrieved_ids.append(cid_node)
                     self._merge_db_fields(case_state, cust_rec, "db")
 
-                prev_decisions = self.mock_db.get("prior_decisions", {}).get(customer_id, []) if customer_id else []
+                prev_decisions = (self.db_store.get_prior_decisions(customer_id) if self.db_store else self.mock_db.get("prior_decisions", {}).get(customer_id, [])) if customer_id else []
                 for pd in prev_decisions:
                     pd_id = pd.get("decision_id", f"DEC_{customer_id}")
                     evidence_graph.register_authoritative_record(pd_id, "PriorDecision", pd, req_id)
                     retrieved_ids.append(pd_id)
 
-                prev_claims = self.mock_db.get("previous_claims", {}).get(order_id, []) if order_id else []
+                prev_claims = (self.db_store.get_previous_claims(order_id) if self.db_store else self.mock_db.get("previous_claims", {}).get(order_id, [])) if order_id else []
                 for clm in prev_claims:
                     clm_id = clm.get("claim_id", f"CLM_{order_id}")
                     evidence_graph.register_authoritative_record(clm_id, "PreviousClaim", clm, req_id)
@@ -228,7 +235,7 @@ class SearchEngine:
                     case_state.duplicate_claim_detected = False
 
             elif step_name == "fulfillment_logs":
-                ful_rec = self.mock_db.get("fulfillment_logs", {}).get(order_id) if order_id else None
+                ful_rec = (self.db_store.get_fulfillment_log(order_id) if self.db_store else self.mock_db.get("fulfillment_logs", {}).get(order_id)) if order_id else None
                 if ful_rec:
                     fid = f"FUL_{order_id}"
                     evidence_graph.register_authoritative_record(fid, "FulfillmentLog", ful_rec, req_id)
@@ -236,7 +243,7 @@ class SearchEngine:
                     self._merge_db_fields(case_state, ful_rec, "db")
 
             elif step_name == "external_verification":
-                ext_rec = self.mock_db.get("external_verifications", {}).get(order_id) if order_id else None
+                ext_rec = (self.db_store.get_external_verification(order_id) if self.db_store else self.mock_db.get("external_verifications", {}).get(order_id)) if order_id else None
                 if ext_rec:
                     eid = f"EXT_{order_id}"
                     evidence_graph.register_authoritative_record(eid, "ExternalVerification", ext_rec, req_id)

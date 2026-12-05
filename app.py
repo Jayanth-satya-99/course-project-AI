@@ -15,21 +15,74 @@ import json
 import mimetypes
 import os
 import re
+import subprocess
+import sys
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Dict, List
 from urllib.parse import urlparse
+
+from shared.env_loader import load_env
+
+load_env()
+
+
+def _maybe_reexec_hf_python() -> None:
+    """When run directly with a Python lacking HF packages, switch to the Python 3.10+ HF env."""
+    if __name__ != "__main__":
+        return
+    if os.environ.get("USE_HF_VISION", "1") == "0" or os.environ.get("_AGY_HF_REEXEC") == "1":
+        return
+    try:
+        import PIL  # type: ignore  # noqa: F401
+        import torch  # type: ignore  # noqa: F401
+        import torchvision  # type: ignore  # noqa: F401
+        import transformers  # type: ignore  # noqa: F401
+        return
+    except Exception:
+        pass
+
+    root_dir = Path(__file__).resolve().parent
+    candidates = [
+        str(root_dir / ".venv" / "bin" / "python3"),
+        "/Library/Frameworks/Python.framework/Versions/3.10/bin/python3",
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "/usr/local/bin/python3",
+    ]
+    seen = {os.path.realpath(sys.executable)}
+    for cand in candidates:
+        if not os.path.exists(cand):
+            continue
+        real = os.path.realpath(cand)
+        if real in seen:
+            continue
+        seen.add(real)
+        try:
+            probe = subprocess.run(
+                [cand, "-c", "import torch, torchvision, transformers, PIL"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=15,
+            )
+            if probe.returncode == 0:
+                print(f"[startup] Re-launching app.py with Hugging Face Python environment: {cand}", flush=True)
+                env = dict(os.environ)
+                env["_AGY_HF_REEXEC"] = "1"
+                os.execve(cand, [cand, *sys.argv], env)
+        except Exception:
+            continue
+
+
+_maybe_reexec_hf_python()
 
 from data.db_store import DBStore
 from master_orchestrator import MasterOrchestrator, SessionState
 from module1.schemas import CaseState
 from module4.vision_preprocessor import VisionPreprocessor
 from module5.llm_client import DeterministicMockLLMClient, OpenAICompatibleLLMClient
-from shared.env_loader import load_env
 from shared.memory_saver import InMemorySaver
-
-load_env()
 
 
 ROOT = Path(__file__).resolve().parent
@@ -59,7 +112,7 @@ def _select_llm_client():
 DB_STORE = DBStore(runtime_memory_path=str(ROOT / "data" / "runtime_memory.json"))
 VISION_PREPROCESSOR = VisionPreprocessor()
 LLM_CLIENT = _select_llm_client()
-ORCHESTRATOR = MasterOrchestrator(llm_client=LLM_CLIENT)
+ORCHESTRATOR = MasterOrchestrator(llm_client=LLM_CLIENT, db_store=DB_STORE)
 MEMORY_SAVER = InMemorySaver()
 SESSIONS: Dict[str, SessionState] = {}
 
@@ -92,7 +145,16 @@ def _build_session_from_db(session_id: str, bundle: Dict[str, Any]) -> SessionSt
         cs.order_exists = True
         cs.authoritative_facts["order_exists"] = True
     if not cs.claim_date:
-        cs.claim_date = "2026-11-28"
+        deliv_str = order.get("delivery_date")
+        days_since = order.get("days_since_delivery")
+        computed_date = None
+        if deliv_str and days_since is not None:
+            try:
+                dt = datetime.strptime(str(deliv_str), "%Y-%m-%d") + timedelta(days=int(float(days_since)))
+                computed_date = dt.strftime("%Y-%m-%d")
+            except Exception:
+                computed_date = None
+        cs.claim_date = computed_date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if not cs.claimed_product_id and (cs.ordered_product_id or cs.product_id):
         cs.claimed_product_id = cs.ordered_product_id or cs.product_id
     if cs.proposed_refund_amount is None:
@@ -222,18 +284,22 @@ def _handle_chat(payload: Dict[str, Any]) -> tuple[int, Dict[str, Any]]:
     else:
         session = SESSIONS[session_id]
 
-    # If the user just provided IDs or a greeting without describing an issue yet,
-    # ask what the issue is first before running the claim/evidence pipeline.
-    issue_keywords = (
-        "refund", "refnd", "return", "retun", "cancel", "canc", "exchange", "replace", "missing", "damage",
-        "damaged", "damg", "broken", "crack", "cracked", "defect", "defective", "stolen",
-        "theft", "warranty", "warant", "insurance", "insyra", "insur", "claim", "never delivered", "not received", "delay",
-        "issue", "problem", "wrong", "modify", "change", "dead",
-        "dislike", "don't like", "dont like", "didn't like", "do not like", "not satisfied",
-        "size", "fit", "quality", "reservation", "booking", "hotel", "flight",
+    # Only ask what the issue is when the user literally sent an empty/greeting-only turn
+    # (never block descriptive sentences with a hardcoded keyword allowlist).
+    stripped_msg = re.sub(r"\b(CUST[-_]?\d+|ORD[-_A-Z]*\d+)\b", "", msg, flags=re.IGNORECASE).strip()
+    is_greeting_only = bool(
+        not raw_atts
+        and not qc_ev_init
+        and (
+            not stripped_msg
+            or re.match(
+                r"^(?:hi|hello|hey|hii+|help|start|check|check my order|order|status|verify|good morning|good evening|good afternoon|please check)[.!?\s]*$",
+                stripped_msg,
+                re.IGNORECASE,
+            )
+        )
     )
-    has_issue_signal = any(k in msg.lower() for k in issue_keywords) or bool(raw_atts) or bool(payload.get("simulate_pickup_qc_event"))
-    if (just_created or len(session.turn_traces) == 0) and not has_issue_signal:
+    if (just_created or len(session.turn_traces) == 0) and is_greeting_only:
         order = session.authoritative_facts
         return 200, {
             "session_id": session_id,
@@ -333,7 +399,14 @@ def _handle_chat(payload: Dict[str, Any]) -> tuple[int, Dict[str, Any]]:
                 if getattr(session.case_state, k) is None:
                     setattr(session.case_state, k, v)
                     session.case_state.field_sources[k] = "user"
-    combined_msg = f"{msg} {att_summary}".strip() if att_summary else msg
+    # Do not inject internal VLM summary tags like [damaged_item: ...] into NLU on follow-ups,
+    # otherwise uploading an intact photo on a return mutates issue_type into 'damaged_item'.
+    if msg:
+        combined_msg = msg
+    elif len(session.turn_traces) > 0:
+        combined_msg = "Attached supporting photo or document."
+    else:
+        combined_msg = att_summary or "Attached supporting photo or document."
 
     qc_event = str(payload.get("simulate_pickup_qc_event") or "").strip()
     if qc_event == "pickup_completed_qc_passed":
@@ -531,7 +604,16 @@ def run_server(host: str = "127.0.0.1", port: int = 5050) -> None:
         raise last_err or OSError("Could not bind to any port")
 
     actual_port = server.server_address[1]
-    print(f"Policy-Adherent Agent running at http://{host}:{actual_port} (DB={DB_STORE.backend}, VLM={VISION_PREPROCESSOR.vlm_model or 'metadata_fallback'})")
+    if os.environ.get("PRELOAD_MODELS", "1") != "0":
+        print("Preloading configured Hugging Face & Ollama models into memory...", flush=True)
+        preload_info = VISION_PREPROCESSOR.preload_models(warm_ollama=True)
+        print(f"Model preload summary: {json.dumps(preload_info)}", flush=True)
+    active_vlm = (
+        f"{VISION_PREPROCESSOR.hf_backend.vlm_model_id} ({VISION_PREPROCESSOR.hf_backend.device})"
+        if VISION_PREPROCESSOR.hf_backend.is_ready and VISION_PREPROCESSOR.hf_backend.vlm_model_id
+        else (VISION_PREPROCESSOR.vlm_model or "metadata_fallback")
+    )
+    print(f"Policy-Adherent Agent running at http://{host}:{actual_port} (DB={DB_STORE.backend}, VLM={active_vlm})", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

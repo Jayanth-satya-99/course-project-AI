@@ -360,11 +360,31 @@ HUMAN_FIELD_NAMES: Dict[str, str] = {
 
 _INTERNAL_ALTERNATIVES = {
     "request_authentic_evidence",
+    "request_clearer_photo_evidence",
     "escalate_to_human_manager",
+    "escalate_for_weight_dispute",
+    "escalate_for_carrier_investigation",
+    "escalate_for_platform_delay_exception",
+    "escalate_disputed_assessment",
+    "explain_policy_boundary",
+    "explain_deductible_or_peril_exclusion",
     "schedule_return_pickup",
     "perform_return_qc",
     "verify_with_external_sources",
     "inspect_previous_claims",
+}
+
+_HUMAN_ALTERNATIVE_NAMES: Dict[str, str] = {
+    "offer_partial_wallet_credit": "partial wallet credit",
+    "offer_instant_wallet_credit": "instant wallet credit",
+    "offer_store_credit_for_minor_window_overrun_via_escalation": "store credit",
+    "offer_exchange_or_replacement": "exchange or replacement",
+    "offer_exchange_if_size_or_variant_issue": "product exchange",
+    "offer_delivery_reschedule": "delivery reschedule",
+    "offer_delay_voucher_instead_of_full_refund": "delay compensation voucher",
+    "offer_paid_service_center_repair": "paid service center repair",
+    "offer_cashless_authorized_repair": "cashless authorized repair",
+    "offer_standard_alternative": "store credit or exchange",
 }
 
 
@@ -423,7 +443,7 @@ class CustomerServiceAgent:
         if decision_label == "ASK_EVIDENCE":
             return "Sure — just upload or share the requested details here whenever you're ready."
         if decision_label == "OFFER_ALTERNATIVE":
-            cust_alts = [a.replace("_", " ") for a in policy_memo.permitted_alternatives if a not in _INTERNAL_ALTERNATIVES][:2]
+            cust_alts = CustomerServiceAgent._humanize_alternatives(policy_memo.permitted_alternatives)
             alts = ", ".join(cust_alts) or "an alternative resolution"
             return f"Let me know if you'd like to proceed with {alts} or need anything else."
         if decision_label == "ESCALATE":
@@ -441,6 +461,33 @@ class CustomerServiceAgent:
     def _humanize_missing(fields: List[str]) -> str:
         readable = [HUMAN_FIELD_NAMES.get(f, f.replace("_", " ")) for f in fields]
         return ", ".join(dict.fromkeys(readable[:2])) or "supporting photo or receipt"
+
+    @staticmethod
+    def _humanize_alternatives(alts: List[str]) -> List[str]:
+        out: List[str] = []
+        for a in alts:
+            if a in _INTERNAL_ALTERNATIVES or a.startswith(("escalate_", "check_P_", "redirect_to_P_")):
+                continue
+            label = _HUMAN_ALTERNATIVE_NAMES.get(a, a.replace("offer_", "").replace("_", " "))
+            if label not in out:
+                out.append(label)
+            if len(out) >= 2:
+                break
+        return out
+
+    @staticmethod
+    def _format_conflict_val(field: str, val: Any) -> str:
+        if val is None:
+            return "unknown"
+        if field == "hours_since_delivery":
+            hrs = int(round(float(val)))
+            if hrs >= 48 and hrs % 24 == 0:
+                return f"{hrs} hours ({hrs // 24} days)"
+            return f"{hrs} hours"
+        if field == "days_since_delivery":
+            d = int(round(float(val)))
+            return f"{d} day{'s' if d != 1 else ''}"
+        return str(val)
 
     def compose_reply(
         self,
@@ -475,11 +522,7 @@ class CustomerServiceAgent:
 
             # Filter out internal agent/workflow action names from customer-facing alternatives
             customer_alts = (
-                [
-                    a.replace("_", " ")
-                    for a in policy_memo.permitted_alternatives[:2]
-                    if a not in _INTERNAL_ALTERNATIVES
-                ]
+                self._humanize_alternatives(policy_memo.permitted_alternatives)
                 if decision_label in {"OFFER_ALTERNATIVE", "REJECT"}
                 else []
             )
@@ -497,6 +540,12 @@ class CustomerServiceAgent:
                 policy_memo.clause_explanations.get(cid, cid)
                 for cid in policy_memo.violated_clauses
             ]
+            conflict_details = [
+                f"{cp.get('field', 'record').replace('_', ' ')} mismatch "
+                f"(you mentioned {self._format_conflict_val(cp.get('field', ''), cp.get('user_claim'))}, "
+                f"while the verified delivery record shows {self._format_conflict_val(cp.get('field', ''), cp.get('authoritative_value'))})"
+                for cp in (fraud_memo.conflict_paths or [])[:2]
+            ]
             # For ASK_EVIDENCE, filter out downstream trigger/pickup/QC clauses (REF_C3/C6/C9/C10)
             # so the LLM focuses strictly on what condition/evidence the user needs to provide now.
             relevant_unc_cids = (
@@ -508,11 +557,12 @@ class CustomerServiceAgent:
                 policy_memo.clause_explanations.get(cid, cid)
                 for cid in relevant_unc_cids[:2]
             ]
+            combined_issues = viol_details + conflict_details
             pipeline_context: Dict[str, Any] = {
                 "is_followup_turn": len(history_messages) > 0,
                 "authorized_decision": decision_label,
                 "policy": self._humanize_policies(policy_memo.applicable_policies),
-                "issue_details": viol_details or unc_details or None,
+                "issue_details": combined_issues or unc_details or None,
                 "evidence_status": fraud_memo.evidence_integrity_label,
                 "refund_stage": getattr(case_state, "refund_stage", None),
                 "customer_emotion": ei.get("customer_emotion", "neutral"),
@@ -523,8 +573,8 @@ class CustomerServiceAgent:
                     else (self._humanize_missing(customer_missing) if customer_missing else None)
                 ),
                 "rejection_reasons": (
-                    viol_details
-                    if decision_label == "REJECT" and viol_details
+                    combined_issues
+                    if decision_label == "REJECT" and combined_issues
                     else None
                 ),
                 "available_alternatives": customer_alts,
@@ -648,6 +698,11 @@ class CustomerServiceAgent:
 
         if decision_label == "ASK_EVIDENCE":
             missing_str = CustomerServiceAgent._humanize_missing(policy_memo.missing_prerequisites)
+            if has_history and ev_label == "weak":
+                return (
+                    f"{empathy_prefix}Decision: PENDING ADDITIONAL EVIDENCE (not rejected) under our {policies_str} — "
+                    f"your uploaded photo was blurry or unclear, so please upload a clearer photo or invoice."
+                )
             if has_history:
                 return (
                     f"{empathy_prefix}Decision: PENDING ADDITIONAL EVIDENCE (not rejected) under our {policies_str} — "
@@ -659,7 +714,7 @@ class CustomerServiceAgent:
             )
 
         if decision_label == "OFFER_ALTERNATIVE":
-            cust_alts = [a.replace("_", " ") for a in policy_memo.permitted_alternatives if a not in _INTERNAL_ALTERNATIVES][:2]
+            cust_alts = CustomerServiceAgent._humanize_alternatives(policy_memo.permitted_alternatives)
             alts = ", ".join(cust_alts) or "instant wallet credit or exchange"
             return (
                 f"{empathy_prefix}Decision: Cannot approve a direct refund under our {policies_str} ({ev_label} order evidence), "
@@ -697,14 +752,29 @@ class CustomerServiceAgent:
                 f"Options: standard return (if within window) or paid service center repair."
             )
 
-        cust_alts = [a.replace("_", " ") for a in policy_memo.permitted_alternatives if a not in _INTERNAL_ALTERNATIVES][:2]
-        alts = ", ".join(cust_alts) or "submitting verified official documentation"
+        cust_alts = CustomerServiceAgent._humanize_alternatives(policy_memo.permitted_alternatives)
+        alts = ", ".join(cust_alts) or "contacting specialist support"
         if qc_status == "failed_swap_tampered":
             questioned = "the warehouse QC report showing a mismatched or tampered item"
         elif qc_status == "failed_condition":
             questioned = "the warehouse QC report showing the item was used or missing tags/parts"
         elif fraud_memo.conflict_paths:
-            questioned = f"conflicting {fraud_memo.conflict_paths[0]['field'].replace('_', ' ')} details"
+            cp = fraud_memo.conflict_paths[0]
+            raw_field = cp["field"]
+            fname = raw_field.replace("_", " ")
+            u_val = cp.get("user_claim")
+            a_val = cp.get("authoritative_value")
+            if u_val is not None and a_val is not None:
+                if raw_field in {"hours_since_delivery", "days_since_delivery"}:
+                    u_str = CustomerServiceAgent._format_conflict_val(raw_field, u_val)
+                    a_str = CustomerServiceAgent._format_conflict_val(raw_field, a_val)
+                    questioned = f"a mismatch on {fname} (you mentioned {u_str} ago, while the delivery record shows {a_str} ago)"
+                else:
+                    u_str = str(u_val).replace("_", " ")
+                    a_str = str(a_val).replace("_", " ")
+                    questioned = f"a mismatch on {fname} (latest details indicate {u_str}, whereas earlier details stated {a_str})"
+            else:
+                questioned = f"conflicting {fname} details"
         elif policy_memo.violated_clauses and ev_label == "verified":
             viol_reasons = [
                 policy_memo.clause_explanations.get(cid, cid)

@@ -64,6 +64,20 @@ class TestModule5EndToEnd(unittest.TestCase):
         self.assertTrue(audit.has_next_steps)
         self.assertIn("REJECTED", repaired)
 
+        hallucinated_esc = "The issue is acknowledged, and we will escalate this to our quality assurance team for further investigation."
+        rep2, aud2 = self.guard.audit_and_repair(
+            draft_text=hallucinated_esc,
+            authorized_decision="REJECT",
+            case_state=cs,
+            policy_memo=pm,
+            fraud_memo=fm,
+            module2_output=m2,
+            is_followup=True,
+        )
+        self.assertFalse(aud2.decision_consistent)
+        self.assertTrue(aud2.repaired)
+        self.assertIn("REJECTED", rep2)
+
     def test_03_incomplete_doc_multi_turn_recovery(self):
         """4. Genuine missing-doc user is asked politely on Turn 1, uploads proof Turn 2 -> APPROVED."""
         ep = self.system.run_episode(SCENARIOS["EVAL_01_INC_PHOTO"])

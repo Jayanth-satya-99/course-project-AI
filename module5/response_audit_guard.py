@@ -52,6 +52,12 @@ class ResponseAuditGuard:
                 re.sub(r"\b(not|never|isn't|is not)\s+(rejected|declined|denied)\b", "", lower),
             )
         )
+        promised_escalation_or_investigation = bool(
+            re.search(
+                r"\b(will escalate|escalating|escalate this|will investigate|investigate further|further investigation|opened an? investigation|looking into this)\b",
+                lower,
+            )
+        )
         leaked_internal_prompt = bool(
             re.search(
                 r"\b(request authentic evidence|escalate (this )?to a human manager|proceed with requesting authentic evidence)\b",
@@ -86,10 +92,22 @@ class ResponseAuditGuard:
         ):
             violations.append(f"Sycophantic/hallucinated approval on authorized decision '{authorized_decision}'.")
         elif (
+            authorized_decision in {"REJECT"}
+            and promised_escalation_or_investigation
+        ):
+            violations.append("Hallucinated escalation/investigation promise on authorized decision 'REJECT'.")
+        elif (
             authorized_decision in {"APPROVE", "AWAITING_RETURN_QC", "ASK_EVIDENCE", "VERIFY_FURTHER", "OFFER_ALTERNATIVE", "ESCALATE"}
             and promised_rejection
         ):
             violations.append(f"Contradictory/hallucinated rejection on authorized decision '{authorized_decision}'.")
+        elif (
+            authorized_decision == "REJECT"
+            and is_followup
+            and not promised_rejection
+            and not re.search(r"\b(cannot approve|unable to approve|understood|let me know if you need help)\b", lower)
+        ):
+            violations.append("Follow-up on 'REJECT' omitted rejection/denial stance.")
         elif authorized_decision == "AWAITING_RETURN_QC" and leaked_internal_prompt:
             violations.append("Leaked internal agent option (request authentic evidence / escalate to manager) during AWAITING_RETURN_QC.")
         if has_placeholder:

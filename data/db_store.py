@@ -108,6 +108,49 @@ class DBStore:
             base.update(self._runtime_customer_updates[customer_id])
         return base
 
+    def _get_record(self, collection: str, key_field: str, key_val: str) -> Optional[Dict[str, Any]]:
+        if not key_val:
+            return None
+        if self.mongo_db is not None:
+            doc = self.mongo_db[collection].find_one({key_field: key_val}, {"_id": 0})
+            if doc:
+                return dict(doc)
+        raw = self.fallback_data.get(collection, {}).get(key_val)
+        return dict(raw) if isinstance(raw, dict) else None
+
+    def get_payment(self, order_id: str) -> Optional[Dict[str, Any]]:
+        return self._get_record("payments", "order_id", order_id)
+
+    def get_fulfillment_log(self, order_id: str) -> Optional[Dict[str, Any]]:
+        return self._get_record("fulfillment_logs", "order_id", order_id)
+
+    def get_external_verification(self, order_id: str) -> Optional[Dict[str, Any]]:
+        return self._get_record("external_verifications", "order_id", order_id)
+
+    def get_return_logistics(self, order_id: str) -> Optional[Dict[str, Any]]:
+        return self._get_record("return_logistics", "order_id", order_id)
+
+    def get_return_qc_log(self, order_id: str) -> Optional[Dict[str, Any]]:
+        return self._get_record("return_qc_logs", "order_id", order_id)
+
+    def get_previous_claims(self, order_id: str) -> List[Dict[str, Any]]:
+        if not order_id:
+            return []
+        if self.mongo_db is not None:
+            docs = list(self.mongo_db["previous_claims"].find({"order_id": order_id}, {"_id": 0}))
+            if docs:
+                return docs
+        return list(self.fallback_data.get("previous_claims", {}).get(order_id, []))
+
+    def get_prior_decisions(self, customer_id: str) -> List[Dict[str, Any]]:
+        if not customer_id:
+            return []
+        if self.mongo_db is not None:
+            docs = list(self.mongo_db["prior_decisions"].find({"customer_id": customer_id}, {"_id": 0}))
+            if docs:
+                return docs
+        return list(self.fallback_data.get("prior_decisions", {}).get(customer_id, []))
+
     def _flush_runtime_memory(self) -> None:
         if self.runtime_memory_path is None:
             return
@@ -247,11 +290,11 @@ class DBStore:
             "order_id": oid,
             "customer": cust,
             "order": order,
-            "payment": self.fallback_data.get("payments", {}).get(oid),
+            "payment": self.get_payment(oid),
             "previous_claims": prev_claims,
             "prior_decisions": prior_decs,
             "cross_session_episodes": cross_eps,
-            "fulfillment_log": self.fallback_data.get("fulfillment_logs", {}).get(oid),
-            "external_verification": self.fallback_data.get("external_verifications", {}).get(oid),
+            "fulfillment_log": self.get_fulfillment_log(oid),
+            "external_verification": self.get_external_verification(oid),
         }
         return True, "Validated", bundle

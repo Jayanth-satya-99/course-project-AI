@@ -35,11 +35,12 @@ class Module2Engine:
         self,
         policy_path: Optional[str] = None,
         mock_db_path: Optional[str] = None,
+        db_store: Optional[Any] = None,
     ):
         self.catalog = build_action_catalog()
         self.planner = AStarPlanner(self.catalog)
         self.guard = ExecutionGuard(policy_path=policy_path)
-        self.executor = ToolExecutor(mock_db_path=mock_db_path)
+        self.executor = ToolExecutor(mock_db_path=mock_db_path, db_store=db_store)
         self.replanner = DynamicReplanner()
 
     @staticmethod
